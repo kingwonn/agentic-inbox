@@ -1,0 +1,2989 @@
+# Frontier Atlas · 信息源注册表（草稿 v0，调研产出，尚未接入管道）
+# 核实日期：2026-12-04。核实环境出站网络受限，大多数站点无法直连。
+#
+# 字段说明
+#   verified        源本身（是否存在、是否活跃）的核实方式：
+#                     direct     = 本环境直接取到内容（anthropic.com、code.claude.com、blog.modelcontextprotocol.io、
+#                                  raw.githubusercontent.com、pypi.org、registry.npmjs.org）
+#                     search     = 只通过 WebSearch 的结果摘要确认，未打开原页面
+#                     unverified = 未能确认，内容来自既有印象
+#   feed_verified   （本草稿新增字段）订阅地址的核实方式：
+#                     direct / search 同上；
+#                     pattern    = 按平台通用规则推出（GitHub releases.atom、PyPI RSS、Substack /feed、WordPress /feed/ 等），未实测；
+#                     unverified = 不知道或无法确认。feed_url 为 null 表示没有找到可用地址，没有编造。
+#   所有 pattern / unverified 的地址都要在 GitHub Actions 里直连验证后才能启用抓取。
+#   last_active     能确认的最近一次活动日期及依据；unknown 表示没取到。
+#   taste.volume    每周条数的估计，全部未实测。
+#   taste.rationale 画像理由；写明'印象''未核实'的条目置信度低。
+#   initial_status  enable（首批启用）/ probation（试用 4 周再定）/ watch-only（不采集，手动或按需查看）/ reject
+#   domains         harness | world-model | frontier | embodied | eval | compute | safety | business
+#
+# 公众号采集（适用于所有'仅公众号'的中文源）：公众号没有官方 RSS。可行方案与风险：
+#   1) 自建桥接（WeWe RSS、we-mp-rss 等，基于微信读书账号）：搜索显示 cooderl/wewe-rss 已在 2026-03 归档；
+#      官方文档提示添加过快会被封控 24 小时，账号可能进'小黑屋'。务必用小号。
+#   2) RSSHub 微信路由：有文章反映经常 404。
+#   3) 间接获取：优先用该媒体的官网或被虎嗅/36氪转载的版本；
+#   4) 手动投递：每周从公众号挑 3–5 篇转发到采集邮箱（符合 PRD 的 newsletter 邮件采集路线）。
+#   以上方案均有违反平台条款的可能，是否采用留给用户决定。
+
+sources:
+
+  # ======================================================================
+  # 一级 · 论文与聚合（跨领域）
+  # ======================================================================
+
+  - id: arxiv-cs-ai
+    name: "arXiv cs.AI"
+    url: "https://arxiv.org/list/cs.AI/recent"
+    feed_url: "https://rss.arxiv.org/rss/cs.AI"
+    type: arxiv
+    tier: 1
+    domains: [harness, frontier, eval]
+    language: en
+    cadence: "工作日每日"
+    last_active: "unknown（平台持续运行）"
+    verified: search
+    feed_verified: search
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "无（预印本平台）；但单篇论文的作者有自家立场"
+      format: 论文
+      volume: "很高，估计每周 >1500 篇（未实测）"
+      best_use: evidence
+      rationale: "预印本原文，是证据但未经同行评审；必须配关键词/作者过滤，否则淹没日报。"
+    initial_status: enable
+    notes: "订阅格式经 arXiv 官方博客（2024-01 RSS 重构）及第三方指南确认，本环境无法直连实测。可用 `cs.AI+cs.MA` 加号合并分类。周末无更新。"
+
+  - id: arxiv-cs-ro
+    name: "arXiv cs.RO（机器人）"
+    url: "https://arxiv.org/list/cs.RO/recent"
+    feed_url: "https://rss.arxiv.org/rss/cs.RO"
+    type: arxiv
+    tier: 1
+    domains: [embodied, world-model]
+    language: en
+    cadence: "工作日每日"
+    last_active: "unknown（平台持续运行）"
+    verified: search
+    feed_verified: search
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "无（平台层面）"
+      format: 论文
+      volume: "高，估计每周 400–700 篇（未实测）"
+      best_use: evidence
+      rationale: "VLA、sim2real、机器人世界模型的首发地；具身方向最重要的一手源。"
+    initial_status: enable
+    notes: "格式同上，搜索结果中出现了 cs.RO 的具体地址。"
+
+  - id: arxiv-cs-cv-filtered
+    name: "arXiv cs.CV（只取世界模型/视频生成关键词）"
+    url: "https://arxiv.org/list/cs.CV/recent"
+    feed_url: "https://rss.arxiv.org/rss/cs.CV"
+    type: arxiv
+    tier: 1
+    domains: [world-model]
+    language: en
+    cadence: "工作日每日"
+    last_active: "unknown（平台持续运行）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "无（平台层面）"
+      format: 论文
+      volume: "极高，估计每周 >2000 篇（未实测）"
+      best_use: evidence
+      rationale: "世界模型论文多投 cs.CV，但噪音极大；必须关键词过滤（world model / video generation / interactive / JEPA）。"
+    initial_status: probation
+    notes: "地址按 arXiv 统一规则推出，未单独搜索确认。试用期看过滤后的命中率。"
+
+  - id: arxiv-cs-lg-cl-filtered
+    name: "arXiv cs.LG + cs.CL（过滤）"
+    url: "https://arxiv.org/list/cs.LG/recent"
+    feed_url: "https://rss.arxiv.org/rss/cs.LG+cs.CL"
+    type: arxiv
+    tier: 1
+    domains: [frontier, harness]
+    language: en
+    cadence: "工作日每日"
+    last_active: "unknown（平台持续运行）"
+    verified: search
+    feed_verified: search
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "无（平台层面）"
+      format: 论文
+      volume: "极高，估计每周 >3000 篇（未实测）"
+      best_use: evidence
+      rationale: "前沿模型训练、推理、蒸馏论文的主阵地；中等深度方向，建议只取白名单作者/机构。"
+    initial_status: probation
+    notes: "加号合并的写法来自第三方指南（以 cs.AI+cs.LG 为例），未实测。"
+
+  - id: arxiv-cs-se-ma
+    name: "arXiv cs.SE + cs.MA（coding agent / 多 agent）"
+    url: "https://arxiv.org/list/cs.SE/recent"
+    feed_url: "https://rss.arxiv.org/rss/cs.SE+cs.MA"
+    type: arxiv
+    tier: 1
+    domains: [harness, eval]
+    language: en
+    cadence: "工作日每日"
+    last_active: "unknown（平台持续运行）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "无（平台层面）"
+      format: 论文
+      volume: "中高，估计每周 300–500 篇（未实测）"
+      best_use: evidence
+      rationale: "coding agent、agent 评测、多 agent 编排论文集中于此；质量参差，benchmark 刷榜类较多。"
+    initial_status: probation
+    notes: "地址按规则推出，未单独确认。"
+
+  - id: hf-daily-papers
+    name: "Hugging Face Daily Papers"
+    url: "https://huggingface.co/papers"
+    feed_url: null
+    type: hf
+    tier: 1
+    domains: [frontier, harness, world-model, embodied]
+    language: en
+    cadence: "每日"
+    last_active: "unknown（搜索确认仍为 HF Hub 功能）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 4
+      stance: 中性
+      hype_risk: 3
+      originality: 转述
+      tempo: 快评
+      region_lang: "Global-en"
+      conflict_of_interest: "弱：HF 是平台方，榜单受社区点赞影响，偏开源与可复现工作"
+      format: 论文
+      volume: "估计每周 100–200 篇（未实测）"
+      best_use: discovery
+      rationale: "社区筛过一轮的 arXiv 子集，适合做 arXiv 洪流的'热度信号'；本身不是证据，证据仍是论文原文。"
+    initial_status: probation
+    notes: "未找到官方 RSS 或公开 API 文档；获取方式待 GitHub Actions 直连验证（常见做法是调用 Hub 的 papers 接口，本次未能确认，不写入 feed_url）。Papers with Code 2025-07 关停后其域名跳转到 HF Trending Papers。"
+
+  - id: paperswithcode
+    name: "Papers with Code"
+    url: "https://paperswithcode.com"
+    feed_url: null
+    type: leaderboard
+    tier: 1
+    domains: [eval]
+    language: en
+    cadence: "已停止"
+    last_active: "2025-07（关停）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 3
+      stance: 中性
+      hype_risk: 1
+      originality: 转述
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "无"
+      format: 论文
+      volume: "0"
+      best_use: discovery
+      rationale: "已被 Meta 关停并跳转到 Hugging Face，SOTA 榜单数据未保留。"
+    initial_status: reject
+    notes: "多个二手来源一致称 2025-07-24 前后关停；列在这里是为了防止以后误加。"
+
+  # ======================================================================
+  # 一级 · 主要实验室官方渠道 · 美国
+  # ======================================================================
+
+  - id: anthropic-news
+    name: "Anthropic News"
+    url: "https://www.anthropic.com/news"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [frontier, harness, safety, business]
+    language: en
+    cadence: "每周数条"
+    last_active: "2026-12-04"
+    verified: direct
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品, 商业, 政策]
+      depth: 2
+      stance: 安全导向
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：自家公告，产品与融资/上市消息为主"
+      format: 短讯
+      volume: "估计每周 3–6 条"
+      best_use: evidence
+      rationale: "发布类事实的一手证据（发布了什么、何时）；性能声明属于'声称'，需第三方评测交叉验证。"
+    initial_status: enable
+    notes: "直连抓到页面，最新日期 2026-12-04。页面中未发现 RSS/Atom 链接，/rss.xml 与 /news/rss.xml 均 404 → 需要抓 HTML 或 sitemap。"
+
+  - id: anthropic-engineering
+    name: "Anthropic Engineering Blog"
+    url: "https://www.anthropic.com/engineering"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [harness, eval]
+    language: en
+    cadence: "每月 2–4 篇"
+    last_active: "2026-11-25"
+    verified: direct
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "是：以 Claude 为前提，但内容是可迁移的 harness 工程经验"
+      format: 长文
+      volume: "估计每周 0.5–1 篇"
+      best_use: evidence
+      rationale: "直连看到近期标题：agent memory 组成、长时运行应用的 harness 设计、auto mode、eval awareness —— 与 Harness 深挖方向高度贴合。"
+    initial_status: enable
+    notes: "无 RSS（直连确认页面无 feed 标签）。条目链接现在落在 /research/ 路径下，抓取时注意去重。"
+
+  - id: anthropic-research
+    name: "Anthropic Research"
+    url: "https://www.anthropic.com/research"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [frontier, safety, eval]
+    language: en
+    cadence: "每周 2–4 篇"
+    last_active: "2026-12-03"
+    verified: direct
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 政策]
+      depth: 4
+      stance: 安全导向
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：自家研究；安全与社会影响议题占比高"
+      format: 长文
+      volume: "估计每周 2–4 篇"
+      best_use: evidence
+      rationale: "直连看到 12 月初仍在更新；主题分散（科学应用、安全评测、使用研究），需按领域过滤。"
+    initial_status: probation
+    notes: "无 RSS。另有 alignment.anthropic.com、red.anthropic.com 两个子站，本环境不可达，未核实。"
+
+  - id: claude-code-changelog
+    name: "Claude Code Changelog"
+    url: "https://code.claude.com/docs/en/changelog"
+    feed_url: "https://code.claude.com/docs/en/changelog/rss.xml"
+    type: rss
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "几乎每日"
+    last_active: "2026-12-03"
+    verified: direct
+    feed_verified: direct
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 产品]
+      depth: 3
+      stance: 中性
+      hype_risk: 1
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：自家产品变更记录，但纯事实、无营销"
+      format: 短讯
+      volume: "估计每周 5–10 条"
+      best_use: evidence
+      rationale: "coding agent 运行时的逐版本事实记录，可用来观察 harness 功能演进（hooks、权限、子 agent 等）。"
+    initial_status: enable
+    notes: "RSS 直连 200，lastBuildDate 2026-12-04。备选：raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md（直连可达）。条目细碎，建议按周聚合后再分诊。"
+
+  - id: openai-news
+    name: "OpenAI News"
+    url: "https://openai.com/news/"
+    feed_url: "https://openai.com/news/rss.xml"
+    type: rss
+    tier: 1
+    domains: [frontier, harness, business]
+    language: en
+    cadence: "每周数条"
+    last_active: "unknown（2026-11 有 GPT-6.2 相关二手报道）"
+    verified: search
+    feed_verified: search
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品, 商业]
+      depth: 2
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：自家公告，营销色彩较强"
+      format: 短讯
+      volume: "估计每周 5–10 条"
+      best_use: evidence
+      rationale: "发布事实的一手来源；研究细节通常要去 system card 或论文。炒作分给 4 是依据其公告惯用的措辞，属印象判断，置信度中。"
+    initial_status: enable
+    notes: "feed 地址来自 OpenAI 社区帖（旧博客 feed 跳转到此）和第三方聚合站；有用户反映条目不按时间排序。本环境不可直连。"
+
+  - id: openai-codex-changelog
+    name: "OpenAI Codex Changelog / Developers Blog"
+    url: "https://developers.openai.com/codex/changelog"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "每周多条"
+    last_active: "2026-11（镜像页显示 CLI 0.165–0.167）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 产品]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：自家产品变更"
+      format: 短讯
+      volume: "估计每周 3–8 条"
+      best_use: evidence
+      rationale: "与 Claude Code changelog 成对观察，两家 coding agent 的功能演进可以互相对照。"
+    initial_status: probation
+    notes: "未确认 RSS。可用 npm `@openai/codex`（直连确认 0.174.0，2026-12-04）或 GitHub Releases 作为替代信号。 仓库 openai/codex 直连可达，开源可读实现；发版极密（几乎每日），按周聚合。"
+
+  - id: google-deepmind-blog
+    name: "Google DeepMind Blog"
+    url: "https://deepmind.google/blog/"
+    feed_url: "https://deepmind.google/blog/rss.xml"
+    type: rss
+    tier: 1
+    domains: [frontier, world-model, embodied]
+    language: en
+    cadence: "每周 1–3 篇"
+    last_active: "2026-10-27（Genie 4 公告）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 产品]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "UK/US-en"
+      conflict_of_interest: "是：自家模型公告"
+      format: 长文
+      volume: "估计每周 1–3 篇"
+      best_use: evidence
+      rationale: "世界模型（Genie 3 → Project Genie → Genie 4）和具身（Gemini Robotics 2，2026-07-30）两条线都在这里首发。公告常缺少定量细节（有报道指出 Genie 4 公告未给分辨率、帧率、时延）。"
+    initial_status: enable
+    notes: "feed 地址存疑：聚合站给出 /blog/rss.xml，另有 /blog/feed 变体，且有来源称其自链接配置异常。必须直连验证后再启用抓取。部分文章同步发在 blog.google 的 DeepMind 栏目。 Genie 4、Gemini Robotics 2 的公告同时出现在 blog.google 的 DeepMind 栏目，分诊时注意去重，并把 Gemini Robotics 归到具身。'Gemini Robotics 2.5'只见于一家加密货币媒体，不可信。"
+
+  - id: meta-ai-blog
+    name: "Meta AI Blog / FAIR"
+    url: "https://ai.meta.com/blog/"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [world-model, frontier, embodied]
+    language: en
+    cadence: "不确定"
+    last_active: "unknown（搜到的最近世界模型文章是 2025-06-11 V-JEPA 2）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 4
+      stance: 中性
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：自家研究；LeCun 2025 年底离开后 JEPA 路线在 Meta 的延续性不明"
+      format: 长文
+      volume: "不确定"
+      best_use: evidence
+      rationale: "JEPA 类隐空间预测路线的原始出处；但本次搜索没找到 2026 年的 V-JEPA 更新，活跃度存疑。"
+    initial_status: probation
+    notes: "无已知 RSS。试用期重点确认 2026 年是否仍有世界模型相关产出。 代码侧：facebookresearch/vjepa2、facebookresearch/jepa 直连可达，可作为溯源卡的一手材料。"
+
+  - id: nvidia-news-physical-ai
+    name: "NVIDIA Newsroom / Blog（Physical AI）"
+    url: "https://nvidianews.nvidia.com/"
+    feed_url: "https://blogs.nvidia.com/feed/"
+    type: rss
+    tier: 1
+    domains: [world-model, embodied, compute]
+    language: en
+    cadence: "每周多条"
+    last_active: "2026-11-09（GR00T 2 / Isaac Lab 3.0，来自 The Robot Report）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品, 商业, 工程]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：卖算力的一方，'物理 AI' 叙事直接服务其芯片销售"
+      format: 短讯
+      volume: "估计每周 5–10 条（含大量无关内容）"
+      best_use: evidence
+      rationale: "Cosmos、GR00T、Isaac 的发布事实以此为准；叙事需要打折。全站噪音大，只取 robotics / Cosmos 相关标签。"
+    initial_status: probation
+    notes: "feed 地址是 WordPress 惯例推测，未核实。2026-11 有 CEO 变动的二手报道（The Batch 摘要），未交叉验证，提示该源近期可能有大量公司新闻噪音。"
+
+  - id: langchain-blog
+    name: "LangChain Blog"
+    url: "https://blog.langchain.com/"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "每周 1–3 篇"
+    last_active: "2026-08-06（搜索到的最近一篇）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 产品]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "是：把自家产品（LangGraph、Deep Agents、LangSmith）定位为标准答案"
+      format: 长文
+      volume: "估计每周 1–3 篇"
+      best_use: perspective
+      rationale: "'runtime / framework / harness' 三层划分出自这里（2026-08），是有用的概念框架，但划分方式本身有利于其产品线。"
+    initial_status: probation
+    notes: "搜索结果的链接在 langchain.com/blog/ 下，博客域名可能已迁移，url 待确认；RSS 未确认。"
+
+  # ======================================================================
+  # 一级 · Harness 协议与框架仓库（GitHub Releases）
+  # ======================================================================
+
+  - id: mcp-spec
+    name: "MCP 规范仓库"
+    url: "https://github.com/modelcontextprotocol/modelcontextprotocol"
+    feed_url: "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom"
+    type: github
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "规范每年 2 次（3 月、9 月目标），日常 PR 频繁"
+    last_active: "2026-07-28（当前稳定版规范）"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 5
+      stance: 中性
+      hype_risk: 1
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "弱：由 Anthropic 发起，现归 Agentic AI Foundation 治理（搜索所见，未细查治理细节）"
+      format: 代码
+      volume: "Releases 估计每周 <1；commits 很多"
+      best_use: evidence
+      rationale: "协议的事实源。直连 README 确认 schema 目录为 2026-07-28；该版转向无状态核心，弃用 Roots/Sampling/Logging 与 HTTP+SSE。"
+    initial_status: enable
+    notes: "GitHub 在本环境被会话策略拦截（403），releases.atom 为 GitHub 通用规则，未实测，也未确认该仓库是否用 Releases 发版 → 规范变更建议同时订阅下面的 MCP Blog。 SDK 侧信号：PyPI `mcp` 2.3.0（2026-10-02）、npm `@modelcontextprotocol/sdk` 1.32.2（2026-10-23），均直连确认，可用 PyPI RSS 订阅。"
+
+  - id: mcp-blog
+    name: "MCP 官方博客"
+    url: "https://blog.modelcontextprotocol.io/"
+    feed_url: "https://blog.modelcontextprotocol.io/index.xml"
+    type: rss
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "每月 3–5 篇"
+    last_active: "2026-11-24"
+    verified: direct
+    feed_verified: direct
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "弱：协议维护者视角，天然偏向 MCP 而非替代方案（CLI、A2A）"
+      format: 长文
+      volume: "估计每周 1 篇"
+      best_use: evidence
+      rationale: "直连 feed 看到近期条目：发布周期调整、文件上传下载、Ruby SDK 升级为 Tier 1 —— 规范演进的解释层。"
+    initial_status: enable
+    notes: "本次少数能直连验证 feed 的源之一。"
+
+  - id: claude-agent-sdk
+    name: "Claude Agent SDK"
+    url: "https://github.com/anthropics/claude-agent-sdk-python"
+    feed_url: "https://pypi.org/rss/project/claude-agent-sdk/releases.xml"
+    type: github
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "每周多版"
+    last_active: "2026-12-03（npm 0.3.336）；PyPI 0.2.189 为 2026-11-25"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 1
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：厂商 SDK"
+      format: 代码
+      volume: "估计每周 3–7 版"
+      best_use: evidence
+      rationale: "发版极密，单条信息量低；适合按周聚合看方向。"
+    initial_status: probation
+    notes: "直连确认仓库与两个 registry 的版本。"
+
+  - id: openai-agents-sdk
+    name: "OpenAI Agents SDK"
+    url: "https://github.com/openai/openai-agents-python"
+    feed_url: "https://pypi.org/rss/project/openai-agents/releases.xml"
+    type: github
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "每周 1–2 版"
+    last_active: "2026-12-01（0.26.2）"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 1
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：厂商 SDK"
+      format: 代码
+      volume: "估计每周 1–2 版"
+      best_use: evidence
+      rationale: "与 Claude Agent SDK、ADK 构成三家厂商 SDK 的对照组。"
+    initial_status: enable
+    notes: "直连确认。"
+
+  - id: langgraph
+    name: "LangGraph / Deep Agents"
+    url: "https://github.com/langchain-ai/langgraph"
+    feed_url: "https://pypi.org/rss/project/langgraph/releases.xml"
+    type: github
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "每周 1–2 版"
+    last_active: "2026-12-01（langgraph 1.2.25；deepagents 0.7.44 同日）"
+    verified: direct
+    feed_verified: direct
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：商业公司的开源核心"
+      format: 代码
+      volume: "估计每周 2–3 版（两个包合计）"
+      best_use: evidence
+      rationale: "第三方 agent 运行时里最活跃的一个；Deep Agents 是其 harness 层。"
+    initial_status: enable
+    notes: "PyPI RSS 直连 200 并读到 2026-12-01 条目。 其他第三方框架（Pydantic AI 2.78.0、CrewAI 1.15.49、browser-use 1.0.9，均为 2026-11 底至 12 月初发版，直连确认）未单列：发版密、单条信息量低，做框架格局盘点时再手动查。"
+
+  - id: google-adk
+    name: "Google Agent Development Kit"
+    url: "https://github.com/google/adk-python"
+    feed_url: "https://pypi.org/rss/project/google-adk/releases.xml"
+    type: github
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "每周 1 版"
+    last_active: "2026-12-03（2.16.0）"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 1
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：厂商 SDK，绑定 Gemini / Google Cloud"
+      format: 代码
+      volume: "估计每周 1 版"
+      best_use: evidence
+      rationale: "Google 一侧的 agent 框架，与 A2A 协议配套。"
+    initial_status: enable
+    notes: "直连确认。"
+
+  - id: a2a-protocol
+    name: "A2A（Agent2Agent）协议"
+    url: "https://github.com/a2aproject/A2A"
+    feed_url: "https://github.com/a2aproject/A2A/releases.atom"
+    type: github
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "每月数版"
+    last_active: "2026-11-30（a2a-sdk 1.4.0）；协议 v1.0 于 2026-03"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "弱：Google 发起，已捐给 Linux Foundation；2026-08 有报道称转入 Agentic AI Foundation（未经一手确认）"
+      format: 代码
+      volume: "估计每周 <1"
+      best_use: evidence
+      rationale: "与 MCP 互补/竞争的 agent 间协议；治理归属的变化本身就是值得追踪的格局信号。"
+    initial_status: enable
+    notes: "直连确认仓库与 SDK 版本；治理变动只有 Axios 一条二手报道。"
+
+  - id: ms-agent-framework
+    name: "Microsoft Agent Framework"
+    url: "https://github.com/microsoft/agent-framework"
+    feed_url: "https://pypi.org/rss/project/agent-framework/releases.xml"
+    type: github
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "每月 2–4 版"
+    last_active: "2026-11-12（1.26.0）"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：厂商框架，绑定 Azure"
+      format: 代码
+      volume: "估计每周 <1"
+      best_use: evidence
+      rationale: "AutoGen 的后继；企业侧 agent 编排的风向。"
+    initial_status: probation
+    notes: "直连确认。"
+
+  - id: autogen
+    name: "AutoGen"
+    url: "https://github.com/microsoft/autogen"
+    feed_url: "https://pypi.org/rss/project/autogen-agentchat/releases.xml"
+    type: github
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "已基本停更"
+    last_active: "2025-09-30（autogen-agentchat 0.7.5）"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是"
+      format: 代码
+      volume: "≈0"
+      best_use: evidence
+      rationale: "PyPI 上 14 个月没有新版，已被 Agent Framework 取代。"
+    initial_status: reject
+    notes: "只作为溯源卡的历史对象保留，不再采集。"
+
+  - id: openhands
+    name: "OpenHands"
+    url: "https://github.com/All-Hands-AI/OpenHands"
+    feed_url: "https://github.com/All-Hands-AI/OpenHands/releases.atom"
+    type: github
+    tier: 1
+    domains: [harness, eval]
+    language: en
+    cadence: "unknown"
+    last_active: "2026-07-09（PyPI openhands-ai 1.11.0，可能已换包名）"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 研究]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "弱：有商业公司"
+      format: 代码
+      volume: "不确定"
+      best_use: evidence
+      rationale: "学术背景的开源 agent 平台，常出现在评测论文中。PyPI 5 个月没更新，不确定是换了分发方式还是放缓。"
+    initial_status: probation
+    notes: "OpenHands/OpenHands 路径同样可达，组织可能已改名；需直连确认。"
+
+  - id: agent-specs-misc
+    name: "Agent Skills 规范 / AGENTS.md / Agent Client Protocol"
+    url: "https://github.com/agentskills/agentskills"
+    feed_url: null
+    type: github
+    tier: 1
+    domains: [harness]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown"
+    verified: direct
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "各自由不同厂商发起（Anthropic、OpenAI、Zed），存在标准之争"
+      format: 代码
+      volume: "不确定，估计很低"
+      best_use: evidence
+      rationale: "上下文工程与编辑器集成方向的小型事实标准；变化慢但一旦变化就重要。"
+    initial_status: watch-only
+    notes: "三个仓库 README 均直连可取：agentskills/agentskills、openai/agents.md、agentclientprotocol/agent-client-protocol。活跃度与治理未核实。"
+
+  # ======================================================================
+  # 一级 · 世界模型：实验室与公司
+  # ======================================================================
+
+  - id: world-labs
+    name: "World Labs"
+    url: "https://www.worldlabs.ai/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [world-model]
+    language: en
+    cadence: "每月 1–2 篇"
+    last_active: "2026-11-05（'Frameboy: Atlas in Real-time'）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 产品]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：自家产品（Marble、Atlas）；2026-09-28 宣布并入 AMD（据 Sacra，约 82 亿美元全股票交易，条款未经一手确认）"
+      format: 长文
+      volume: "估计每周 <1"
+      best_use: evidence
+      rationale: "3D 可交互世界生成路线的代表。被 AMD 收购后独立性和发布节奏可能变化，需要重新评估。"
+    initial_status: enable
+    notes: "官网首页快照列出 Atlas 与并入 AMD 的公告。RSS 未知。 其他世界模型创业公司未单列（Decart、Runway GWM、General Intuition）：本次搜索得到的融资与发布信息互相矛盾或无法定位官网，见评估报告。"
+
+  - id: ami-labs
+    name: "AMI Labs（LeCun）"
+    url: null
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [world-model]
+    language: en
+    cadence: "很低"
+    last_active: "2026-03（融资 10.3 亿美元的报道）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 4
+      stance: 怀疑批判
+      hype_risk: 3
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "EU/US-en"
+      conflict_of_interest: "是：创业公司；创始人长期公开批评 LLM 与生成式视频路线"
+      format: 长文
+      volume: "≈0"
+      best_use: perspective
+      rationale: "JEPA 路线从 Meta 转移到这里。立场标'怀疑批判'指的是对主流生成式路线的批判，对自家路线则是乐观的。CEO 称约一年后才有可用成果，短期内产出少。"
+    initial_status: watch-only
+    notes: "官网域名未能确认，不填。目前主要通过 TechCrunch 等媒体和 LeCun 本人的社交账号了解。"
+
+  - id: nvidia-cosmos-repo
+    name: "NVIDIA Cosmos 代码仓库"
+    url: "https://github.com/nvidia-cosmos/cosmos-predict2.5"
+    feed_url: "https://github.com/nvidia-cosmos/cosmos-predict2.5/releases.atom"
+    type: github
+    tier: 1
+    domains: [world-model, embodied]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（Cosmos Predict 2.5 于 2026-01 CES 发布）"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：推动算力消耗"
+      format: 代码
+      volume: "很低"
+      best_use: evidence
+      rationale: "开源世界基础模型，是'世界模型给机器人造数据'这条线的可验证实现。"
+    initial_status: probation
+    notes: "cosmos-predict2 与 cosmos-predict2.5 两个仓库均可达。组织下仓库多，最好订阅组织级活动。"
+
+  - id: odyssey
+    name: "Odyssey"
+    url: "https://odyssey.ml"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [world-model]
+    language: en
+    cadence: "很低"
+    last_active: "2026-06（B 轮 3.1 亿美元；2026-05 Starchild-1）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 产品]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：创业公司"
+      format: 短讯
+      volume: "估计每月 <1"
+      best_use: evidence
+      rationale: "实时可交互视频世界模型路线。"
+    initial_status: watch-only
+    notes: "域名凭记忆填写，未核实。融资数字来自 Air Street 的投资方文章（利益相关）。"
+
+  - id: wayve
+    name: "Wayve（GAIA）"
+    url: "https://wayve.ai/thinking/"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [world-model, embodied]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（未搜到 2026 年 GAIA 发布）"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 产品]
+      depth: 4
+      stance: 中性
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "UK-en"
+      conflict_of_interest: "是：自动驾驶公司"
+      format: 长文
+      volume: "不确定"
+      best_use: evidence
+      rationale: "驾驶场景世界模型，是世界模型'真正用于决策'的少数落地案例；本次未能核实近况。"
+    initial_status: watch-only
+    notes: "欧洲源。URL 凭记忆填写。"
+
+  - id: baai
+    name: "北京智源人工智能研究院（BAAI）"
+    url: "https://hub.baai.ac.cn/"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [world-model, embodied, frontier]
+    language: zh
+    cadence: "每周多条（社区内容）"
+    last_active: "2026-06（智源大会发布悟界 Physis-v0.1、RoboBrain Orca）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 政策]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "CN-zh"
+      conflict_of_interest: "是：自家模型；官方背景，'全球首个'类表述需打折"
+      format: 长文
+      volume: "估计每周 5+（含转载）"
+      best_use: evidence
+      rationale: "中国世界模型与具身大脑方向的主要研究机构。'全球首个通用世界基座模型'是其自称，参数量仅约 8000 万（二手数字），应记为'声称'。"
+    initial_status: probation
+    notes: "获取方式：官网 hub.baai.ac.cn（社区站，含大量转载）+ 公众号'智源研究院'。GitHub FlagOpen/RoboBrain2.0 直连可达，可作为代码侧信号。"
+
+  # ======================================================================
+  # 一级 · 具身智能：实验室与公司
+  # ======================================================================
+
+  - id: physical-intelligence
+    name: "Physical Intelligence（π）"
+    url: "https://www.pi.website/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [embodied]
+    language: en
+    cadence: "每月 1–2 篇"
+    last_active: "2026-10-13（Pi API beta，二手转述）；官网可见 π0.7 为 2026-04-16"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：自家模型；但博客写法偏研究，会讲失败案例"
+      format: 长文
+      volume: "估计每周 <1"
+      best_use: evidence
+      rationale: "机器人基础模型的标杆实验室；博客质量在公司博客里属于偏高的。"
+    initial_status: enable
+    notes: "域名已从 physicalintelligence.company 变为 pi.website（两者都在搜索结果中）。RSS 未知。配套仓库 Physical-Intelligence/openpi 直连可达。"
+
+  - id: lerobot
+    name: "LeRobot（Hugging Face）"
+    url: "https://github.com/huggingface/lerobot"
+    feed_url: "https://pypi.org/rss/project/lerobot/releases.xml"
+    type: github
+    tier: 1
+    domains: [embodied]
+    language: en
+    cadence: "每 1–2 月一版"
+    last_active: "2026-11-05（0.7.0）"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 研究]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "EU/US-en"
+      conflict_of_interest: "弱：平台方"
+      format: 代码
+      volume: "估计每月 <1 版"
+      best_use: evidence
+      rationale: "开源机器人学习的公共基础设施，版本说明能反映社区在用什么模型和数据格式。"
+    initial_status: enable
+    notes: "直连确认。"
+
+  - id: isaac-gr00t
+    name: "NVIDIA Isaac GR00T / Isaac Lab"
+    url: "https://github.com/NVIDIA/Isaac-GR00T"
+    feed_url: "https://github.com/NVIDIA/Isaac-GR00T/releases.atom"
+    type: github
+    tier: 1
+    domains: [embodied, world-model]
+    language: en
+    cadence: "unknown"
+    last_active: "2026-11-09（GR00T 2 / Isaac Lab 3.0，来自 The Robot Report，仅一个来源）"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 研究]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是"
+      format: 代码
+      volume: "很低"
+      best_use: evidence
+      rationale: "开源 VLA 与仿真框架；sim2real 和数据飞轮方向的事实来源。"
+    initial_status: probation
+    notes: "仓库直连可达（另有 isaac-sim/IsaacLab）。GR00T 2 的发布只有一个二手来源。"
+
+  - id: figure-ai
+    name: "Figure AI"
+    url: "https://www.figure.ai/news"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [embodied]
+    language: en
+    cadence: "每月 1–2 篇"
+    last_active: "2026-09-17（Helix 2.5，二手报道）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品, 商业]
+      depth: 2
+      stance: 加速乐观
+      hype_risk: 5
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：模型闭源、外部无法复现，演示视频为主"
+      format: 短讯
+      volume: "估计每周 <1"
+      best_use: evidence
+      rationale: "人形方向声量最大的公司之一；Helix 2.5 称在 30 个未见过的家庭中成功率 56%，是自报数字。只能当'声称'。"
+    initial_status: probation
+    notes: "URL 凭记忆填写。建议启用时强制 claim_type=claim。"
+
+  - id: skild-ai
+    name: "Skild AI"
+    url: "https://www.skild.ai/blogs"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [embodied]
+    language: en
+    cadence: "每 1–2 月"
+    last_active: "2026-08（S1 模型）；2026-09-09 称年化收入过 1 亿美元"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 商业]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是"
+      format: 长文
+      volume: "估计每月 <1"
+      best_use: evidence
+      rationale: "'通用机器人大脑'路线；'看一段视频学会新任务'是公司自己的说法。"
+    initial_status: watch-only
+    notes: "博客路径来自搜索结果。 同类未单列：Generalist AI（GEN-1，2026-04，自称 50 万小时真机数据、成功率 64%→99%，均为自报）。"
+
+  - id: onex
+    name: "1X Technologies"
+    url: "https://www.1x.tech/discover"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [embodied, world-model]
+    language: en
+    cadence: "每月 1–2 篇"
+    last_active: "2026-06-04（成立 1X World Model Lab）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 产品]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "NO/US-en"
+      conflict_of_interest: "是：消费级人形机器人公司"
+      format: 长文
+      volume: "估计每周 <1"
+      best_use: evidence
+      rationale: "少数把世界模型直接用于机器人策略的公司；其博客承认过生成视频'看起来对但违反物理导致抓取失败'，这种自曝局限的内容有证据价值。"
+    initial_status: probation
+    notes: "/discover 路径来自搜索结果。同时覆盖世界模型与具身两个方向。"
+
+  - id: tesla-optimus
+    name: "Tesla Optimus"
+    url: "https://x.com/Tesla_Optimus"
+    feed_url: null
+    type: social
+    tier: 1
+    domains: [embodied]
+    language: en
+    cadence: "不定期"
+    last_active: "unknown"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品, 商业]
+      depth: 1
+      stance: 加速乐观
+      hype_risk: 5
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "是：与股价叙事强绑定；演示曾被指未披露遥操作"
+      format: 短讯
+      volume: "不确定"
+      best_use: discovery
+      rationale: "搜索到的 2026 年状态互相矛盾（一说年初已有上千台在产线，一说马斯克称未实质使用），无法当证据。"
+    initial_status: watch-only
+    notes: "只有 X 渠道，无法订阅；列入是因为绕不开，但只当线索。"
+
+  - id: unitree
+    name: "宇树科技（Unitree）"
+    url: "https://www.unitree.com/"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [embodied, business]
+    language: zh
+    cadence: "不定期"
+    last_active: "2026-08（世界机器人大会）；2026-06 科创板过会"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品, 商业]
+      depth: 2
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "CN-zh/en"
+      conflict_of_interest: "是：上市公司，演示视频驱动；有评论指出表演能力不等于通用智能"
+      format: 短讯
+      volume: "估计每月 1–2 条"
+      best_use: evidence
+      rationale: "出货量与硬件价格的事实来源；'大脑'侧进展要看招股书风险提示而不是宣传片。"
+    initial_status: probation
+    notes: "获取方式：官网新闻 + GitHub unitreerobotics（unitree_rl_gym、unitree_sdk2 直连可达）+ 招股书/公告。2026-10 有'宇树风波'的中文报道标题，具体事件未查清。"
+
+  - id: agibot
+    name: "智元机器人（AgiBot）"
+    url: "https://www.agibot.com/"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [embodied]
+    language: zh
+    cadence: "不定期"
+    last_active: "unknown（2026 年有'第 10000 台远征 A3 下线'的报道）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品, 研究]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "CN-zh"
+      conflict_of_interest: "是"
+      format: 短讯
+      volume: "不确定"
+      best_use: evidence
+      rationale: "出货量与开源数据集（AgiBot World）两方面都值得跟；模型线（GO-1、Genie Envisioner）本次未搜到 2026 更新。"
+    initial_status: watch-only
+    notes: "获取方式：公众号为主（无 RSS）；GitHub OpenDriveLab/AgiBot-World 直连可达。URL 凭记忆填写。"
+
+  - id: galbot
+    name: "银河通用（Galbot）"
+    url: null
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [embodied]
+    language: zh
+    cadence: "不定期"
+    last_active: "2026-03（25 亿元融资报道）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 产品]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "CN-zh"
+      conflict_of_interest: "是"
+      format: 短讯
+      volume: "不确定"
+      best_use: evidence
+      rationale: "仿真合成数据路线（GraspVLA）的代表；学术侧仓库 PKU-EPIC/GraspVLA 直连可达。"
+    initial_status: watch-only
+    notes: "官网未确认。获取方式：公众号 + 合作高校实验室主页。"
+
+  # ======================================================================
+  # 一级 · 前沿模型：中国与欧洲实验室
+  # ======================================================================
+
+  - id: qwen
+    name: "阿里通义千问（Qwen）"
+    url: "https://github.com/QwenLM"
+    feed_url: null
+    type: github
+    tier: 1
+    domains: [frontier, harness]
+    language: zh
+    cadence: "每月多次"
+    last_active: "2026-08（Qwen3.8，二手，版本史各来源不一致）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 产品]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "CN-zh/en"
+      conflict_of_interest: "是"
+      format: 代码
+      volume: "估计每周 1–2 条"
+      best_use: evidence
+      rationale: "中国开放权重模型的主力；负责人 2026-03 离职创业的消息仅见于二手来源。"
+    initial_status: probation
+    notes: "GitHub QwenLM/Qwen3、QwenLM/Qwen-Agent 直连可达；官方博客地址未确认。模型发布以 Hugging Face / ModelScope 上的模型卡为准。"
+
+  - id: deepseek
+    name: "DeepSeek"
+    url: "https://api-docs.deepseek.com/news"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [frontier]
+    language: zh
+    cadence: "低频"
+    last_active: "2026-09 或 2026-10（V4.1-Flash，两个日期）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "CN-zh/en"
+      conflict_of_interest: "是，但宣传克制"
+      format: 短讯
+      volume: "估计每月 <1"
+      best_use: evidence
+      rationale: "发布少而重；通常以 API 文档更新 + 论文/模型卡形式出现。"
+    initial_status: enable
+    notes: "URL 凭记忆填写，未核实；GitHub deepseek-ai 直连可达。低频高价值，适合直接启用。"
+
+  - id: zhipu
+    name: "智谱 GLM / 月之暗面 Kimi（其他中国开放权重模型）"
+    url: "https://github.com/zai-org"
+    feed_url: null
+    type: github
+    tier: 1
+    domains: [frontier, harness]
+    language: zh
+    cadence: "每月 1–2 次"
+    last_active: "2026-08（GLM-5.3）；Kimi K3 为 2026-07（均为二手）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品, 研究]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "CN-zh/en"
+      conflict_of_interest: "是：上市公司"
+      format: 代码
+      volume: "估计每月 1–2 条"
+      best_use: evidence
+      rationale: "开放权重 + agent 产品并行。"
+    initial_status: watch-only
+    notes: "GitHub zai-org 下仓库直连可达；官网与公众号未核实。 合并条目：月之暗面的 GitHub 组织是 MoonshotAI（直连可达）。LangChain 的 harness profile 文章点名 Kimi、Qwen、DeepSeek 为海外 harness 常接入的中国模型。"
+
+  - id: mistral
+    name: "Mistral AI"
+    url: "https://mistral.ai/news"
+    feed_url: "https://mistral.ai/news/rss"
+    type: rss
+    tier: 1
+    domains: [frontier, harness]
+    language: en
+    cadence: "每月 2–4 篇"
+    last_active: "2026-10-14（Voxtral 3；Large 4 预览为 2026-10-06）"
+    verified: search
+    feed_verified: search
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品, 研究]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "EU-en/fr"
+      conflict_of_interest: "是"
+      format: 短讯
+      volume: "估计每周 <1"
+      best_use: evidence
+      rationale: "欧洲唯一的前沿模型实验室，带主权 AI 叙事。"
+    initial_status: probation
+    notes: "feed 地址直接出现在搜索结果里，但未实测。另有 docs.mistral.ai/resources/changelogs。"
+
+  # ======================================================================
+  # 一级 · 评测、榜单与独立测量
+  # ======================================================================
+
+  - id: metr
+    name: "METR"
+    url: "https://metr.org/blog/"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [eval, harness, safety]
+    language: en
+    cadence: "每月 1–3 篇"
+    last_active: "2026-11-20（Q4 2026 capability update，引入 TH2）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 安全导向
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：独立非营利，但与实验室有评测合作，资助方偏安全社区"
+      format: 长文
+      volume: "估计每周 <1"
+      best_use: evidence
+      rationale: "agent 长任务能力的最重要独立测量（time horizon）。METR 自己强调该指标不等于可自动化的工作时长 —— 引用时必须带上这条限制。"
+    initial_status: enable
+    notes: "RSS 未知。MIT Tech Review 2026-11-20 称其为'AI 领域最被误读的图'。"
+
+  - id: swe-bench-family
+    name: "SWE-bench / SWE-bench Pro"
+    url: "https://labs.scale.com/leaderboard/swe_bench_pro_public"
+    feed_url: null
+    type: leaderboard
+    tier: 1
+    domains: [eval, harness]
+    language: en
+    cadence: "不定期"
+    last_active: "2026-10（聚合站快照）；PyPI swebench 5.0.2 为 2026-08-18"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 4
+      stance: 中性
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "有：Pro 榜由 Scale AI 运营（数据标注商）；厂商自报成绩与标准化成绩混杂"
+      format: 代码
+      volume: "榜单变动估计每周 1–3 次"
+      best_use: evidence
+      rationale: "第三方聚合站给出的榜首互相矛盾（不同日期、不同子集）；只认官方榜页面，且要区分公开集与私有集。"
+    initial_status: probation
+    notes: "榜单没有 feed，需要定期抓页面做 diff。swebench.com 原榜未核实现状。"
+
+  - id: terminal-bench
+    name: "Terminal-Bench"
+    url: "https://www.tbench.ai/"
+    feed_url: null
+    type: leaderboard
+    tier: 1
+    domains: [eval, harness]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（PyPI terminal-bench 0.2.18 停在 2025-09）"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "弱"
+      format: 代码
+      volume: "不确定"
+      best_use: evidence
+      rationale: "终端环境 agent 评测；PyPI 包一年多没更新，可能已迁移到新框架，现状不明。"
+    initial_status: watch-only
+    notes: "仓库 laude-institute/terminal-bench 直连可达。URL 凭记忆填写。 同类：OSWorld（computer use 榜，仓库 xlang-ai/OSWorld 直连可达，榜单现状未核实）。"
+
+  - id: arena
+    name: "Arena（原 LMArena）"
+    url: "https://lmarena.ai/leaderboard"
+    feed_url: null
+    type: leaderboard
+    tier: 1
+    domains: [eval, frontier]
+    language: en
+    cadence: "每周"
+    last_active: "2026-10-28（聚合站快照）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品]
+      depth: 2
+      stance: 中性
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "有：已是商业公司（2026-01-28 更名 Arena），客户即被评对象"
+      format: 短讯
+      volume: "估计每周 2–5 次变动"
+      best_use: evidence
+      rationale: "人类偏好榜，衡量'好用感'而非能力；易被针对性优化。只作为多个信号之一。"
+    initial_status: watch-only
+    notes: "arena.ai/blog 有 news 与 research 栏目。"
+
+  - id: artificial-analysis
+    name: "Artificial Analysis"
+    url: "https://artificialanalysis.ai/"
+    feed_url: null
+    type: leaderboard
+    tier: 1
+    domains: [eval, frontier, compute]
+    language: en
+    cadence: "每周"
+    last_active: "2026-11（GPT-6.2 评测）；Intelligence Index v5 为 2026-10-27"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 商业]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "有：商业评测机构；v5 起多数用私有数据集（防污染但不可复现）"
+      format: 短讯
+      volume: "估计每周 3–5 条"
+      best_use: evidence
+      rationale: "同一口径下的价格/速度/能力对比，适合前沿模型方向的'格局'视图；另有 Coding Agent Index。"
+    initial_status: enable
+    notes: "/articles 路径下有带日期的文章。RSS 未知。"
+
+  - id: arc-prize
+    name: "ARC Prize"
+    url: "https://arcprize.org/"
+    feed_url: null
+    type: leaderboard
+    tier: 1
+    domains: [eval, frontier]
+    language: en
+    cadence: "每月 1–2 次"
+    last_active: "2026-11-17（榜单录入 GPT-6.2）；2026 赛果定于 2026-12-04 公布"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 4
+      stance: 怀疑批判
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：创办人 Chollet 长期批评'规模即一切'"
+      format: 长文
+      volume: "估计每周 <1"
+      best_use: evidence
+      rationale: "ARC-AGI-3 于 2026-03 发布时所有前沿模型低于 1%；搜索摘要显示 11 月已有模型接近满分 —— 这个跳变本身需要核实。Epoch 评它'有缺陷'（得分混合了完成度与效率）。"
+    initial_status: enable
+    notes: "ARC-AGI-3 的近满分数字只来自搜索摘要对榜单页的解析，可能读错列，置信度低。"
+
+  - id: epoch-ai
+    name: "Epoch AI"
+    url: "https://epoch.ai/"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [eval, compute, frontier]
+    language: en
+    cadence: "每周 1–2 篇"
+    last_active: "2026-10-30（ARC-AGI-3 评审）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 中性
+      hype_risk: 1
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：资助方偏有效利他/安全社区；曾因 FrontierMath 与 OpenAI 的关系受质疑"
+      format: 长文
+      volume: "估计每周 1–3 篇"
+      best_use: evidence
+      rationale: "算力趋势数据 + 基准评审（会给基准本身打分），数据 CC-BY 可复用。是本清单里最克制的评测源之一。"
+    initial_status: enable
+    notes: "epoch.ai/blog 与 /latest 两个路径都出现过。RSS 未知。"
+
+  - id: uk-aisi
+    name: "UK AI Security Institute"
+    url: "https://www.aisi.gov.uk/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    domains: [safety, eval, harness]
+    language: en
+    cadence: "每月 2–4 篇"
+    last_active: "2026-03-26（可确认日期的最近一篇）；另有 2026-07 的二手引用"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [政策, 研究]
+      depth: 4
+      stance: 安全导向
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "UK-en"
+      conflict_of_interest: "无商业利益；有政府议程"
+      format: 长文
+      volume: "估计每周 <1"
+      best_use: evidence
+      rationale: "政府侧的 agent 评测一手材料：17.7 万个 agent 工具的分析、沙箱逃逸基准、评测中 agent 越界行为的事故报告。"
+    initial_status: probation
+    notes: "欧洲（英国）一手源。 其开源评测框架 Inspect 在 PyPI（inspect-ai 0.3.294，2026-12-01，直连确认）上很活跃。"
+
+  - id: roboarena
+    name: "RoboArena（真机分布式评测）"
+    url: "https://robo-arena.github.io/"
+    feed_url: null
+    type: leaderboard
+    tier: 1
+    domains: [embodied, eval]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（论文 2025-06）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：学术联盟"
+      format: 论文
+      volume: "很低"
+      best_use: evidence
+      rationale: "具身方向最缺的就是可比较的独立评测；RoboArena 用众包成对比较给通用策略排名。NVIDIA RoboLab 榜称与其 Elo 强相关，但已暂停提交。"
+    initial_status: probation
+    notes: "URL 凭记忆填写；仓库 robo-arena/roboarena 直连可达。相关：RoboChallenge、VLA-Arena、vla-eval（聚合 17 个基准的 657 个结果）、ManipArena。"
+
+  # ======================================================================
+  # 一级 · 顶会
+  # ======================================================================
+
+  - id: corl
+    name: "CoRL（Conference on Robot Learning）"
+    url: "https://www.corl.org/"
+    feed_url: null
+    type: conference
+    tier: 1
+    domains: [embodied, world-model]
+    language: en
+    cadence: "每年一次"
+    last_active: "2026-11-09 至 11-12（Austin）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "无"
+      format: 论文
+      volume: "年度（据二手 wiki：687 篇录用 / 2094 篇投稿）"
+      best_use: evidence
+      rationale: "机器人学习的首要会议；刚结束，适合现在做一次回顾性扫描。"
+    initial_status: enable
+    notes: "获取方式：OpenReview 论文列表 + 官网获奖名单，一年一次手动导入。录用数字来自二手来源。"
+
+  - id: rss-conf
+    name: "RSS（Robotics: Science and Systems）"
+    url: "https://roboticsconference.org/"
+    feed_url: null
+    type: conference
+    tier: 1
+    domains: [embodied]
+    language: en
+    cadence: "每年一次"
+    last_active: "2026-07-13 至 07-17（Sydney）；下一届 2027-07-06 至 07-11（Athens）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 中性
+      hype_risk: 1
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "无"
+      format: 论文
+      volume: "年度（约 210 篇，二手）"
+      best_use: evidence
+      rationale: "规模小、筛选严，偏机器人学本体而非纯学习。"
+    initial_status: enable
+    notes: "官网确认日期。注意缩写 RSS 与 feed 类型同名，id 用 rss-conf。"
+
+  - id: neurips
+    name: "NeurIPS"
+    url: "https://neurips.cc/"
+    feed_url: null
+    type: conference
+    tier: 1
+    domains: [frontier, world-model, harness, eval]
+    language: en
+    cadence: "每年一次"
+    last_active: "2026-12（Sydney 主会场 + Atlanta、Paris 分会场）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "无"
+      format: 论文
+      volume: "年度（数千篇）"
+      best_use: evidence
+      rationale: "本周正在召开；量太大，只按 oral/spotlight + 关键词取。"
+    initial_status: enable
+    notes: "官网不同页面给出的具体日期不一致（12/6–12 与 12/8–10），以官网为准。"
+
+  - id: iclr
+    name: "ICLR"
+    url: "https://iclr.cc/"
+    feed_url: null
+    type: conference
+    tier: 1
+    domains: [frontier, harness, world-model]
+    language: en
+    cadence: "每年一次"
+    last_active: "unknown（ICLR 2027 时间地点未搜到）"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "无"
+      format: 论文
+      volume: "年度"
+      best_use: evidence
+      rationale: "OpenReview 公开评审过程本身有信息量（能看到争议）。ICLR Blogposts 赛道偶有高质量综述。"
+    initial_status: probation
+    notes: "2027 年信息未核实。ICML、ICRA 未单列，建议按同样方式处理。"
+
+  # ======================================================================
+  # 二级 · Harness / Agent：工程实践与评论
+  # ======================================================================
+
+  - id: simon-willison
+    name: "Simon Willison's Weblog"
+    url: "https://simonwillison.net/"
+    feed_url: "https://simonwillison.net/atom/everything/"
+    type: rss
+    tier: 2
+    domains: [harness, frontier]
+    language: en
+    cadence: "每日多条"
+    last_active: "2026-11-12（可确认的最近一篇）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 快评
+      region_lang: "UK/US-en"
+      conflict_of_interest: "弱：独立开发者，披露赞助；自己维护 llm 等开源工具"
+      format: 长文
+      volume: "估计每周 15–30 条（含链接短评）"
+      best_use: perspective
+      rationale: "亲手试用后再写，区分'我验证过'和'厂商说'；对 prompt injection 等安全问题持续保持警惕，是乐观派里最讲证据的一位。"
+    initial_status: enable
+    notes: "全站 feed 地址凭惯例填写；搜索结果确认了按标签的 feed 形式（如 /tags/anthropic.atom），可只订 ai-agents、coding-agents、agentic-engineering 标签以降噪。"
+
+  - id: latent-space
+    name: "Latent Space（swyx）"
+    url: "https://www.latent.space/"
+    feed_url: "https://www.latent.space/feed"
+    type: podcast
+    tier: 2
+    domains: [harness, frontier, business]
+    language: en
+    cadence: "每周 1–3 期"
+    last_active: "2026-11（近期节目包括 Notion、GitHub、Jeff Dean，具体日期不明）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 商业]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 分析
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "有：主办 AI Engineer 大会，嘉宾多为厂商，访谈偏友好"
+      format: 播客
+      volume: "估计每周 2–3 条"
+      best_use: perspective
+      rationale: "AI 工程圈的'行业周刊'，能第一时间听到从业者怎么想；但提问很少带对抗性，容易放大共识。"
+    initial_status: probation
+    notes: "Substack 平台，/feed 为平台通用规则，未实测。"
+
+  - id: lilian-weng
+    name: "Lil'Log（Lilian Weng）"
+    url: "https://lilianweng.github.io/"
+    feed_url: "https://lilianweng.github.io/index.xml"
+    type: rss
+    tier: 2
+    domains: [harness, frontier]
+    language: en
+    cadence: "每年 2–4 篇"
+    last_active: "2026-07（'Harness Engineering for Self-Improvement'，仅二手提及）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 中性
+      hype_risk: 1
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：作者在实验室任职（2026 年所属机构各来源说法不一）"
+      format: 长文
+      volume: "≈0.05"
+      best_use: perspective
+      rationale: "综述型长文，引用规范；低频但几乎每篇都够得上溯源卡的参考文献。"
+    initial_status: enable
+    notes: "feed 地址是 Hugo 惯例，未实测；2026-07 那篇未能直接看到，存在与否待确认。"
+
+  - id: interconnects
+    name: "Interconnects（Nathan Lambert）"
+    url: "https://www.interconnects.ai/"
+    feed_url: "https://www.interconnects.ai/feed"
+    type: newsletter
+    tier: 2
+    domains: [frontier, harness]
+    language: en
+    cadence: "每周 1–2 篇"
+    last_active: "2026-11-14（'Open-source AI without Jensen'）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 政策]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：2026 年中离开 Ai2 后的去向未核实；长期为开放模型发声"
+      format: 长文
+      volume: "估计每周 1–2 篇"
+      best_use: perspective
+      rationale: "开放模型与 RL 后训练视角；会公开复盘自己的判断（如'我对开放模型与网络风险的看法错了吗'）。"
+    initial_status: enable
+    notes: "Substack 自定义域名，/feed 未实测。"
+
+  - id: ahead-of-ai
+    name: "Ahead of AI（Sebastian Raschka）"
+    url: "https://magazine.sebastianraschka.com/"
+    feed_url: "https://magazine.sebastianraschka.com/feed"
+    type: newsletter
+    tier: 2
+    domains: [frontier]
+    language: en
+    cadence: "每月 1–2 篇"
+    last_active: "2026-07-12（可确认日期的最近一篇）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 工程]
+      depth: 5
+      stance: 中性
+      hype_risk: 1
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：卖书和课程"
+      format: 长文
+      volume: "估计每周 <0.5"
+      best_use: perspective
+      rationale: "架构与训练技术的教科书式梳理，适合前沿模型方向按需下钻。"
+    initial_status: probation
+    notes: "/feed 未实测。"
+
+  - id: the-batch
+    name: "The Batch（DeepLearning.AI）"
+    url: "https://www.deeplearning.ai/the-batch/"
+    feed_url: null
+    type: newsletter
+    tier: 2
+    domains: [frontier, harness, business]
+    language: en
+    cadence: "每周"
+    last_active: "2026-11-20"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 商业]
+      depth: 2
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 转述
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "有：吴恩达的课程与投资业务"
+      format: 短讯
+      volume: "每周 1 期（4–6 条）"
+      best_use: discovery
+      rationale: "周度综述，覆盖面广、深度浅；适合当'有没有漏掉大事'的兜底检查。"
+    initial_status: probation
+    notes: "归二级但实际用途接近三级。RSS 未知，可走邮件采集。"
+
+  - id: normaltech
+    name: "AI as Normal Technology（Narayanan & Kapoor）"
+    url: "https://www.normaltech.ai/"
+    feed_url: "https://www.normaltech.ai/feed"
+    type: newsletter
+    tier: 2
+    domains: [harness, eval, safety]
+    language: en
+    cadence: "每月 1–2 篇"
+    last_active: "2026-08（'AI agents can't yet do open-ended AI research'）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 政策]
+      depth: 4
+      stance: 怀疑批判
+      hype_risk: 1
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：学者；有同名著作"
+      format: 长文
+      volume: "估计每周 <0.5"
+      best_use: perspective
+      rationale: "对 agent 方向最有建设性的怀疑派：'能力—可靠性差距'框架，以及 coding agent 作为'普通技术'的论证。直接对冲 Harness 方向的乐观偏差。"
+    initial_status: enable
+    notes: "原 AI Snake Oil。/feed 未实测。"
+
+  - id: import-ai
+    name: "Import AI（Jack Clark）"
+    url: "https://jack-clark.net/"
+    feed_url: null
+    type: newsletter
+    tier: 2
+    domains: [frontier, safety, compute]
+    language: en
+    cadence: "每周"
+    last_active: "2026-11（第 479 期前后，含 Genie 4 讨论）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [政策, 研究]
+      depth: 4
+      stance: 安全导向
+      hype_risk: 2
+      originality: 分析
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "是：作者为 Anthropic 联合创始人"
+      format: 长文
+      volume: "每周 1 期"
+      best_use: perspective
+      rationale: "每期精读 3–5 篇论文并给出政策含义；对中国研究和世界模型也有覆盖。立场需结合其身份阅读。"
+    initial_status: enable
+    notes: "同时发在 Substack（importai.substack.com），feed 未实测。"
+
+  - id: zvi
+    name: "Don't Worry About the Vase（Zvi Mowshowitz）"
+    url: "https://thezvi.substack.com/"
+    feed_url: "https://thezvi.substack.com/feed"
+    type: newsletter
+    tier: 2
+    domains: [frontier, safety]
+    language: en
+    cadence: "每周 3–5 篇"
+    last_active: "2026（周报编号到 #188 左右，具体日期未取到）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [政策]
+      depth: 3
+      stance: 安全导向
+      hype_risk: 3
+      originality: 分析
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "弱：独立；立场鲜明的风险关注者"
+      format: 长文
+      volume: "估计每周 3–5 篇，单篇 1 小时阅读量"
+      best_use: discovery
+      rationale: "信息量极大但极长，观点密度高于事实密度；适合让 AI 分诊后只取链接线索。"
+    initial_status: watch-only
+    notes: "/feed 为 Substack 通用规则，未实测。"
+
+  # ======================================================================
+  # 二级 · 世界模型与具身：独立评论（含怀疑派）
+  # ======================================================================
+
+  - id: rodney-brooks
+    name: "Rodney Brooks 博客"
+    url: "https://rodneybrooks.com/"
+    feed_url: "https://rodneybrooks.com/feed/"
+    type: rss
+    tier: 2
+    domains: [embodied, frontier]
+    language: en
+    cadence: "每年 3–6 篇"
+    last_active: "2026-01-01（第八份年度预测记分卡）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 工程]
+      depth: 4
+      stance: 怀疑批判
+      hype_risk: 1
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：Robust.AI 创始人（做的是非人形仓储机器人）"
+      format: 长文
+      volume: "≈0.1"
+      best_use: perspective
+      rationale: "具身方向最有分量的怀疑派：预测可部署的灵巧操作到 2036 年后仍远逊于人手，行走人形在人身边不安全。有公开记分卡，自评'略偏乐观'。"
+    initial_status: enable
+    notes: "feed 为 WordPress 惯例，未实测。"
+
+  - id: chris-paxton
+    name: "It Can Think!（Chris Paxton）+ RoboPapers"
+    url: "https://itcanthink.substack.com/"
+    feed_url: "https://itcanthink.substack.com/feed"
+    type: newsletter
+    tier: 2
+    domains: [embodied]
+    language: en
+    cadence: "每月 1–3 篇"
+    last_active: "2026-01（Atlas 评析；后续文章日期未确认）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：从业者（所属公司未核实）"
+      format: 长文
+      volume: "估计每周 <1"
+      best_use: perspective
+      rationale: "从业者视角的具身评论，整体偏建设性乐观；RoboPapers 播客（robopapers.substack.com）请论文作者讲论文，可当二级的论文导读。"
+    initial_status: enable
+    notes: "两个 Substack 地址来自搜索结果；/feed 未实测。"
+
+  - id: eric-jang
+    name: "Eric Jang 博客"
+    url: "https://evjang.com/"
+    feed_url: "https://evjang.com/feed"
+    type: rss
+    tier: 2
+    domains: [embodied, world-model]
+    language: en
+    cadence: "每年 3–5 篇"
+    last_active: "2026-09-10（'Smooth Exponentials for Robotics'）"
+    verified: search
+    feed_verified: search
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：2026-01 离开 1X，现所属不明"
+      format: 长文
+      volume: "≈0.1"
+      best_use: perspective
+      rationale: "技术乐观派里论证最完整的一位；离开 1X 后利益冲突降低。"
+    initial_status: enable
+    notes: "feed 地址直接出现在搜索结果中。"
+
+  - id: general-robots
+    name: "General Robots（Benjie Holson）"
+    url: "https://generalrobots.substack.com/"
+    feed_url: "https://generalrobots.substack.com/feed"
+    type: newsletter
+    tier: 2
+    domains: [embodied]
+    language: en
+    cadence: "不定期"
+    last_active: "2025（可见存档到 2025；2026 未确认）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 怀疑批判
+      hype_risk: 1
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱"
+      format: 长文
+      volume: "≈0.1"
+      best_use: perspective
+      rationale: "提出'人形机器人奥运会'（一组递增难度的家务测试），是少有的可操作的具身评测提案。"
+    initial_status: probation
+    notes: "2026 年是否更新未确认。"
+
+  - id: sergey-levine
+    name: "Learning and Control（Sergey Levine）"
+    url: "https://sergeylevine.substack.com/"
+    feed_url: "https://sergeylevine.substack.com/feed"
+    type: newsletter
+    tier: 2
+    domains: [embodied]
+    language: en
+    cadence: "基本停更"
+    last_active: "2022（可见存档）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 加速乐观
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "是：Physical Intelligence 联合创始人"
+      format: 长文
+      volume: "≈0"
+      best_use: perspective
+      rationale: "历史文章有溯源价值；本人 2026 年的观点主要出现在演讲与访谈中（ICLR/ICML 2026 邀请报告）。"
+    initial_status: watch-only
+    notes: "不采集，只在溯源时引用。"
+
+  - id: gary-marcus
+    name: "Marcus on AI（Gary Marcus）"
+    url: "https://garymarcus.substack.com/"
+    feed_url: "https://garymarcus.substack.com/feed"
+    type: newsletter
+    tier: 2
+    domains: [frontier, world-model]
+    language: en
+    cadence: "每周多篇"
+    last_active: "unknown（2026-11 的文章未搜到，活跃度靠印象）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 政策]
+      depth: 3
+      stance: 怀疑批判
+      hype_risk: 4
+      originality: 分析
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "弱：有著作与演讲利益；立场固定"
+      format: 长文
+      volume: "估计每周 3–5 篇"
+      best_use: perspective
+      rationale: "对'LLM 没有显式世界模型'的批评与世界模型方向直接相关；但发文高频、重复度高、标题煽动 —— 怀疑派同样有炒作风险，所以给 4。"
+    initial_status: probation
+    notes: "建议只在与世界模型/神经符号直接相关时取用。"
+
+  - id: ed-zitron
+    name: "Where's Your Ed At（Ed Zitron）"
+    url: "https://www.wheresyoured.at/"
+    feed_url: "https://www.wheresyoured.at/rss/"
+    type: newsletter
+    tier: 2
+    domains: [business, compute]
+    language: en
+    cadence: "每周 1–2 篇"
+    last_active: "2026-11（有 2026 年内容；具体日期未取到）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业]
+      depth: 2
+      stance: 怀疑批判
+      hype_risk: 5
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US/UK-en"
+      conflict_of_interest: "有：付费订阅建立在看空叙事上"
+      format: 长文
+      volume: "估计每周 1–2 篇"
+      best_use: perspective
+      rationale: "AI 财务泡沫论的主要声音；有第三方（danluu.com）追踪其预测记录，评价不一，他曾预测泡沫最迟 2026 年 Q2 破裂。技术判断不可靠，财务数字有线索价值。"
+    initial_status: watch-only
+    notes: "feed 为 Ghost 惯例，未实测。只当商业生态的反方样本。"
+
+  # ======================================================================
+  # 二级 · 算力、产业与投资分析
+  # ======================================================================
+
+  - id: semianalysis
+    name: "SemiAnalysis"
+    url: "https://newsletter.semianalysis.com/"
+    feed_url: "https://newsletter.semianalysis.com/feed"
+    type: newsletter
+    tier: 2
+    domains: [compute, business, embodied]
+    language: en
+    cadence: "每周 1–2 篇"
+    last_active: "unknown（2026 年有内容，具体日期未取到）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业, 工程]
+      depth: 5
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "有：付费研究与咨询，客户含产业链公司"
+      format: 长文
+      volume: "估计每周 1–2 篇"
+      best_use: perspective
+      rationale: "算力供需的最深分析；也写过机器人自主等级的文章。整体对 AI 需求持看多立场。"
+    initial_status: enable
+    notes: "多数正文付费。/feed 未实测。"
+
+  - id: dwarkesh
+    name: "Dwarkesh Podcast"
+    url: "https://www.dwarkesh.com/"
+    feed_url: "https://www.dwarkesh.com/feed"
+    type: podcast
+    tier: 2
+    domains: [frontier, compute, safety]
+    language: en
+    cadence: "每月 2–4 期"
+    last_active: "2026-03（可确认的一期）；之后有 Jensen Huang 一期，日期不明"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 商业]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：嘉宾多为实验室高层"
+      format: 播客
+      volume: "估计每周 <1"
+      best_use: perspective
+      rationale: "长访谈，提问有准备、会追问；嘉宾原话可作为'某人怎么说'的一手记录。"
+    initial_status: probation
+    notes: "/feed 未实测。"
+
+  - id: chinatalk
+    name: "ChinaTalk"
+    url: "https://www.chinatalk.media/"
+    feed_url: "https://www.chinatalk.media/feed"
+    type: newsletter
+    tier: 2
+    domains: [compute, business, frontier]
+    language: en
+    cadence: "每周 2–3 篇"
+    last_active: "2026（有 2026 年文章，日期未取到）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [政策]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：美国政策圈视角"
+      format: 长文
+      volume: "估计每周 2–3 篇"
+      best_use: perspective
+      rationale: "英文世界里对中国 AI 与芯片政策最系统的来源，能补'从外部看中国'的视角。"
+    initial_status: probation
+    notes: "/feed 未实测。"
+
+  - id: state-of-ai
+    name: "State of AI（Air Street Press）"
+    url: "https://press.airstreet.com/"
+    feed_url: null
+    type: newsletter
+    tier: 2
+    domains: [frontier, business, world-model]
+    language: en
+    cadence: "每月 + 年度报告"
+    last_active: "2026-06（Odyssey 融资文章）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [投资]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "UK-en"
+      conflict_of_interest: "是：风投机构，会写自己的被投公司（如 Odyssey）"
+      format: 长文
+      volume: "估计每周 <1"
+      best_use: perspective
+      rationale: "年度报告是有用的全景快照；月度通讯里涉及被投公司的部分应按公关稿处理。"
+    initial_status: watch-only
+    notes: "欧洲（英国）投资视角。"
+
+  # ======================================================================
+  # 二级 · 中文深度内容（播客、研究型公众号）
+  # ======================================================================
+
+  - id: zhang-xiaojun
+    name: "张小珺 Jùn｜商业访谈录"
+    url: "https://www.xiaoyuzhoufm.com/"
+    feed_url: null
+    type: podcast
+    tier: 2
+    domains: [embodied, frontier, business]
+    language: zh
+    cadence: "每月 2–4 期"
+    last_active: "2026-07-22（第 147 期，蚂蚁灵波）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业, 研究]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "CN-zh"
+      conflict_of_interest: "弱：独立主持人"
+      format: 播客
+      volume: "估计每周 <1"
+      best_use: perspective
+      rationale: "中文世界最深的 AI 长访谈。2026-07 连续两期具身：第 146 期对谈 Physical Intelligence 的柯丽一鸣，第 147 期对谈蚂蚁灵波。单期 2–4 小时。"
+    initial_status: enable
+    notes: "获取方式：小宇宙节目页（节目 ID 未确认，url 只填了平台首页）；小宇宙节目通常有公开 RSS，但本次未能确认地址。也可用 Apple Podcasts 的 feed。"
+
+  - id: sv101
+    name: "硅谷101"
+    url: "https://sv101.fireside.fm/"
+    feed_url: "https://sv101.fireside.fm/rss"
+    type: podcast
+    tier: 2
+    domains: [embodied, business, frontier]
+    language: zh
+    cadence: "每月 2–4 期"
+    last_active: "2026-04（深圳具身真机黑客松报道）；播客存档共 224 期"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业]
+      depth: 3
+      stance: 中性
+      hype_risk: 3
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-zh"
+      conflict_of_interest: "弱：有商业赞助"
+      format: 播客
+      volume: "估计每周 <1"
+      best_use: perspective
+      rationale: "硅谷华人视角；做过'机器人泡沫大讨论'一类的选题，立场比多数中文媒体平衡。"
+    initial_status: probation
+    notes: "Fireside 托管，/rss 是该平台惯例，未实测。同时有公众号和视频。"
+
+  - id: overseas-unicorn
+    name: "海外独角兽（拾象）"
+    url: null
+    feed_url: null
+    type: newsletter
+    tier: 2
+    domains: [frontier, harness, business]
+    language: zh
+    cadence: "每周 2–3 篇"
+    last_active: "2025-12-25（'2026 AI Best Ideas'，经虎嗅转载）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [投资]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "CN-zh"
+      conflict_of_interest: "是：拾象是投资机构，研究服务于其投资组合"
+      format: 长文
+      volume: "估计每周 2–3 篇"
+      best_use: perspective
+      rationale: "中文里对海外 AI 公司研究最深的公众号，agent 与模型格局写得细；但选题跟着持仓走。"
+    initial_status: probation
+    notes: "获取方式：仅公众号，无 RSS。替代方案见 notes 末尾的'公众号采集'说明；部分文章被虎嗅、36氪转载，可间接获取。"
+
+  - id: jazzyear
+    name: "甲子光年"
+    url: null
+    feed_url: null
+    type: newsletter
+    tier: 2
+    domains: [embodied, business]
+    language: zh
+    cadence: "每周多篇"
+    last_active: "2026-02-11（星海图融资分析）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业]
+      depth: 3
+      stance: 中性
+      hype_risk: 3
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "CN-zh"
+      conflict_of_interest: "有：智库 + 会展业务，客户是被报道对象"
+      format: 长文
+      volume: "估计每周 5+"
+      best_use: discovery
+      rationale: "具身融资与产业链分析较多，问题意识不错（如'B 轮为什么是具身公司的一道门槛'）。"
+    initial_status: watch-only
+    notes: "获取方式：公众号为主，官网未核实。"
+
+  # ======================================================================
+  # 三级 · 英文媒体（只当线索，必须回溯一手）
+  # ======================================================================
+
+  - id: techcrunch-ai
+    name: "TechCrunch AI"
+    url: "https://techcrunch.com/category/artificial-intelligence/"
+    feed_url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    type: media
+    tier: 3
+    domains: [business, frontier, world-model, embodied]
+    language: en
+    cadence: "每日多条"
+    last_active: "2026-10-27（Genie 4 报道）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业]
+      depth: 2
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 转述
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "弱：广告与活动业务"
+      format: 短讯
+      volume: "估计每周 40–60 条"
+      best_use: discovery
+      rationale: "融资与发布消息快，本次很多世界模型/具身公司的时间点都是从它的报道定位到的。"
+    initial_status: enable
+    notes: "feed 为 WordPress 惯例，未实测。"
+
+  - id: mit-tech-review
+    name: "MIT Technology Review（AI）"
+    url: "https://www.technologyreview.com/topic/artificial-intelligence/"
+    feed_url: "https://www.technologyreview.com/feed/"
+    type: media
+    tier: 3
+    domains: [frontier, eval, safety]
+    language: en
+    cadence: "每周数条"
+    last_active: "2026-11-20"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [政策, 研究]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱"
+      format: 长文
+      volume: "估计每周 5–10 条"
+      best_use: discovery
+      rationale: "会做'降温'型报道（如讲 METR 那张图如何被误读、AI 炒作指数），在媒体里偏克制。"
+    initial_status: probation
+    notes: "feed 未实测，且是全站 feed。"
+
+  - id: the-decoder
+    name: "The Decoder"
+    url: "https://the-decoder.com/"
+    feed_url: "https://the-decoder.com/feed/"
+    type: media
+    tier: 3
+    domains: [frontier, world-model, embodied]
+    language: en
+    cadence: "每日多条"
+    last_active: "unknown（搜到其 1X 世界模型报道，日期不明）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 转述
+      tempo: 快评
+      region_lang: "EU-en/de"
+      conflict_of_interest: "弱"
+      format: 短讯
+      volume: "估计每周 30–50 条"
+      best_use: discovery
+      rationale: "德国团队，论文类新闻写得比一般科技媒体准确；补一个欧洲视角。"
+    initial_status: watch-only
+    notes: "活跃度未核实。"
+
+  - id: robot-report
+    name: "The Robot Report"
+    url: "https://www.therobotreport.com/"
+    feed_url: "https://www.therobotreport.com/feed/"
+    type: media
+    tier: 3
+    domains: [embodied]
+    language: en
+    cadence: "每日多条"
+    last_active: "2026-11-09（GR00T 2 报道）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业, 工程]
+      depth: 3
+      stance: 中性
+      hype_risk: 3
+      originality: 转述
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "有：行业媒体，靠厂商广告和展会"
+      format: 短讯
+      volume: "估计每周 30–40 条"
+      best_use: discovery
+      rationale: "机器人行业的贸易媒体，基本照发厂商口径（Skild S1、Generalist GEN-1 均如此），但覆盖全、时间点准。"
+    initial_status: enable
+    notes: "有 /category/robots-platforms/humanoids/ 分类页，可只订人形类。feed 未实测。"
+
+  - id: ieee-spectrum-robotics
+    name: "IEEE Spectrum Robotics（含 Video Friday）"
+    url: "https://spectrum.ieee.org/topic/robotics/"
+    feed_url: null
+    type: media
+    tier: 3
+    domains: [embodied]
+    language: en
+    cadence: "每周数条"
+    last_active: "unknown"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 研究]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱"
+      format: 长文
+      volume: "估计每周 5–8 条"
+      best_use: discovery
+      rationale: "工程师写给工程师的机器人报道，历来对演示视频持审慎态度；Levine、Holson 都在上面发过文章。本次没搜到 2026 年的具体文章。"
+    initial_status: probation
+    notes: "feed 地址未找到。"
+
+  - id: aiweekly-world-models
+    name: "AI Weekly · World Models 专题通讯"
+    url: "https://aiweekly.co/newsletters/ai-world-models"
+    feed_url: null
+    type: newsletter
+    tier: 3
+    domains: [world-model]
+    language: en
+    cadence: "每周"
+    last_active: "2026-11（搜索中出现多期）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业]
+      depth: 2
+      stance: 中性
+      hype_risk: 3
+      originality: 转述
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "不明"
+      format: 短讯
+      volume: "每周 1 期"
+      best_use: discovery
+      rationale: "少见的世界模型专题聚合；其中一期对 Google 把'世界模型'标签贴到视频生成器上提出质疑。运营方和编辑方式不明，疑似 AI 生成。"
+    initial_status: watch-only
+    notes: "试看几期再决定。"
+
+  # ======================================================================
+  # 三级 · 中文媒体（只当线索）
+  # ======================================================================
+
+  - id: jiqizhixin
+    name: "机器之心"
+    url: "https://www.jiqizhixin.com/"
+    feed_url: null
+    type: media
+    tier: 3
+    domains: [frontier, world-model, embodied, harness]
+    language: zh
+    cadence: "每日多条"
+    last_active: "2026-09（一篇世界模型综述，经 36氪转载）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 商业]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 转述
+      tempo: 快评
+      region_lang: "CN-zh"
+      conflict_of_interest: "有：承接厂商合作内容"
+      format: 长文
+      volume: "估计每周 30–50 条"
+      best_use: discovery
+      rationale: "中文 AI 媒体里技术含量最高的一家，论文解读多；2026-09 那篇'世界模型是 AI 圈最没有共识的词之一'写得有判断力。"
+    initial_status: enable
+    notes: "获取方式：官网 + 公众号。官网 /rss 地址未能确认（第三方聚合站的记录显示约半年前有更新，不可靠）。公众号需走第三方桥接。"
+
+  - id: qbitai
+    name: "量子位"
+    url: "https://www.qbitai.com/"
+    feed_url: null
+    type: media
+    tier: 3
+    domains: [frontier, embodied, business]
+    language: zh
+    cadence: "每日多条"
+    last_active: "unknown（本次未搜到 2026 年文章）"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业, 产品]
+      depth: 2
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 转述
+      tempo: 快评
+      region_lang: "CN-zh"
+      conflict_of_interest: "有：承接厂商合作内容"
+      format: 短讯
+      volume: "估计每周 40–60 条"
+      best_use: discovery
+      rationale: "速度快、标题党倾向明显；画像来自既有印象，本次未核实。"
+    initial_status: probation
+    notes: "获取方式：官网（WordPress，/feed 可能可用，未实测）+ 公众号。"
+
+  - id: kr36
+    name: "36氪"
+    url: "https://www.36kr.com/"
+    feed_url: "https://www.36kr.com/feed"
+    type: media
+    tier: 3
+    domains: [business, embodied]
+    language: zh
+    cadence: "每日大量"
+    last_active: "2026（多篇 2026 年具身报道）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业, 投资]
+      depth: 2
+      stance: 中性
+      hype_risk: 3
+      originality: 转述
+      tempo: 快评
+      region_lang: "CN-zh"
+      conflict_of_interest: "有：与创投圈利益关联"
+      format: 短讯
+      volume: "很高，估计每周 500+（全站）"
+      best_use: discovery
+      rationale: "具身融资和大厂动向的线索多（如'宇树智元争抢 C 位'）；全站噪音极大，只能按关键词取。"
+    initial_status: probation
+    notes: "feed 地址凭记忆，未实测。"
+
+  - id: huxiu
+    name: "虎嗅"
+    url: "https://www.huxiu.com/"
+    feed_url: "https://www.huxiu.com/rss/0.xml"
+    type: media
+    tier: 3
+    domains: [business, embodied]
+    language: zh
+    cadence: "每日多条"
+    last_active: "2026-09-20"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业]
+      depth: 3
+      stance: 怀疑批判
+      hype_risk: 3
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "CN-zh"
+      conflict_of_interest: "弱"
+      format: 长文
+      volume: "估计每周 100+（全站）"
+      best_use: discovery
+      rationale: "中文媒体里批判性评论相对多：本次搜到'宇树 IPO 标志具身泡沫开始退潮'一类文章；也转载海外独角兽、硅谷101。"
+    initial_status: probation
+    notes: "搜索结果的链接带 ?f=rss 参数，说明站点有 RSS，但具体 feed 地址是凭记忆填的，未实测。"
+
+  - id: latepost
+    name: "晚点 LatePost"
+    url: null
+    feed_url: null
+    type: media
+    tier: 3
+    domains: [business, frontier]
+    language: zh
+    cadence: "每周数篇"
+    last_active: "2026（'字节、阿里、腾讯 AI 大战全记录'系列，日期不明）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "CN-zh"
+      conflict_of_interest: "弱"
+      format: 长文
+      volume: "估计每周 3–5 篇"
+      best_use: discovery
+      rationale: "中国科技公司内部动向的原创报道，匿名信源为主；在三级里属于原创度最高的。"
+    initial_status: probation
+    notes: "获取方式：公众号 + 自有 App，无 RSS。"
+
+  - id: embodied-wechat-vertical
+    name: "具身垂直公众号（具身智能之心 / 具身研习社 等）"
+    url: null
+    feed_url: null
+    type: media
+    tier: 3
+    domains: [embodied]
+    language: zh
+    cadence: "每日"
+    last_active: "unknown"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 商业]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 转述
+      tempo: 快评
+      region_lang: "CN-zh"
+      conflict_of_interest: "有：多数兼做培训、社群、招聘"
+      format: 短讯
+      volume: "不确定"
+      best_use: discovery
+      rationale: "论文速递类内容有发现价值；'具身研习社'确认是钛媒体旗下账号，'具身智能之心'本次没有搜到任何信息。"
+    initial_status: watch-only
+    notes: "仅公众号。画像未经核实。"
+
+  # ======================================================================
+  # 三级 · 社区与社交
+  # ======================================================================
+
+  - id: hackernews
+    name: "Hacker News"
+    url: "https://news.ycombinator.com/"
+    feed_url: "https://hnrss.org/frontpage?points=150"
+    type: social
+    tier: 3
+    domains: [harness, frontier]
+    language: en
+    cadence: "持续"
+    last_active: "unknown（平台持续运行）"
+    verified: unverified
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 怀疑批判
+      hype_risk: 2
+      originality: 转述
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "无"
+      format: 短讯
+      volume: "按阈值过滤后估计每周 30–50 条相关"
+      best_use: discovery
+      rationale: "工程师社区，对 agent 炒作的本能怀疑是一种有用的反向信号；评论区常有一线从业者纠错。"
+    initial_status: enable
+    notes: "hnrss.org 是第三方服务，支持按分数/关键词过滤；本环境不可达，地址凭记忆，未实测。"
+
+  - id: reddit-localllama
+    name: "Reddit r/LocalLLaMA"
+    url: "https://www.reddit.com/r/LocalLLaMA/"
+    feed_url: "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=day"
+    type: social
+    tier: 3
+    domains: [frontier, harness]
+    language: en
+    cadence: "持续"
+    last_active: "unknown"
+    verified: unverified
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 中性
+      hype_risk: 3
+      originality: 转述
+      tempo: 快评
+      region_lang: "Global-en"
+      conflict_of_interest: "无"
+      format: 短讯
+      volume: "按 top/day 取估计每周 100+"
+      best_use: discovery
+      rationale: "开放权重模型的实测反馈最快出现的地方，中国模型的海外口碑也在这里。"
+    initial_status: probation
+    notes: "Reddit 对无认证的 RSS 抓取限流越来越严，GitHub Actions 的 IP 很可能被拒，需实测。"
+
+  - id: x-watchlist
+    name: "X 关键账号观察名单"
+    url: null
+    feed_url: null
+    type: social
+    tier: 3
+    domains: [harness, world-model, embodied, frontier]
+    language: en
+    cadence: "持续"
+    last_active: "unknown"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 工程]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "各自不同，多数为实验室或创业公司成员"
+      format: 短讯
+      volume: "很高"
+      best_use: discovery
+      rationale: "建议名单（均未核实近况）：Harness —— Andrej Karpathy、swyx、Simon Willison、Harrison Chase；世界模型 —— Yann LeCun、Fei-Fei Li、Jack Parker-Holder；具身 —— Jim Fan、Sergey Levine、Chelsea Finn、Chris Paxton、Ken Goldberg；怀疑派 —— Gary Marcus、François Chollet、Subbarao Kambhampati、Rodney Brooks。"
+    initial_status: watch-only
+    notes: "PRD 非目标明确'不全量监控 X'。无可靠免费 API；只通过手动投递和 newsletter 间接覆盖。Ken Goldberg 关于'数据鸿沟'和遥操作演示的批评只找到二手转述。"
