@@ -1,0 +1,2615 @@
+# Frontier Atlas · 信息源补充清单：工程实践方向（草稿，待合入 sources.yaml）
+# 核实日期：2026-12-04。这是对 sources.yaml（100 个源）的补充，没有改动原文件。
+#
+# 范围（用户在调研中途收窄）：
+#   三块工程实践，每块都找公司博客 + 个人实践者 + 播客/视频：
+#     infra         = AI infra：推理服务、训练基础设施、GPU 与成本、模型服务平台
+#     harness       = Harness 工程：agent 运行时、工具调用、上下文管理、评测、可观测性
+#     ai-native-dev = AI native 开发：团队怎么用 coding agent 改造开发流程和组织
+#   另加一个主类别：X 平台高质量账号（见文件末尾的 x_accounts）。
+#   具身和世界模型只保留 2 个条目。与三块无关的通用公司工程博客没有收录。
+#
+# 方法：约 60 次 WebSearch（比原计划的 40–60 次略多，因为中途加了 infra 和 X 两块），外加 5 轮 curl 直连探测。
+#   WebFetch 试了 2 个站点，都被会话网络策略拒绝。
+#
+# 核实程度：
+#   本环境能直连的只有 anthropic.com、raw.githubusercontent.com、pypi.org 等少数域名。
+#   所有公司博客、Substack、播客平台、x.com 都连不上（curl 返回 000）。
+#   所以绝大多数条目是 search：只看到搜索摘要，没有打开原页面。摘要里的日期和数字可能有误。
+#   direct 的只有 5 个：Hugging Face 博客（读到其 GitHub 源仓库的索引）、OpenAI Cookbook、Claude Cookbooks、
+#   Jason Liu 博客（读到源仓库）、Anthropic System Cards 页面。
+#
+# 字段：与 sources.yaml 相同（verified / feed_verified / last_active / taste / initial_status 的含义见该文件头）。
+#   新增一个字段 track：infra | harness | ai-native-dev | embodied | x-indirect，对应上面的分块。
+#   domains 仍用原有取值；AI infra 记为 compute，AI native 开发记为 harness（没有新增 domain 值）。
+#   feed_url 为 null 表示没有找到可用的订阅地址，没有编造。凡是凭印象记得、但本次没确认的地址，
+#   都写在 notes 里并注明'印象'，没有填进 feed_url。
+#   所有 pattern / unverified 的地址都要在 GitHub Actions 里直连验证后才能启用。
+#
+# x_accounts 的字段（和 sources 不同，更轻）：
+#   handle           不带 @。
+#   handle_verified  search = 这个 handle 出现在搜索结果里（多为 digg.com 的 X 账号页等第三方聚合页，不是 x.com 本身）；
+#                    unverified = 凭印象填写，本次没有任何搜索结果佐证。没有一个 handle 是在 x.com 上直接核实的。
+#   priority         1 = 建议首批采集；2 = 第二批；3 = 已被别的信源覆盖或价值待定，先不采。
+#   in_existing_watchlist  true 表示已在 sources.yaml 的 x-watchlist 条目名单里。
+#   who / why 里写了'印象'的部分没有本次搜索佐证。
+
+sources:
+
+  # ======================================================================
+  # A · AI infra：推理、训练基础设施、GPU 与成本
+  # ======================================================================
+
+  - id: vllm-blog
+    name: "vLLM Blog"
+    url: "https://vllm.ai/blog"
+    feed_url: "https://vllm.ai/blog/rss.xml"
+    type: rss
+    tier: 1
+    track: infra
+    domains: [compute, frontier]
+    language: en
+    cadence: "每周 1–2 篇"
+    last_active: "2026-11-18（搜索摘要里 RSS 的最后构建日期；近期文章含 EPD 编码器解耦、LibTorch Stable ABI 迁移、新模型首日支持）"
+    verified: search
+    feed_verified: search
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "弱：开源项目，文章多由项目维护者及合作厂商撰写，会偏向说自己快"
+      format: 博客
+      volume: "估计每周 1–2 条"
+      best_use: evidence
+      rationale: "开源推理引擎的事实标准之一。文章讲调度、KV 缓存、解耦部署这些真问题，也能看到哪些新模型在发布当天就能跑。"
+    initial_status: enable
+    notes: "旧地址 blog.vllm.ai 的缓存停在 2025-05，以 vllm.ai/blog 为准。RSS 地址出现在搜索结果中，本环境无法直连。全部文章都相关，不需要过滤。版本号在不同第三方页面上互相矛盾，以官方 releases 为准。"
+
+  - id: sglang
+    name: "SGLang（博客在 lmsys.org）"
+    url: "https://www.lmsys.org/blog/"
+    feed_url: "https://github.com/sgl-project/sglang/releases.atom"
+    type: github
+    tier: 1
+    track: infra
+    domains: [compute]
+    language: en
+    cadence: "博客每月 1–2 篇；发版更频繁"
+    last_active: "2026-11-17（SGLang Summit 回顾，提到 v1.0 和 SGLang Consortium）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 研究]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "弱：开源项目，背后有多家云和芯片厂商"
+      format: 博客
+      volume: "估计每周 <1 条博客，另有发版"
+      best_use: evidence
+      rationale: "和 vLLM 并列的另一条推理引擎路线。两边对照着看，比只看一家更能判断某个优化是否真有用。"
+    initial_status: probation
+    notes: "feed_url 填的是 GitHub Releases 的通用规则地址，未实测；lmsys.org 博客本身没有找到订阅地址。博客里也有 Arena 相关文章，需要按标题关键词（SGLang）过滤。v1.0 和 Consortium 的说法只有一条搜索摘要。"
+
+  - id: nvidia-tech-blog-inference
+    name: "NVIDIA Technical Blog（推理性能标签）"
+    url: "https://developer.nvidia.com/blog/tag/inference-performance"
+    feed_url: null
+    type: media
+    tier: 1
+    track: infra
+    domains: [compute]
+    language: en
+    cadence: "该标签下每月 2–4 篇"
+    last_active: "2026-09-22（Confidential Computing 推理一文；此前有 2026-09-02 speculative decoding、2026-06 TensorRT 多 GPU）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：所有文章都在推自家硬件和软件栈（TensorRT、Dynamo、NIM）"
+      format: 博客
+      volume: "估计每周 <1 条（只算该标签）"
+      best_use: evidence
+      rationale: "硬件厂商自己讲怎么把推理做快，技术细节是真的，但对比基线由它自己选。"
+    initial_status: probation
+    notes: "和现有条目 nvidia-news-physical-ai 是两个站：那个是新闻稿，这个是技术博客。全站文章很杂（游戏、网络、HPC），必须只取标签页：inference-performance、ai-inference-microservices、tensorrtllm。没有找到按标签的 feed，只能抓标签页或按关键词过滤。"
+
+  - id: baseten-blog
+    name: "Baseten Blog"
+    url: "https://www.baseten.co/blog/"
+    feed_url: null
+    type: media
+    tier: 1
+    track: infra
+    domains: [compute]
+    language: en
+    cadence: "每月数篇"
+    last_active: "2026-06-22（F 轮公告）；工程类文章有 2026-01 的 MTP 加速器开源、Whisper 流式，之后的具体日期不明"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 商业]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：推理云厂商，文章同时是获客材料"
+      format: 博客
+      volume: "估计每周 1 条，其中工程文章约一半"
+      best_use: evidence
+      rationale: "推理云里写工程细节最认真的一家，2026 年还出了一本《Inference Engineering》。"
+    initial_status: probation
+    notes: "没有找到订阅地址。博客里混着融资、合作公告，需要关键词过滤（inference、latency、throughput、quantization、speculative）。配套的书单见 baseten-inference-engineering-book。"
+
+  - id: modal-blog
+    name: "Modal Blog"
+    url: "https://modal.com/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: infra
+    domains: [compute]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（搜索没有返回 modal.com/blog 的任何页面；Latent Space wiki 称其 2026-06 前后在做推理引擎优化）"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：serverless GPU 厂商"
+      format: 博客
+      volume: "unknown"
+      best_use: evidence
+      rationale: "印象中是 GPU 冷启动、容器、推理基准这类文章，作者里有 Charles Frye。本次没有看到任何原文，画像未核实。"
+    initial_status: probation
+    notes: "本条全凭印象加第三方转述，启用前必须先确认博客地址和订阅地址。第三方对比页指出其宣传里的'100x'在文档里找不到依据，引用其性能数字时要回到原文。"
+
+  - id: together-blog
+    name: "Together AI Blog / Research Blog"
+    url: "https://www.together.ai/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: infra
+    domains: [compute, frontier]
+    language: en
+    cadence: "每周数篇，研究类每月 1–2 篇"
+    last_active: "2026-05（《Foundational research powering efficient inference at scale》）；研究博客页还列有 ICML 2026 论文"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 研究]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：推理云厂商；Tri Dao 任首席科学家"
+      format: 博客
+      volume: "估计每周 2–3 条，值得看的每周 <1 条"
+      best_use: evidence
+      rationale: "有真研究产出（FlashAttention、ThunderKittens 一线），研究博客比普通博客值得看。"
+    initial_status: probation
+    notes: "只取 research-blog 页（https://www.together.ai/research-blog），普通博客以模型上架公告为主。没有找到订阅地址。"
+
+  - id: anyscale-blog
+    name: "Anyscale Blog（Ray Serve / Ray Data LLM）"
+    url: "https://www.anyscale.com/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: infra
+    domains: [compute]
+    language: en
+    cadence: "每月数篇"
+    last_active: "2026-09-08（Ray Summit 2026 回顾）；2026-08-25 有 KV 感知路由一文"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：Ray 的商业公司"
+      format: 博客
+      volume: "估计每周 1 条"
+      best_use: evidence
+      rationale: "讲多副本、路由、批处理这一层，正好是推理引擎之上、应用之下的那层。"
+    initial_status: probation
+    notes: "一条二手来源称 Anyscale 将被 Nscale 收购，未见一手来源，不要直接入库。没有找到订阅地址；按关键词过滤（Ray Serve LLM、vLLM、routing、autoscaling）。"
+
+  - id: fireworks-blog
+    name: "Fireworks AI Blog"
+    url: "https://fireworks.ai/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: infra
+    domains: [compute]
+    language: en
+    cadence: "每周数篇"
+    last_active: "2026-11-04（Kimi K3.1 Pro 上架）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 商业]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：推理云厂商"
+      format: 博客
+      volume: "估计每周 2–3 条"
+      best_use: discovery
+      rationale: "大部分是模型上架和客户故事，偶尔有硬件适配的工程文章。信噪比低于 Baseten 和 Together。"
+    initial_status: watch-only
+    notes: "搜索结果里出现了 https://fireworks.ai/blog.md，像是给机器读的文章索引，未实测。暂不采集，等另外几家推理云跑一段时间再看要不要补。"
+
+  - id: cloudflare-blog-agents
+    name: "Cloudflare Blog（agents / AI 标签）"
+    url: "https://blog.cloudflare.com/tag/agents/"
+    feed_url: "https://blog.cloudflare.com/tag/agents/rss"
+    type: rss
+    tier: 1
+    track: infra
+    domains: [harness, compute]
+    language: en
+    cadence: "该标签每月数篇，Agents Week 期间密集"
+    last_active: "2026-04（Agents Week 2026）；之后有《The AI engineering stack we built internally》，日期不明"
+    verified: search
+    feed_verified: search
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：都在讲自家平台（Workers、Agents SDK、Sandbox）"
+      format: 博客
+      volume: "估计每周 1–2 条"
+      best_use: evidence
+      rationale: "少见的同时写 agent 运行环境（沙箱、Code Mode、MCP 网关）和自己内部怎么用的公司。Code Mode 那篇是 2026 年工具调用方向被引用最多的文章之一。"
+    initial_status: enable
+    notes: "按标签的 RSS 地址出现在搜索结果里（快照的最后构建日期是 2026-04-09），未直连实测。另一个可用标签是 /tag/ai/。全站文章大部分是网络和安全，只订标签 feed。"
+
+  - id: hf-blog
+    name: "Hugging Face Blog"
+    url: "https://huggingface.co/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: infra
+    domains: [compute, frontier, embodied, eval]
+    language: en
+    cadence: "几乎每日"
+    last_active: "2026-12-04（直接读到博客仓库索引文件里的最新条目）"
+    verified: direct
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 研究]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "有：平台方，合作厂商的投稿很多"
+      format: 博客
+      volume: "估计每周 8–15 条，过滤后 2–4 条"
+      best_use: discovery
+      rationale: "开源生态的公告板。推理优化、agent 评测、LeRobot 发版都会在这里出现，但厂商投稿质量参差。"
+    initial_status: probation
+    notes: "本环境直连不了 huggingface.co，但能读到博客的源仓库：https://raw.githubusercontent.com/huggingface/blog/main/_blog.yml（已实测，6107 行，每篇带日期和标签）。建议直接轮询这个文件，按标签过滤：agents、evaluation、inference、robotics、lerobot、optimization。印象中有 /blog/feed.xml，未能确认，所以 feed_url 留空。"
+
+  - id: databricks-blog
+    name: "Databricks Blog（Agent Bricks 标签）"
+    url: "https://www.databricks.com/blog/tag/agent-bricks"
+    feed_url: null
+    type: media
+    tier: 1
+    track: infra
+    domains: [harness, compute]
+    language: en
+    cadence: "unknown"
+    last_active: "2026（Data + AI Summit 2026 的 Agent Bricks 文章；标签页列有 MemCurrent 记忆一文，日期不明）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 商业]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：企业销售导向"
+      format: 博客
+      volume: "估计每周 1 条（该标签）"
+      best_use: discovery
+      rationale: "偶尔有 Mosaic 研究团队的实文，但大多数是产品宣传。"
+    initial_status: watch-only
+    notes: "全站量很大且多为营销，只看 agent-bricks 标签和 Research 分类。没有找到订阅地址。"
+
+  # ======================================================================
+  # B · Harness 工程：做 agent 产品的公司怎么写自己的运行时
+  # ======================================================================
+
+  - id: cursor-blog
+    name: "Cursor Blog（Research 分类）"
+    url: "https://cursor.com/blog/topic/research"
+    feed_url: null
+    type: media
+    tier: 1
+    track: harness
+    domains: [harness]
+    language: en
+    cadence: "研究类每月 1–2 篇"
+    last_active: "2026-04-30（《Continually improving our agent harness》）；之后的文章本次没有查到"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 研究]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：自家产品"
+      format: 博客
+      volume: "估计每周 <1 条（研究分类）"
+      best_use: evidence
+      rationale: "直接讲 harness 怎么做：按模型切换提示词和工具集、动态上下文发现、长时间运行的 agent、本地沙箱。是这个方向最对口的一手材料。"
+    initial_status: enable
+    notes: "只取 topic/research 分类，产品公告不要。没有找到订阅地址，需要抓分类页。同一篇文章在不同页面上的日期有出入（沙箱一文有 02-24 和 03-11 两个日期）。"
+
+  - id: openai-cookbook
+    name: "OpenAI Cookbook"
+    url: "https://github.com/openai/openai-cookbook"
+    feed_url: "https://github.com/openai/openai-cookbook/commits/main.atom"
+    type: github
+    tier: 1
+    track: harness
+    domains: [harness, eval]
+    language: en
+    cadence: "每月数篇"
+    last_active: "2026-10-23（直接读到 registry.yaml 里最新一篇的日期）"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：只讲自家模型和 API"
+      format: 代码仓库
+      volume: "估计每周 1–2 条"
+      best_use: evidence
+      rationale: "官方示例。提示词指南和 agent 构建指南常常是某个新模型'该怎么用'的唯一权威说明。"
+    initial_status: probation
+    notes: "源已直连核实：https://raw.githubusercontent.com/openai/openai-cookbook/main/registry.yaml（每篇带日期和标签，可直接轮询）。feed_url 是 GitHub commits 的通用规则地址，未实测，而且 commit 噪音大，建议改为轮询 registry.yaml。现有条目 openai-codex-changelog 管的是 Codex 更新日志，不重复。"
+
+  - id: claude-cookbooks
+    name: "Claude Cookbooks"
+    url: "https://github.com/anthropics/claude-cookbooks"
+    feed_url: "https://github.com/anthropics/claude-cookbooks/commits/main.atom"
+    type: github
+    tier: 1
+    track: harness
+    domains: [harness]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（只确认了仓库 README 可读）"
+    verified: direct
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：只讲自家模型"
+      format: 代码仓库
+      volume: "unknown"
+      best_use: evidence
+      rationale: "和 Anthropic Engineering 博客配套的可运行示例。"
+    initial_status: watch-only
+    notes: "README 已直连读到。没有确认更新频率。Anthropic Engineering 博客已在现有清单里，这个仓库按需查即可。"
+
+  - id: replit-blog
+    name: "Replit Blog（Engineering / AI 分类）"
+    url: "https://replit.com/blog/category/eng"
+    feed_url: null
+    type: media
+    tier: 1
+    track: harness
+    domains: [harness, eval]
+    language: en
+    cadence: "每月数篇"
+    last_active: "2026-10（agent 安全架构一文）；2026-06-23《Closing the loop: Evaluating and improving Replit Agent at scale》"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：自家产品"
+      format: 博客
+      volume: "估计每周 1 条（两个分类合计）"
+      best_use: evidence
+      rationale: "Replit Agent 面向不会写代码的用户，出错成本高，所以它写可靠性和评测写得比较实在（例如'决策时再注入指令'那篇）。"
+    initial_status: probation
+    notes: "分类页：/blog/category/eng、/blog/category/ai、/blog/category/infra。没有找到订阅地址。"
+
+  - id: cognition-blog
+    name: "Cognition Blog（Devin）"
+    url: "https://cognition.ai/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: harness
+    domains: [harness, business]
+    language: en
+    cadence: "每月数篇"
+    last_active: "2026-11（'约 90% 的内部 Devin 使用已无人触发'一文，只见搜索摘要）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 商业]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：自家产品，且有夸大演示的前科"
+      format: 博客
+      volume: "估计每周 1 条"
+      best_use: perspective
+      rationale: "'不要做多 agent'之类的立场文章影响很大，'用 Devin 造 Devin'也有参考价值。但宣传成分重，数字要打折看。"
+    initial_status: probation
+    notes: "博客同时出现在 cognition.ai/blog 和 cognition.com/blog 两个域名下，搜索索引里前者有些页面已经过时。没有找到订阅地址。按关键词过滤掉融资、政府业务类公告。"
+
+  - id: amp-news
+    name: "Amp（原 Sourcegraph）News / Chronicle"
+    url: "https://ampcode.com/news"
+    feed_url: null
+    type: media
+    tier: 1
+    track: harness
+    domains: [harness]
+    language: en
+    cadence: "每月数篇"
+    last_active: "2026-11-12（加入模型选择器一文，来自搜索摘要）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 产品]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "强：自家产品"
+      format: 博客
+      volume: "估计每周 1 条"
+      best_use: perspective
+      rationale: "团队观点鲜明，敢砍功能（2026-02 宣布放弃编辑器插件，转向 CLI）。能看到一个小团队对 coding agent 形态的判断怎么变。"
+    initial_status: probation
+    notes: "另有 https://ampcode.com/chronicle。没有找到订阅地址。本次没有搜到 Thorsten Ball 个人通讯的近况。部分第三方评测页含无法核实的说法，不要引用。"
+
+  - id: factory-news
+    name: "Factory（Droids）News"
+    url: "https://factory.ai/news"
+    feed_url: null
+    type: media
+    tier: 1
+    track: ai-native-dev
+    domains: [harness, eval]
+    language: en
+    cadence: "每月数篇"
+    last_active: "2026-05-27（Agent Readiness 指南）；2026-03-04 EY 部署公告"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 商业]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：自家产品"
+      format: 博客
+      volume: "估计每周 <1 条"
+      best_use: perspective
+      rationale: "提出'agent readiness'：代码库里有多少确定性的校验回路，决定了 agent 能做多少事。这是把'让代码库适合 agent'讲得最系统的一家。"
+    initial_status: probation
+    notes: "搜索结果里出现了 https://factory.ai/llms.txt，可能可以当文章索引用，未实测。没有找到订阅地址。"
+
+  - id: humanlayer-blog
+    name: "HumanLayer Blog + 12-Factor Agents"
+    url: "https://www.humanlayer.dev/blog"
+    feed_url: null
+    type: media
+    tier: 2
+    track: harness
+    domains: [harness]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（搜索确认博客存在，有 harness engineering、棕地代码库的上下文工程、怎么写 CLAUDE.md 等文章，日期没有取到）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "有：自家卖 agent 工具"
+      format: 博客
+      volume: "估计每周 <1 条"
+      best_use: perspective
+      rationale: "Dex Horthy 是'上下文工程'这个说法的主要推广者之一。12-Factor Agents 是一份被广泛引用的 agent 工程原则。"
+    initial_status: probation
+    notes: "12-Factor Agents 仓库已直连核实：https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/README.md。博客同时出现在 humanlayer.dev 和 humanlayer.com 两个域名。没有找到订阅地址。"
+
+  - id: block-goose-blog
+    name: "Block Engineering / goose Blog"
+    url: "https://engineering.block.xyz/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: ai-native-dev
+    domains: [harness]
+    language: en
+    cadence: "unknown"
+    last_active: "2026-08-18（block.xyz/inside 上的一篇）；2026-06-17 Builderbot 发布。engineering.block.xyz 和 goose 博客的具体日期没有取到"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "有：goose 是自家开源项目（已捐给 Agentic AI Foundation）"
+      format: 博客
+      volume: "估计每周 1 条（三处合计）"
+      best_use: evidence
+      rationale: "Block 是最早全公司推 coding agent 的大公司之一。goose 开源，所以它讲的做法可以对着代码看。"
+    initial_status: probation
+    notes: "内容分散在三处：engineering.block.xyz/blog、block.github.io/goose/blog、block.xyz/inside。都没有找到订阅地址。有二手文章把裁员说成'goose 替代了 40% 工程师'，这是标题党，不要入库。"
+
+  # ======================================================================
+  # C · AI native 开发：把 agent 用进生产和研发流程的公司
+  # ======================================================================
+
+  - id: uber-eng
+    name: "Uber Engineering Blog"
+    url: "https://www.uber.com/blog/engineering/"
+    feed_url: null
+    type: media
+    tier: 1
+    track: ai-native-dev
+    domains: [harness, business]
+    language: en
+    cadence: "AI 相关每月 1–2 篇"
+    last_active: "2026-11-23（《Optimizing Uber's agent skills》）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：不卖 AI 产品，但有招聘宣传动机"
+      format: 博客
+      volume: "估计每周 1–2 条，AI 相关每周 <1 条"
+      best_use: evidence
+      rationale: "给了很具体的数字：一年内内部技能从 1 个涨到 5000 多个；超过 70% 的 PR 来自 agent；每千次请求成本降 34%。这类规模化数据别处很少见。"
+    initial_status: enable
+    notes: "用户点名。没有找到订阅地址，也没有找到 AI 专属分类页，需要按关键词过滤（agent、LLM、GenAI、skills、MCP）。同一篇文章会出现在多个国家的子路径下（/np/en/、/in/en/），采集时要去重。数字来自搜索摘要，没有读到原文。"
+
+  - id: vercel-blog
+    name: "Vercel Blog"
+    url: "https://vercel.com/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: ai-native-dev
+    domains: [harness]
+    language: en
+    cadence: "每周数篇"
+    last_active: "2026-11-16（《Agents are users, so your software needs evals》）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 产品]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：AI SDK、Sandbox、AI Gateway 都是自家产品"
+      format: 博客
+      volume: "估计每周 4–6 条，过滤后 1–2 条"
+      best_use: evidence
+      rationale: "同时是 agent 基础设施的卖方和重度用户。讲 AI SDK 设计取舍和自己内部 agent 的文章质量不错，产品公告可以忽略。"
+    initial_status: enable
+    notes: "用户点名。搜索没有确认 RSS/Atom 地址，所以 feed_url 留空（没有编造）。搜索结果里有两个给机器读的索引：https://vercel.com/blog.md 和 https://vercel.com/blog/sitemap.md，以及标签页 https://vercel.com/blog?tag=ai，均未实测。优先试 blog.md。"
+
+  - id: shopify-eng
+    name: "Shopify Engineering（AI & Machine Learning 主题）"
+    url: "https://shopify.engineering/topics/ai-machine-learning"
+    feed_url: null
+    type: media
+    tier: 1
+    track: ai-native-dev
+    domains: [harness, eval]
+    language: en
+    cadence: "很低，几个月一篇"
+    last_active: "2026-04-22（《Flow generation through natural language: An agentic modeling approach》）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱"
+      format: 博客
+      volume: "估计每月 <1 条"
+      best_use: evidence
+      rationale: "Sidekick 那篇（从工具调用到 agent 架构、用 LLM 评审做评测）是生产 agent 的经典案例。但博客更新很慢。"
+    initial_status: probation
+    notes: "用户点名。没有找到官方订阅地址（只有第三方 Feeder 生成的）。主题页已经是 AI 专属，不需要再过滤。Shopify 的 AI native 做法更多出现在 CEO（X 上的 @tobi）和大会演讲里，不在这个博客。"
+
+  - id: stripe-dev-blog
+    name: "Stripe Dev Blog"
+    url: "https://stripe.dev/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: ai-native-dev
+    domains: [harness]
+    language: en
+    cadence: "AI 相关很少"
+    last_active: "2026-02 前后（Minions 第二篇；各来源日期不一致，InfoQ 报道在 2026-03）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱"
+      format: 博客
+      volume: "估计每月 1–2 条，AI 相关更少"
+      best_use: evidence
+      rationale: "Minions 两篇讲清楚了'一次完成、无人值守'的 coding agent 怎么接进现有开发环境，每周合并上千个 PR。"
+    initial_status: probation
+    notes: "注意是 stripe.dev，不是 stripe.com/blog。主题页 https://stripe.dev/blog/topic/developer%20productivity 可用来只看这类文章。没有找到订阅地址。"
+
+  - id: ramp-eng
+    name: "Ramp Engineering"
+    url: "https://engineering.ramp.com/"
+    feed_url: null
+    type: media
+    tier: 1
+    track: ai-native-dev
+    domains: [harness]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（engineering.ramp.com 上确认有《Meet Ramp Research》，日期没有取到；InfoQ 2026-01 报道其 Inspect 编码 agent，The New Stack 2026-10 报道其自建 harness）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：不卖开发工具，但 AI 是其品牌的一部分"
+      format: 博客
+      volume: "估计每月 1–2 条"
+      best_use: evidence
+      rationale: "自建编码 agent（据 InfoQ 约 30% 的 PR）和内部数据分析 agent，写得坦率。"
+    initial_status: probation
+    notes: "搜索没有找到 builders.ramp.com 上的内容，工程文章在 engineering.ramp.com。没有找到订阅地址。Ramp 的主博客（ramp.com/blog）是营销内容，不要采。"
+
+  - id: spotify-eng
+    name: "Spotify Engineering"
+    url: "https://engineering.atspotify.com/"
+    feed_url: null
+    type: media
+    tier: 1
+    track: ai-native-dev
+    domains: [harness]
+    language: en
+    cadence: "AI 相关每 1–2 月一篇"
+    last_active: "2026-06（《Coding Is No Longer the Constraint》）；Honk 系列第 4 篇也在 2026 年，日期不明"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "EU-en"
+      conflict_of_interest: "弱"
+      format: 博客
+      volume: "估计每周 1 条，AI 相关每月 1 条"
+      best_use: evidence
+      rationale: "后台编码 agent Honk 系列四篇，讲大规模代码迁移怎么让 agent 的产出可预测。"
+    initial_status: probation
+    notes: "标签页可用：/tag/developer-experience、/tag/platform。没有找到订阅地址。"
+
+  - id: doordash-eng
+    name: "DoorDash Engineering（LLM 分类）"
+    url: "https://careersatdoordash.com/blog/category/engineering/data-science-and-machine-learning/llm/"
+    feed_url: "https://careersatdoordash.com/blog/category/engineering/data-science-and-machine-learning/llm/feed/"
+    type: rss
+    tier: 1
+    track: harness
+    domains: [harness, eval]
+    language: en
+    cadence: "2026 年每月 1–2 篇"
+    last_active: "2026-08（内部云端 agent 平台 Flux、功能开关清理的多 agent 系统）；InfoQ 2026-10 还有一篇相关报道"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：招聘站上的工程博客"
+      format: 博客
+      volume: "估计每周 <1 条"
+      best_use: evidence
+      rationale: "2026 年写得最系统的生产 agent 案例之一：DoorDash Assistant 分五篇讲智能、评测、平台、体验、记忆。"
+    initial_status: enable
+    notes: "已经有 AI 专属分类页，另有 /gen-ai/ 分类和 /blog/tag/agentive-assistants-and-workflows/ 标签。feed_url 是按 WordPress 分类页加 /feed/ 的通用规则推出的，未实测；站点是否 WordPress 也只是从 ?p= 形式的链接推断。"
+
+  - id: dropbox-tech
+    name: "Dropbox Tech Blog（Machine Learning 分类）"
+    url: "https://dropbox.tech/machine-learning"
+    feed_url: "https://dropbox.tech/feed"
+    type: rss
+    tier: 1
+    track: harness
+    domains: [harness, eval]
+    language: en
+    cadence: "该分类每月 1 篇左右"
+    last_active: "2026-11-05（首页显示的一篇 agent 相关文章）；2026-05-21 内部编码 agent 平台 Nova"
+    verified: search
+    feed_verified: search
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱"
+      format: 博客
+      volume: "估计每周 1 条，过滤后每月 1–2 条"
+      best_use: evidence
+      rationale: "Dash 的上下文工程（工具太多反而变差、用知识图谱筛上下文）和用 DSPy 把评测变成改进，都是可以直接借鉴的做法。"
+    initial_status: enable
+    notes: "全站 feed 地址出现在搜索结果里，未直连实测。没有找到按分类的 feed，需要按链接路径过滤（只留 /machine-learning/ 下的文章）。"
+
+  - id: pinterest-eng
+    name: "Pinterest Engineering"
+    url: "https://medium.com/pinterest-engineering"
+    feed_url: "https://medium.com/feed/pinterest-engineering"
+    type: rss
+    tier: 1
+    track: harness
+    domains: [harness]
+    language: en
+    cadence: "AI agent 相关每 1–2 月一篇"
+    last_active: "2026-03-19（《Building an MCP Ecosystem at Pinterest》）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱"
+      format: 博客
+      volume: "估计每周 1–2 条，过滤后每月 1 条"
+      best_use: evidence
+      rationale: "企业内部怎么管 MCP（注册表、审批、人在回路）和 Text-to-SQL 怎么长成公司里用得最多的 agent。"
+    initial_status: probation
+    notes: "feed 地址是 Medium 的通用规则，未实测。大部分文章是推荐系统和广告，需要关键词过滤（agent、LLM、MCP、Text-to-SQL）。"
+
+  - id: meta-eng
+    name: "Engineering at Meta（ML Applications 分类）"
+    url: "https://engineering.fb.com/category/ml-applications/"
+    feed_url: "https://engineering.fb.com/category/ml-applications/feed/"
+    type: rss
+    tier: 1
+    track: ai-native-dev
+    domains: [harness, compute]
+    language: en
+    cadence: "该分类每月 1–2 篇"
+    last_active: "2026-11-18（用 agent 扩展广告排序模型创新一文，来自作者页）；2026-10-15《How Meta built Forum: AI-native engineering》"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "有：2026 年 Meta 也开始卖编码 agent（Muse Code，来自媒体报道）"
+      format: 博客
+      volume: "估计每周 <1 条"
+      best_use: evidence
+      rationale: "少数公开写'AI native 工程流程'的超大公司。同时也写训练基础设施。"
+    initial_status: probation
+    notes: "feed 地址按 WordPress 分类规则推出，未实测。和现有条目 meta-ai-blog（研究发布）不重复。媒体报道的内部 AI 编码指标和可靠性问题属于二手信息。"
+
+  - id: github-blog-ai
+    name: "GitHub Blog（AI & ML 分类）"
+    url: "https://github.blog/ai-and-ml/"
+    feed_url: "https://github.blog/ai-and-ml/feed/"
+    type: rss
+    tier: 1
+    track: ai-native-dev
+    domains: [harness]
+    language: en
+    cadence: "每周数篇"
+    last_active: "2026（有 2026-02、2026-03 的多篇 Copilot coding agent 文章；最新日期没有取到）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 产品]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：Copilot 是自家产品"
+      format: 博客
+      volume: "估计每周 3–5 条"
+      best_use: discovery
+      rationale: "多数是产品更新和教程。偶尔有 Copilot Applied Science 团队讲内部做法的文章，值得留意。"
+    initial_status: probation
+    notes: "feed 地址按 WordPress 分类规则推出，未实测。可再收窄到标签 /tag/coding-agent/ 或 /tag/agentic-workflows/。本次没有找到讲'coding agent 是怎么造出来的'的工程深度文章。"
+
+  - id: google-developers-blog
+    name: "Google Developers Blog（AI agents / ADK 标签）"
+    url: "https://developers.googleblog.com/en/search/?tag=AI+agents"
+    feed_url: null
+    type: media
+    tier: 1
+    track: harness
+    domains: [harness]
+    language: en
+    cadence: "每周数篇"
+    last_active: "2026-05-21（ADK for Kotlin / Android）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：自家框架"
+      format: 博客
+      volume: "估计每周 2–3 条（该标签）"
+      best_use: discovery
+      rationale: "ADK 的版本说明和参考架构（多轮 agent 的持续评测、SkillToolset 按需加载）。偏教程。"
+    initial_status: watch-only
+    notes: "现有清单已有 google-adk 仓库条目，这里只在需要背景时查。没有找到订阅地址。本次没有搜到 Google Research 博客的结果。"
+
+  - id: notion-blog
+    name: "Notion Blog"
+    url: "https://www.notion.com/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: harness
+    domains: [harness]
+    language: en
+    cadence: "unknown"
+    last_active: "2026（《How Notion uses Custom Agents》，日期不明；Custom Agents 于 2026-02-24 发布，来自 Latent Space wiki）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品]
+      depth: 2
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：自家产品"
+      format: 博客
+      volume: "unknown"
+      best_use: discovery
+      rationale: "官方博客讲的是用法，不是架构。Notion 重写 agent 架构的细节在 Latent Space 访谈和 VentureBeat 报道里。"
+    initial_status: watch-only
+    notes: "没有找到工程专属的分类页或订阅地址。想了解 Notion 的做法，直接看 Latent Space 那一期更好。"
+
+  - id: intercom-fin
+    name: "Intercom Blog（Fin / AI research）"
+    url: "https://www.intercom.com/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: harness
+    domains: [harness, eval]
+    language: en
+    cadence: "unknown"
+    last_active: "2026-07-14（工程类一篇）；2026-05-15 Fin 首席工程师一篇"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 产品]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "EU-en"
+      conflict_of_interest: "强：自家产品"
+      format: 博客
+      volume: "unknown"
+      best_use: discovery
+      rationale: "客服 agent 是最早大规模上线的 agent 品类，Intercom 有真实流量下的评测经验。但博客以营销为主。"
+    initial_status: watch-only
+    notes: "搜索没有返回 fin.ai/research 的任何页面，无法确认它存在。搜索结果里有 https://www.intercom.com/_md/blog.md，像是机器可读索引，未实测。"
+
+  - id: linkedin-eng
+    name: "LinkedIn Engineering Blog"
+    url: "https://engineering.linkedin.com/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: harness
+    domains: [harness]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（没有搜到 2026 年的文章；最近能确认的是 2025 年的 GenAI 技术栈和多 agent 架构）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱"
+      format: 博客
+      volume: "unknown"
+      best_use: evidence
+      rationale: "2025 年讲 agent 平台（技能注册表、用消息系统做编排、三层记忆）的文章质量高，但 2026 年是否还在写没有确认。"
+    initial_status: watch-only
+    notes: "有新文章时 InfoQ 和 ZenML 案例库通常会收录，靠那两处间接覆盖即可。"
+
+  - id: netflix-techblog
+    name: "Netflix TechBlog"
+    url: "https://netflixtechblog.com/"
+    feed_url: "https://netflixtechblog.com/feed"
+    type: rss
+    tier: 1
+    track: ai-native-dev
+    domains: [harness]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（没有搜到博客原文；InfoQ 2026-11 报道了 Netflix 在 QCon SF 讲编码 agent 和上下文工程）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱"
+      format: 博客
+      volume: "unknown"
+      best_use: evidence
+      rationale: "印象中工程质量高，但绝大多数文章和 AI 无关。"
+    initial_status: watch-only
+    notes: "feed 地址按 Medium 自定义域名的通用规则推出，未实测。Netflix 的 agent 实践目前主要出现在大会演讲里，靠 InfoQ 间接覆盖。"
+
+  # ======================================================================
+  # D · 一线实践者的个人博客和通讯
+  # ======================================================================
+
+  - id: hamel-husain
+    name: "Hamel Husain's Blog"
+    url: "https://hamel.dev/"
+    feed_url: "https://hamel.dev/index.xml"
+    type: rss
+    tier: 2
+    track: harness
+    domains: [eval, harness]
+    language: en
+    cadence: "每月 1–2 篇"
+    last_active: "2026-09-30（搜索摘要里 RSS 的最后构建日期；最新一篇谈 Claude 的自动评测工具）"
+    verified: search
+    feed_verified: search
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "有：卖评测课程和书（与 Shreya Shankar 合著《Evals for AI Engineers》，O'Reilly）"
+      format: 博客
+      volume: "估计每周 <1 条"
+      best_use: perspective
+      rationale: "把'怎么给 LLM 产品做评测'讲得最清楚的人。主张先看数据、做错误分析，再谈自动化，对各种评测工具持保留态度。"
+    initial_status: enable
+    notes: "RSS 地址出现在搜索结果里，未直连实测。全部文章都相关。2026-03 有一篇《Evals Skills for Coding Agents》，直接对口。"
+
+  - id: eugene-yan
+    name: "Eugene Yan"
+    url: "https://eugeneyan.com/"
+    feed_url: null
+    type: media
+    tier: 2
+    track: harness
+    domains: [eval, harness]
+    language: en
+    cadence: "每月 1 篇左右"
+    last_active: "2026（首页最新一篇《Lessons from 12 Evals: Where They Break and What to Measure Instead》；能确认的最近日期是 2026-05-27）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 研究]
+      depth: 5
+      stance: 中性
+      hype_risk: 1
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "有：现为 Anthropic 技术人员（入职时间各来源说法不一）"
+      format: 博客
+      volume: "估计每周 <1 条"
+      best_use: perspective
+      rationale: "长文扎实，引用充分，很少追热点。评测和 LLM 系统模式方面的文章常被当参考资料用。"
+    initial_status: enable
+    notes: "印象中订阅地址是 /rss/，本次没能确认，所以 feed_url 留空。另有邮件订阅 subscribe.eugeneyan.com，可走邮件采集。"
+
+  - id: armin-ronacher
+    name: "Armin Ronacher's Thoughts and Writings"
+    url: "https://lucumr.pocoo.org/"
+    feed_url: null
+    type: media
+    tier: 2
+    track: ai-native-dev
+    domains: [harness]
+    language: en
+    cadence: "每月 2–3 篇"
+    last_active: "2026-06-23（《The Coming Loop》）；之后的文章本次没有查到"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "EU-en"
+      conflict_of_interest: "弱：自己在创业做 agent 相关产品"
+      format: 博客
+      volume: "估计每周 <1 条"
+      best_use: perspective
+      rationale: "Flask 作者，2025 年起全力用 agent 写代码并持续记录。既兴奋又挑剔：会写 agent 需要什么样的编程语言，也会写人的注意力才是瓶颈。"
+    initial_status: enable
+    notes: "印象中订阅地址是 /feed.atom，本次没能确认，所以 feed_url 留空。2025 年他写了 36 篇，几乎都和 agent 编程有关，不需要过滤。"
+
+  - id: pragmatic-engineer
+    name: "The Pragmatic Engineer（Gergely Orosz）"
+    url: "https://newsletter.pragmaticengineer.com/"
+    feed_url: "https://newsletter.pragmaticengineer.com/feed"
+    type: newsletter
+    tier: 2
+    track: ai-native-dev
+    domains: [harness, business]
+    language: en
+    cadence: "每周 2 篇"
+    last_active: "2026-10（《Migrations no longer take years》一节所在的那期）"
+    verified: search
+    feed_verified: pattern
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 商业]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "EU-en"
+      conflict_of_interest: "有：付费订阅，深度文章大多只对付费用户开放；有赞助"
+      format: 通讯
+      volume: "估计每周 2 条，AI 工程相关约一半"
+      best_use: perspective
+      rationale: "靠一手访谈写'某公司内部怎么用 AI 开发'（Uber、Stripe 等），是公司博客之外最好的补充。作者对炒作保持距离，会追问数据。"
+    initial_status: enable
+    notes: "feed 地址按 Substack 通用规则推出，未实测；付费文章在 feed 里只有开头。AI 相关文章有专门的标签页 /t/ai-engineering。同名播客见 pragmatic-engineer-podcast。"
+
+  - id: jason-liu
+    name: "Jason Liu（jxnl.co）"
+    url: "https://jxnl.co/"
+    feed_url: null
+    type: media
+    tier: 2
+    track: harness
+    domains: [harness, eval]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（只确认了博客仓库和目录页可读，没有取到最近文章的日期）"
+    verified: direct
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 中性
+      hype_risk: 3
+      originality: 分析
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "有：做咨询和付费课程；一处聚合页显示他与 OpenAI 有关联，未核实"
+      format: 博客
+      volume: "估计每周 1 条"
+      best_use: perspective
+      rationale: "RAG 和上下文工程的实操系列（斜杠命令和子 agent 的成本差异、压缩实验）。也整理了很多 coding agent 团队的分享。带货味比前几位重。"
+    initial_status: probation
+    notes: "博客源仓库已直连读到：https://raw.githubusercontent.com/jxnl/blog/main/docs/writing/index.md。没有确认订阅地址。"
+
+  - id: shreya-shankar
+    name: "Shreya Shankar"
+    url: "https://www.sh-reya.com/"
+    feed_url: null
+    type: media
+    tier: 2
+    track: harness
+    domains: [eval]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（搜索没有返回她个人站的任何文章；2026 年的产出主要是和 Hamel 合写的文章和书）"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 1
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "有：评测课程和书的合著者"
+      format: 博客
+      volume: "unknown"
+      best_use: perspective
+      rationale: "评测方向少见的学术背景实践者（DocETL 作者，搜索摘要称将任 CMU 助理教授）。"
+    initial_status: watch-only
+    notes: "个人站地址来自印象，未核实。她的内容通过 Hamel 的博客和 X（@sh_reya）基本能覆盖到。"
+
+  - id: chip-huyen
+    name: "Chip Huyen"
+    url: "https://huyenchip.com/blog/"
+    feed_url: null
+    type: media
+    tier: 2
+    track: harness
+    domains: [harness, eval]
+    language: en
+    cadence: "很低"
+    last_active: "2025-01-15（能确认的最近一篇，谈生成式 AI 应用的常见坑）；没有搜到 2026 年的文章"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "弱：《AI Engineering》作者"
+      format: 博客
+      volume: "估计每月 <1 条"
+      best_use: perspective
+      rationale: "写得少但每篇都系统。更适合当参考资料，不适合当日常信号。"
+    initial_status: watch-only
+    notes: "没有确认 2026 年是否还在更新。"
+
+  - id: dbreunig
+    name: "Drew Breunig"
+    url: "https://www.dbreunig.com/"
+    feed_url: null
+    type: media
+    tier: 2
+    track: harness
+    domains: [harness]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（搜索返回的全是无关结果）"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "unknown"
+      format: 博客
+      volume: "unknown"
+      best_use: perspective
+      rationale: "印象中写上下文失效的几种模式（context rot 等）和 DSPy 实践，被 Simon Willison 多次引用。本次完全没有核实。"
+    initial_status: watch-only
+    notes: "地址和内容全凭印象。启用前需要人工确认。"
+
+  - id: ghuntley
+    name: "Geoffrey Huntley"
+    url: "https://ghuntley.com/"
+    feed_url: null
+    type: media
+    tier: 2
+    track: ai-native-dev
+    domains: [harness]
+    language: en
+    cadence: "unknown"
+    last_active: "unknown（本次没有搜到）"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 分析
+      tempo: 快评
+      region_lang: "AU-en"
+      conflict_of_interest: "unknown"
+      format: 博客
+      volume: "unknown"
+      best_use: perspective
+      rationale: "印象中是'Ralph 循环'（让 agent 在循环里反复跑同一个提示词）的提出者，观点激进。本次完全没有核实。"
+    initial_status: watch-only
+    notes: "地址和内容全凭印象。Armin Ronacher 2026-06 那篇《The Coming Loop》讨论的就是这类做法，可以先从那边了解。"
+
+  # ======================================================================
+  # E · 案例库、方案汇编、技术报告入口
+  # ======================================================================
+
+  - id: zenml-llmops-db
+    name: "ZenML LLMOps Database"
+    url: "https://www.zenml.io/llmops-database"
+    feed_url: null
+    type: media
+    tier: 2
+    track: harness
+    domains: [harness, eval, compute]
+    language: en
+    cadence: "持续新增，批量更新"
+    last_active: "2026（官网标签页称有 1,711 个案例，页面无日期；Hugging Face 上的数据集副本更新到 2026-02-23）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 转述
+      tempo: 慢思考
+      region_lang: "Global-en"
+      conflict_of_interest: "有：ZenML 用它做获客；摘要由 LLM 生成"
+      format: 案例库
+      volume: "unknown（批量更新，不适合当日更信号）"
+      best_use: discovery
+      rationale: "把各公司的生产案例（博客、演讲）汇总成可检索的摘要，每条都链接到原文。本次调研中 Shopify、Stripe、Spotify、DoorDash、Pinterest、Notion 的案例都在里面出现了。"
+    initial_status: enable
+    notes: "用法是'查'不是'订'：做专题时按公司或标签检索，再回到原文。可下载的数据集在 huggingface.co/datasets/zenml/llmops-database（数据卡上写的'>500'已过时）。摘要是二手内容，入库必须引原文。"
+
+  - id: anthropic-system-cards
+    name: "Anthropic System Cards / Transparency Hub"
+    url: "https://www.anthropic.com/system-cards"
+    feed_url: null
+    type: media
+    tier: 1
+    track: harness
+    domains: [frontier, safety, eval]
+    language: en
+    cadence: "随模型发布"
+    last_active: "2026-12-04 直连取到页面（列有 Claude Haiku 5.5、Opus 4.6、4.7、4.8 等的 system card）"
+    verified: direct
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 安全导向
+      hype_risk: 1
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：自家模型的自述"
+      format: 技术报告
+      volume: "估计每月 <1 条"
+      best_use: evidence
+      rationale: "每个模型的能力和安全评测的正式记录。追'来时路'时，这是比新闻稿可靠得多的一手材料。"
+    initial_status: enable
+    notes: "本环境能直连 anthropic.com，两个页面都返回 200：/system-cards 和 /transparency。没有订阅地址，建议每周抓一次页面看有没有新链接。本次没有查到 OpenAI、Google 的同类汇总页，见说明文档的未核实部分。"
+
+  - id: ai-engineer-talks
+    name: "AI Engineer 大会演讲库"
+    url: "https://www.ai.engineer/talks"
+    feed_url: null
+    type: conference
+    tier: 2
+    track: harness
+    domains: [harness, eval, compute]
+    language: en
+    cadence: "大会后集中放出，平时陆续上传"
+    last_active: "2026-06-29 至 07-02（AI Engineer World's Fair 2026，旧金山）；主办方称演讲在持续上传 YouTube"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "有：与 Latent Space 同一主办方；赞助商演讲不少"
+      format: 视频
+      volume: "估计每周 3–10 条（大会后更多）"
+      best_use: discovery
+      rationale: "从业者讲自己怎么做的 15–20 分钟演讲，密度高。很多公司没写成博客的做法只在这里讲过。"
+    initial_status: probation
+    notes: "搜索结果里出现了机器可读的入口：https://ai.engineer/data（演讲列表的 JSON/CSV，含摘要）和 https://www.ai.engineer/llms-full.txt，均未实测。没有确认是否提供完整文字稿，需要走 YouTube 字幕或转写。"
+
+  - id: baseten-inference-engineering-book
+    name: "《Inference Engineering》（Baseten，Philip Kiely）"
+    url: "https://www.baseten.co/inference-engineering/"
+    feed_url: null
+    type: media
+    tier: 2
+    track: infra
+    domains: [compute]
+    language: en
+    cadence: "一次性（2026 年出版）"
+    last_active: "2026（出版年份来自搜索摘要）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 分析
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "有：Baseten 出版"
+      format: 技术报告
+      volume: "一次性"
+      best_use: evidence
+      rationale: "一本完整讲生产推理的免费书，各章有 Markdown 版。附录 B 是推理工程的推荐阅读清单，可以拿来继续扩充信源。"
+    initial_status: watch-only
+    notes: "不是持续更新的信源，当参考资料和信源线索用。搜索结果里有 /inference-engineering/llms.txt 和 llms-full.txt，未实测。"
+
+  - id: mlsys
+    name: "MLSys（含 Industry Track）"
+    url: "https://mlsys.org/"
+    feed_url: null
+    type: conference
+    tier: 1
+    track: infra
+    domains: [compute]
+    language: en
+    cadence: "每年一届"
+    last_active: "2026-05（MLSys 2026，Bellevue；论文集已发布）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 工程]
+      depth: 5
+      stance: 中性
+      hype_risk: 1
+      originality: 一手
+      tempo: 首发
+      region_lang: "Global-en"
+      conflict_of_interest: "无（会议层面）"
+      format: 论文
+      volume: "每年一批"
+      best_use: evidence
+      rationale: "机器学习系统的顶会。Industry Track 要求论文背后有真实运行的系统，2026 年有专门的 Agentic AI 分场和多个 LLM Serving 分场。"
+    initial_status: watch-only
+    notes: "一年一次，不需要订阅，会后人工过一遍 Industry Track 即可。论文列表页 https://mlsys.org/virtual/2026/papers.html 在搜索里没有加载出内容。"
+
+  - id: infoq-ai
+    name: "InfoQ（AI/ML 新闻）"
+    url: "https://www.infoq.com/ai-ml-data-eng/"
+    feed_url: null
+    type: media
+    tier: 3
+    track: harness
+    domains: [harness, compute]
+    language: en
+    cadence: "每日"
+    last_active: "2026-11（Netflix 编码 agent 报道）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 转述
+      tempo: 快评
+      region_lang: "Global-en"
+      conflict_of_interest: "弱：靠大会和赞助"
+      format: 媒体
+      volume: "估计每周 10–20 条（AI 相关）"
+      best_use: discovery
+      rationale: "本次调研里，几乎每家公司的工程文章都有一篇 InfoQ 短报道（Stripe、DoorDash、Ramp、Pinterest、Dropbox、Netflix）。适合用来发现那些没有订阅地址的公司博客的新文章。"
+    initial_status: probation
+    notes: "只当线索，入库要回到公司原文。url 是印象中的 AI 频道地址，未核实；订阅地址也没有确认。"
+
+  - id: ainews-smol
+    name: "AINews（smol.ai，现属 Latent Space）"
+    url: "https://news.smol.ai/"
+    feed_url: null
+    type: newsletter
+    tier: 3
+    track: x-indirect
+    domains: [harness, frontier, compute]
+    language: en
+    cadence: "工作日每日"
+    last_active: "2026-02-10（能确认日期的一期）；2026-01 并入 Latent Space"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 2
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 转述
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "有：与 Latent Space、AI Engineer 大会同一团队"
+      format: 通讯
+      volume: "每周 5 条，每条很长"
+      best_use: discovery
+      rationale: "每天汇总 AI 圈在 X、Reddit、Discord 上的讨论（早期自述检查 400 多个 X 账号）。这是不直接接 X 也能知道'X 上今天在聊什么'的最便宜办法。"
+    initial_status: enable
+    notes: "摘要由模型生成，会出错，只当线索。没有确认是否有 RSS；可以走邮件订阅进采集邮箱。启用它之后，X 精选名单就可以只留'必须看原话'的那一小部分账号。"
+
+  # ======================================================================
+  # F · 播客与视频（只留和三块工程实践相关的）
+  # ======================================================================
+
+  - id: pragmatic-engineer-podcast
+    name: "The Pragmatic Engineer Podcast"
+    url: "https://podcasts.apple.com/us/podcast/the-pragmatic-engineer/id1769051199"
+    feed_url: null
+    type: podcast
+    tier: 2
+    track: ai-native-dev
+    domains: [harness]
+    language: en
+    cadence: "每周 1 期"
+    last_active: "2026（有 Boris Cherny 谈 Claude Code、Steve Yegge、Dex Horthy 等几期，具体日期没有取到）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "EU-en"
+      conflict_of_interest: "有：赞助商；嘉宾多为厂商"
+      format: 播客
+      volume: "估计每周 1 条"
+      best_use: perspective
+      rationale: "主持人自己是工程师，会追问'实际怎么做、有什么数据'。嘉宾层级高（Claude Code 负责人等）。"
+    initial_status: enable
+    notes: "质量依据：嘉宾是当事人、主持人懂行、每期有详细时间轴。本次没有确认是否有完整文字稿（印象中 Substack 页面带文字稿）。订阅地址没有确认。"
+
+  - id: how-i-ai
+    name: "How I AI（Claire Vo）"
+    url: "https://podcasts.apple.com/us/podcast/how-i-ai/id1809663079"
+    feed_url: null
+    type: podcast
+    tier: 2
+    track: ai-native-dev
+    domains: [harness]
+    language: en
+    cadence: "每周 2 期左右（第三方页面称 2026 年已有 123 期）"
+    last_active: "2026-10（Warp 一期，来自第三方转写站的列表）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品, 工程]
+      depth: 2
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 快评
+      region_lang: "US-en"
+      conflict_of_interest: "有：属 Lenny's 播客网络，赞助多"
+      format: 播客
+      volume: "估计每周 2 条"
+      best_use: discovery
+      rationale: "嘉宾现场演示自己的 AI 工作流（Stripe 的 Minions、Anthropic 工程师怎么用 Claude Code）。深度不如上一条，但'具体怎么操作'的信息多。"
+    initial_status: probation
+    notes: "质量依据：有屏幕演示，嘉宾是实际使用者；但节奏快、偏展示。有 YouTube 版本（印象）。第三方 PodcastRex 有部分带说话人的转写（123 期里 21 期）。"
+
+  - id: vanishing-gradients
+    name: "Vanishing Gradients（Hugo Bowne-Anderson）"
+    url: "https://vanishinggradients.fireside.fm/"
+    feed_url: "https://vanishinggradients.fireside.fm/tags/agents/rss"
+    type: podcast
+    tier: 2
+    track: harness
+    domains: [harness, eval]
+    language: en
+    cadence: "每月 1–2 期"
+    last_active: "2026-04-13（与 Sebastian Raschka 谈 LLM 架构）；2026-02-18 第 71 期谈持久化 agent"
+    verified: search
+    feed_verified: search
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "Global-en"
+      conflict_of_interest: "有：主持人卖课程"
+      format: 播客
+      volume: "估计每周 <1 条"
+      best_use: perspective
+      rationale: "长对话，嘉宾是做评测、agent、数据基础设施的工程师和开源作者。不追新闻。"
+    initial_status: probation
+    notes: "按标签的 RSS 地址（agents、llms、genai、ai）出现在搜索结果里，未直连实测；填的是 agents 标签。没有确认 2026 年下半年是否还在更新，也没有确认文字稿。"
+
+  - id: se-daily
+    name: "Software Engineering Daily"
+    url: "https://softwareengineeringdaily.com/"
+    feed_url: null
+    type: podcast
+    tier: 2
+    track: infra
+    domains: [compute, harness]
+    language: en
+    cadence: "工作日每日，AI 相关每周 1–2 期"
+    last_active: "2026-03（一期 Fireworks AI 的文字稿文件）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "有：赞助商节目不少"
+      format: 播客
+      volume: "估计每周 5 条，过滤后 1–2 条"
+      best_use: perspective
+      rationale: "老牌工程播客，基础设施公司的创始人和工程负责人常来。"
+    initial_status: probation
+    notes: "质量依据：官方提供完整文字稿。搜索结果里直接出现了文字稿文件 softwareengineeringdaily.com/wp-content/uploads/2026/03/SED1919-FireworksAI.txt，说明不用转写。需要按标题关键词过滤出 AI 基础设施和 agent 的几期。订阅地址没有确认。"
+
+  - id: training-data
+    name: "Training Data（Sequoia）"
+    url: "https://sequoiacap.com/podcasts"
+    feed_url: "https://feeds.megaphone.fm/trainingdata"
+    type: podcast
+    tier: 2
+    track: harness
+    domains: [harness, business]
+    language: en
+    cadence: "每周 1 期"
+    last_active: "2026-09-01（Parallel 一期，来自 Audible 列表）"
+    verified: search
+    feed_verified: search
+    verified_on: 2026-12-04
+    taste:
+      perspective: [投资, 商业]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "强：主持人是投资人，嘉宾很多是被投公司"
+      format: 播客
+      volume: "估计每周 1 条"
+      best_use: perspective
+      rationale: "能约到 CTO 级嘉宾（例如 Block CTO 谈 goose）。但提问友好，目的之一是给被投公司站台。"
+    initial_status: watch-only
+    notes: "质量依据：嘉宾层级高；节目页在 sequoiacap.com/podcast/ 下，印象中带文字稿。RSS 地址出现在搜索结果里。只在嘉宾对口时人工挑着听。"
+
+  - id: mlst
+    name: "Machine Learning Street Talk（MLST）"
+    url: "https://podcasts.apple.com/us/podcast/machine-learning-street-talk-mlst/id1510472996"
+    feed_url: null
+    type: podcast
+    tier: 2
+    track: harness
+    domains: [frontier, harness]
+    language: en
+    cadence: "每周 1 期左右"
+    last_active: "unknown（搜索摘要里有一期的章节涉及 harness，日期不明）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究]
+      depth: 5
+      stance: 怀疑批判
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "Global-en"
+      conflict_of_interest: "弱"
+      format: 播客
+      volume: "估计每周 1 条"
+      best_use: perspective
+      rationale: "技术深度是英文 AI 播客里最高的一档，常请对主流路线持批评态度的研究者。但主题偏理论，和工程实践的交集不多。"
+    initial_status: watch-only
+    notes: "按新的范围降级为只观察。它对'前沿模型'方向的价值更大，以后扩范围时再考虑。"
+
+  - id: shizi-lukou
+    name: "十字路口 Crossing（Koji 杨远骋）"
+    url: "https://www.xiaoyuzhoufm.com/"
+    feed_url: null
+    type: podcast
+    tier: 2
+    track: ai-native-dev
+    domains: [harness, business]
+    language: zh
+    cadence: "每月 2–4 期"
+    last_active: "2026-10-18（《新的创业机会，正在 Claude Code 和 Codex 周围长出来》，来自 Podwise 节目页）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [产品, 投资]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 4
+      originality: 一手
+      tempo: 快评
+      region_lang: "CN-zh"
+      conflict_of_interest: "有：主持人是真格基金 Venture Partner，嘉宾里有被投公司"
+      format: 播客
+      volume: "估计每周 <1 条"
+      best_use: perspective
+      rationale: "中文播客里最贴近'AI native 怎么做产品和开发'的一档，聊 coding agent 聊得多。投资视角重，技术细节不深。"
+    initial_status: probation
+    notes: "质量依据：选题紧跟一线、嘉宾是实际在做的创业者；弱点是偏乐观。url 只填了平台首页，节目 ID 没有确认。Podwise 上有该节目的页面和逐期摘要，可以当文字来源。"
+
+  - id: 42zhangjing
+    name: "42章经（曲凯）"
+    url: "https://www.xiaoyuzhoufm.com/"
+    feed_url: null
+    type: podcast
+    tier: 2
+    track: harness
+    domains: [harness, business, compute]
+    language: zh
+    cadence: "每月 2–3 期"
+    last_active: "2026-03-14（《OpenClaw 之后，我只想未来 3–6 个月的事情》，来自 Podwise）；之后的期数没有查到"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [投资, 产品]
+      depth: 3
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "CN-zh"
+      conflict_of_interest: "有：主持人是投资人"
+      format: 播客
+      volume: "估计每周 <1 条"
+      best_use: perspective
+      rationale: "一期只聊一个主题，提问有准备。2025-08 有一期专门讲 AI Infra（训练和推理框架优化）。"
+    initial_status: probation
+    notes: "质量依据：单主题、准备充分；节目文字稿常被虎嗅转载（本次搜到两篇），这是现成的文字来源。url 只填了平台首页。"
+
+  - id: onboard
+    name: "OnBoard!（Monica）"
+    url: "https://podcasts.apple.com/us/podcast/onboard/id1613083252"
+    feed_url: null
+    type: podcast
+    tier: 2
+    track: harness
+    domains: [harness, frontier, compute]
+    language: zh
+    cadence: "unknown"
+    last_active: "2025-03-03（第 67 期，谈 DeepSeek R1）；没有搜到 2026 年的节目"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [研究, 工程, 投资]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "CN-zh"
+      conflict_of_interest: "弱：主持人有投资背景"
+      format: 播客
+      volume: "unknown"
+      best_use: perspective
+      rationale: "印象中是中文播客里嘉宾技术背景最强的一档（硅谷一线的华人工程师和研究员），单期两三小时。本次没能确认 2026 年是否还在更新。"
+    initial_status: watch-only
+    notes: "先人工确认是否还在更新，再决定要不要启用。第三方 podengine.ai 有部分期数的文字稿。"
+
+  - id: wandian-liao
+    name: "晚点聊 LateTalk"
+    url: "https://www.xiaoyuzhoufm.com/"
+    feed_url: null
+    type: podcast
+    tier: 2
+    track: harness
+    domains: [business, frontier]
+    language: zh
+    cadence: "unknown"
+    last_active: "unknown（搜索没有返回任何结果）"
+    verified: unverified
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [商业]
+      depth: 3
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "CN-zh"
+      conflict_of_interest: "弱：属晚点 LatePost"
+      format: 播客
+      volume: "unknown"
+      best_use: perspective
+      rationale: "印象中是晚点的访谈播客，嘉宾包括国内 AI 公司创始人和研究者。本次完全没有核实，和三块工程实践的相关度也不确定。"
+    initial_status: watch-only
+    notes: "现有清单已有晚点 LatePost 条目。本条全凭印象。"
+
+  # ======================================================================
+  # G · 具身与世界模型（按新范围只保留少量）
+  # ======================================================================
+
+  - id: waymo-blog
+    name: "Waymo Blog（Waypoint）"
+    url: "https://waymo.com/blog"
+    feed_url: null
+    type: media
+    tier: 1
+    track: embodied
+    domains: [world-model, embodied]
+    language: en
+    cadence: "技术类每 1–2 月一篇"
+    last_active: "2026-02（《The Waymo World Model: A New Frontier For Autonomous Driving Simulation》）"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程, 研究]
+      depth: 4
+      stance: 加速乐观
+      hype_risk: 3
+      originality: 一手
+      tempo: 首发
+      region_lang: "US-en"
+      conflict_of_interest: "强：自家系统"
+      format: 博客
+      volume: "估计每周 1 条，技术类每月 <1 条"
+      best_use: evidence
+      rationale: "世界模型真正用在生产里的少数例子：基于 Genie 3 的驾驶仿真，同时生成相机和激光雷达数据。2025-12 那篇讲了驾驶、仿真、评判共用一个基础模型。"
+    initial_status: probation
+    notes: "现有清单没有 Waymo。大部分文章是运营和城市扩张公告，需要关键词过滤（world model、foundation model、simulation、research）。没有找到订阅地址。"
+
+  - id: boston-dynamics-blog
+    name: "Boston Dynamics Blog"
+    url: "https://bostondynamics.com/blog/"
+    feed_url: null
+    type: media
+    tier: 1
+    track: embodied
+    domains: [embodied]
+    language: en
+    cadence: "很低"
+    last_active: "2025-08（《Large Behavior Models and Atlas Find New Footing》）；没有搜到 2026 年的技术文章"
+    verified: search
+    feed_verified: unverified
+    verified_on: 2026-12-04
+    taste:
+      perspective: [工程]
+      depth: 4
+      stance: 中性
+      hype_risk: 2
+      originality: 一手
+      tempo: 慢思考
+      region_lang: "US-en"
+      conflict_of_interest: "强：自家机器人"
+      format: 博客
+      volume: "估计每月 <1 条"
+      best_use: evidence
+      rationale: "那篇 LBM 文章把数据采集、质检、训练、评测的流程写得很具体，是具身方向少见的工程方案文。"
+    initial_status: watch-only
+    notes: "更新太少，不值得单独采集。The Robot Report 和 IEEE Spectrum（已在清单里）会转述。"
+
+# ========================================================================
+# H · X 平台精选账号（不是 sources 条目；采集办法见说明文档第 5 节）
+# ========================================================================
+
+x_accounts:
+
+  - handle: "bcherny"
+    name: "Boris Cherny"
+    handle_verified: search
+    track: harness
+    language: en
+    who: "Claude Code 的创建者和负责人（Anthropic）"
+    why: "Claude Code 新功能和设计取舍的第一手说明，也常分享自己的用法。"
+    hype_risk: 2
+    conflict_of_interest: "强：自家产品"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "_catwu"
+    name: "Cat Wu"
+    handle_verified: search
+    track: harness
+    language: en
+    who: "Claude Code / Cowork 产品负责人（Anthropic）"
+    why: "功能发布和使用建议，信噪比高。"
+    hype_risk: 2
+    conflict_of_interest: "强：自家产品"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "trq212"
+    name: "Thariq Shihipar"
+    handle_verified: search
+    track: harness
+    language: en
+    who: "Anthropic，Claude Code 团队"
+    why: "常发长帖讲 Claude Code 的内部做法和技巧（例如 skills、文件系统当上下文）。"
+    hype_risk: 2
+    conflict_of_interest: "强：自家产品"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "alexalbert__"
+    name: "Alex Albert"
+    handle_verified: search
+    track: harness
+    language: en
+    who: "Anthropic，开发者关系方向"
+    why: "Claude 平台和 API 更新的汇总。"
+    hype_risk: 3
+    conflict_of_interest: "强：自家产品"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "claudedevs"
+    name: "Claude Developers（官方账号）"
+    handle_verified: search
+    track: harness
+    language: en
+    who: "Anthropic 面向开发者的官方账号（搜索只确认了账号存在，简介未读到）"
+    why: "API、SDK、Claude Code 的官方更新。"
+    hype_risk: 2
+    conflict_of_interest: "强：官方账号"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "thsottiaux"
+    name: "Tibo Sottiaux"
+    handle_verified: search
+    track: harness
+    language: en
+    who: "OpenAI，Codex 团队负责人（职务来自印象）"
+    why: "Codex 的更新、限额调整和问题说明，经常直接回应用户。"
+    hype_risk: 3
+    conflict_of_interest: "强：自家产品"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "OpenAIDevs"
+    name: "OpenAI Developers（官方账号）"
+    handle_verified: unverified
+    track: harness
+    language: en
+    who: "OpenAI 面向开发者的官方账号"
+    why: "API 和 Codex 的官方更新。"
+    hype_risk: 3
+    conflict_of_interest: "强：官方账号"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "hwchase17"
+    name: "Harrison Chase"
+    handle_verified: unverified
+    track: harness
+    language: en
+    who: "LangChain CEO"
+    why: "agent 框架和'深度 agent'的设计讨论。"
+    hype_risk: 3
+    conflict_of_interest: "强：自家产品"
+    priority: 2
+    in_existing_watchlist: true
+
+  - handle: "dexhorthy"
+    name: "Dex Horthy"
+    handle_verified: search
+    track: harness
+    language: en
+    who: "HumanLayer 创始人，12-Factor Agents 作者"
+    why: "上下文工程的实操经验，面向老旧大代码库。"
+    hype_risk: 3
+    conflict_of_interest: "有：自家产品"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "HamelHusain"
+    name: "Hamel Husain"
+    handle_verified: search
+    track: harness
+    language: en
+    who: "独立顾问，评测课程作者"
+    why: "评测方法、错误分析，常批评流于形式的评测。"
+    hype_risk: 2
+    conflict_of_interest: "有：卖课程和书"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "sh_reya"
+    name: "Shreya Shankar"
+    handle_verified: search
+    track: harness
+    language: en
+    who: "评测研究者，DocETL 作者"
+    why: "评测和数据处理 agent 的研究与实践。"
+    hype_risk: 1
+    conflict_of_interest: "有：课程和书的合著者"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "jxnlco"
+    name: "Jason Liu"
+    handle_verified: search
+    track: harness
+    language: en
+    who: "独立顾问，Instructor 作者"
+    why: "RAG 和上下文工程的短帖，产量高。"
+    hype_risk: 3
+    conflict_of_interest: "有：咨询和课程"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "eugeneyan"
+    name: "Eugene Yan"
+    handle_verified: search
+    track: harness
+    language: en
+    who: "Anthropic 技术人员，长期写 LLM 系统模式（搜索只在别人的关注列表里见到该 handle）"
+    why: "发帖少，多为自己长文的预告。"
+    hype_risk: 1
+    conflict_of_interest: "有：Anthropic 员工"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "simonw"
+    name: "Simon Willison"
+    handle_verified: unverified
+    track: harness
+    language: en
+    who: "Django 联合作者，独立博主"
+    why: "他的博客已在清单里，X 上基本是博客的同步。可不单独采集。"
+    hype_risk: 2
+    conflict_of_interest: "弱"
+    priority: 3
+    in_existing_watchlist: true
+
+  - handle: "swyx"
+    name: "swyx（Shawn Wang）"
+    handle_verified: unverified
+    track: harness
+    language: en
+    who: "Latent Space 和 AI Engineer 大会主办人"
+    why: "圈内动向的集散点。Latent Space 和 AINews 已覆盖大部分。"
+    hype_risk: 4
+    conflict_of_interest: "有：大会和媒体主办方"
+    priority: 3
+    in_existing_watchlist: true
+
+  - handle: "karpathy"
+    name: "Andrej Karpathy"
+    handle_verified: unverified
+    track: ai-native-dev
+    language: en
+    who: "前 OpenAI / Tesla，Eureka Labs"
+    why: "发帖不多，但常给一种做法起名并定调（vibe coding 等）。"
+    hype_risk: 2
+    conflict_of_interest: "弱"
+    priority: 1
+    in_existing_watchlist: true
+
+  - handle: "steipete"
+    name: "Peter Steinberger"
+    handle_verified: search
+    track: ai-native-dev
+    language: en
+    who: "独立开发者，高强度使用多个 coding agent 并持续记录（简介自称 ClawFather）"
+    why: "一线重度用户的做法和吐槽，更新极快。"
+    hype_risk: 4
+    conflict_of_interest: "有：自己的 agent 项目"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "mitsuhiko"
+    name: "Armin Ronacher"
+    handle_verified: unverified
+    track: ai-native-dev
+    language: en
+    who: "Flask 作者"
+    why: "博客已建议启用；X 上是更零碎的日常观察。"
+    hype_risk: 2
+    conflict_of_interest: "弱"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "badlogicgames"
+    name: "Mario Zechner"
+    handle_verified: unverified
+    track: ai-native-dev
+    language: en
+    who: "libGDX 作者，自己写极简 coding agent（pi）"
+    why: "对 harness 的复杂度持怀疑态度，主张极简工具集，常做对比实验。"
+    hype_risk: 2
+    conflict_of_interest: "弱"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "mitchellh"
+    name: "Mitchell Hashimoto"
+    handle_verified: search
+    track: ai-native-dev
+    language: en
+    who: "HashiCorp 联合创始人，Ghostty 作者"
+    why: "资深工程师怎么把 agent 纳入日常开发，态度克制。"
+    hype_risk: 1
+    conflict_of_interest: "弱"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "GergelyOrosz"
+    name: "Gergely Orosz"
+    handle_verified: search
+    track: ai-native-dev
+    language: en
+    who: "The Pragmatic Engineer 作者"
+    why: "各公司内部 AI 开发实践的小道消息和数据，会泼冷水。"
+    hype_risk: 2
+    conflict_of_interest: "有：付费通讯"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "Steve_Yegge"
+    name: "Steve Yegge"
+    handle_verified: unverified
+    track: ai-native-dev
+    language: en
+    who: "资深工程师，多 agent 编排的激进实践者"
+    why: "观点极端但有实操（'AI 采用的八个阶段'）。"
+    hype_risk: 4
+    conflict_of_interest: "有：自己的项目和书"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "GeoffreyHuntley"
+    name: "Geoffrey Huntley"
+    handle_verified: unverified
+    track: ai-native-dev
+    language: en
+    who: "独立工程师，'Ralph 循环'提出者"
+    why: "激进的自动化循环做法。"
+    hype_risk: 4
+    conflict_of_interest: "unknown"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "thorstenball"
+    name: "Thorsten Ball"
+    handle_verified: unverified
+    track: ai-native-dev
+    language: en
+    who: "Amp 工程师，《How to Build an Agent》作者"
+    why: "做 coding agent 的人谈 agent 该是什么形态。"
+    hype_risk: 3
+    conflict_of_interest: "强：自家产品"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "thdxr"
+    name: "dax（Dax Raad）"
+    handle_verified: search
+    track: ai-native-dev
+    language: en
+    who: "opencode / SST（所属项目来自印象）"
+    why: "开源 coding agent 作者，常唱反调，指出各家产品的问题。"
+    hype_risk: 3
+    conflict_of_interest: "强：自家产品"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "kieranklaassen"
+    name: "Kieran Klaassen"
+    handle_verified: search
+    track: ai-native-dev
+    language: en
+    who: "Every 的工程师（所属来自印象），'compound engineering'做法的推广者"
+    why: "小团队怎么围绕 agent 重排开发流程。"
+    hype_risk: 3
+    conflict_of_interest: "有：自家插件和文章"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "ericzakariasson"
+    name: "Eric Zakariasson"
+    handle_verified: search
+    track: ai-native-dev
+    language: en
+    who: "Cursor 工程师"
+    why: "Cursor 的用法和功能细节。"
+    hype_risk: 3
+    conflict_of_interest: "强：自家产品"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "mntruell"
+    name: "Michael Truell"
+    handle_verified: search
+    track: ai-native-dev
+    language: en
+    who: "印象中是 Cursor（Anysphere）CEO；搜索摘要里他的简介出现了 SpaceXAI 字样，和印象不符，未核实"
+    why: "Cursor 的方向性判断。"
+    hype_risk: 3
+    conflict_of_interest: "强：自家产品"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "rauchg"
+    name: "Guillermo Rauch"
+    handle_verified: search
+    track: ai-native-dev
+    language: en
+    who: "Vercel CEO"
+    why: "Vercel 内部怎么用 agent、AI SDK 的方向。产品宣传多。"
+    hype_risk: 4
+    conflict_of_interest: "强：自家产品"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "tobi"
+    name: "Tobi Lütke"
+    handle_verified: search
+    track: ai-native-dev
+    language: en
+    who: "Shopify CEO"
+    why: "'用 AI 是基本要求'这类组织层面的做法出自他；也是'上下文工程'一词的推广者。"
+    hype_risk: 3
+    conflict_of_interest: "有：公司立场"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "amasad"
+    name: "Amjad Masad"
+    handle_verified: search
+    track: ai-native-dev
+    language: en
+    who: "Replit CEO"
+    why: "面向非程序员的 agent 产品判断。宣传多。"
+    hype_risk: 4
+    conflict_of_interest: "强：自家产品"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "tri_dao"
+    name: "Tri Dao"
+    handle_verified: search
+    track: infra
+    language: en
+    who: "普林斯顿助理教授，Together AI 首席科学家，FlashAttention 作者"
+    why: "注意力实现和推理效率的一手研究。发帖少而精。"
+    hype_risk: 1
+    conflict_of_interest: "有：Together AI"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "bernhardsson"
+    name: "Erik Bernhardsson"
+    handle_verified: search
+    track: infra
+    language: en
+    who: "Modal 创始人"
+    why: "GPU 云的成本、容量和产品判断，数据坦率。"
+    hype_risk: 2
+    conflict_of_interest: "强：自家产品"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "charles_irl"
+    name: "Charles Frye"
+    handle_verified: search
+    track: infra
+    language: en
+    who: "Modal 工程师 / 布道"
+    why: "推理基准、GPU 术语、开源模型部署的实测。"
+    hype_risk: 2
+    conflict_of_interest: "强：Modal 员工"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "philipkiely"
+    name: "Philip Kiely"
+    handle_verified: search
+    track: infra
+    language: en
+    who: "Baseten 早期员工，《Inference Engineering》作者"
+    why: "推理工程的系统化讲解。"
+    hype_risk: 2
+    conflict_of_interest: "强：Baseten 员工"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "woosuk_k"
+    name: "Woosuk Kwon"
+    handle_verified: search
+    track: infra
+    language: en
+    who: "vLLM 的创建者（身份来自印象；搜索只确认了账号存在）"
+    why: "vLLM 的方向和发版。"
+    hype_risk: 2
+    conflict_of_interest: "有：vLLM 相关公司"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "lm_zheng"
+    name: "Lianmin Zheng"
+    handle_verified: search
+    track: infra
+    language: en
+    who: "SGLang 核心作者（身份来自印象；搜索只确认了账号存在）"
+    why: "SGLang 的方向和发版。"
+    hype_risk: 2
+    conflict_of_interest: "有：所在公司"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "vllm_project"
+    name: "vLLM（项目账号）"
+    handle_verified: unverified
+    track: infra
+    language: en
+    who: "vLLM 官方账号"
+    why: "发版和新模型支持。博客已建议启用，可不单独采集。"
+    hype_risk: 2
+    conflict_of_interest: "弱"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "soumithchintala"
+    name: "Soumith Chintala"
+    handle_verified: unverified
+    track: infra
+    language: en
+    who: "PyTorch 联合创始人"
+    why: "框架、硬件和开源生态的资深判断。"
+    hype_risk: 2
+    conflict_of_interest: "unknown（近况未核实）"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "ggerganov"
+    name: "Georgi Gerganov"
+    handle_verified: unverified
+    track: infra
+    language: en
+    who: "llama.cpp / ggml 作者"
+    why: "本地推理的进展。"
+    hype_risk: 1
+    conflict_of_interest: "弱"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "awnihannun"
+    name: "Awni Hannun"
+    handle_verified: unverified
+    track: infra
+    language: en
+    who: "MLX 核心作者（近况未核实）"
+    why: "Apple 芯片上的本地推理实测。"
+    hype_risk: 2
+    conflict_of_interest: "unknown"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "dylan522p"
+    name: "Dylan Patel"
+    handle_verified: unverified
+    track: infra
+    language: en
+    who: "SemiAnalysis 创始人"
+    why: "算力供需和成本的判断。SemiAnalysis 已在清单里。"
+    hype_risk: 3
+    conflict_of_interest: "有：付费研究"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "OfficialLoganK"
+    name: "Logan Kilpatrick"
+    handle_verified: search
+    track: frontier
+    language: en
+    who: "Google，Gemini 团队"
+    why: "Gemini 和 AI Studio 的发布信息。"
+    hype_risk: 4
+    conflict_of_interest: "强：自家产品"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "sama"
+    name: "Sam Altman"
+    handle_verified: unverified
+    track: frontier
+    language: en
+    who: "OpenAI CEO"
+    why: "重大发布的预告和表态。原话有记录价值，内容本身宣传性强。"
+    hype_risk: 5
+    conflict_of_interest: "强"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "natolambert"
+    name: "Nathan Lambert"
+    handle_verified: unverified
+    track: frontier
+    language: en
+    who: "Interconnects 作者，开放模型研究者"
+    why: "开放权重模型的跟踪和评价。通讯已在清单里。"
+    hype_risk: 2
+    conflict_of_interest: "弱"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "ArtificialAnlys"
+    name: "Artificial Analysis"
+    handle_verified: unverified
+    track: frontier
+    language: en
+    who: "独立模型评测机构"
+    why: "新模型的速度、价格、智能指数对比。站点已在清单里。"
+    hype_risk: 2
+    conflict_of_interest: "有：部分厂商付费"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "_akhaliq"
+    name: "AK"
+    handle_verified: unverified
+    track: frontier
+    language: en
+    who: "Hugging Face，论文和 demo 的高频转发者"
+    why: "新论文和新模型的发现线索，量很大。"
+    hype_risk: 3
+    conflict_of_interest: "有：Hugging Face"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "dotey"
+    name: "宝玉"
+    handle_verified: unverified
+    track: ai-native-dev
+    language: zh
+    who: "前微软工程师，中文圈影响最大的 AI 技术博主之一（微博资料经搜索确认，X handle 未确认）"
+    why: "快速翻译和解读英文一线内容，也分享自己的提示词和 skills。"
+    hype_risk: 3
+    conflict_of_interest: "弱"
+    priority: 1
+    in_existing_watchlist: false
+
+  - handle: "op7418"
+    name: "歸藏"
+    handle_verified: unverified
+    track: frontier
+    language: zh
+    who: "AI 博主、产品设计师（微博资料经搜索确认，X handle 未确认）"
+    why: "新模型和工具的实测，偏设计和多模态。"
+    hype_risk: 3
+    conflict_of_interest: "有：商业合作"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "vista8"
+    name: "向阳乔木"
+    handle_verified: search
+    track: ai-native-dev
+    language: zh
+    who: "中文 AI 博主，被一份 2026 年中文 X 博主清单列在'AI 产品、工作流、Vibe Coding'一类"
+    why: "工作流和 vibe coding 的实操分享。"
+    hype_risk: 3
+    conflict_of_interest: "unknown"
+    priority: 2
+    in_existing_watchlist: false
+
+  - handle: "oran_ge"
+    name: "Orange AI"
+    handle_verified: search
+    track: ai-native-dev
+    language: zh
+    who: "中文 AI 博主，同一份清单称其偏创业视角，关注 agent 和产品机会"
+    why: "agent 产品机会的观察。"
+    hype_risk: 3
+    conflict_of_interest: "unknown"
+    priority: 3
+    in_existing_watchlist: false
+
+  - handle: "karminski3"
+    name: "karminski-牙医"
+    handle_verified: unverified
+    track: infra
+    language: zh
+    who: "印象中是做本地模型部署和硬件实测的中文博主；本次完全没有搜到"
+    why: "本地推理和硬件的中文实测。"
+    hype_risk: 3
+    conflict_of_interest: "unknown"
+    priority: 3
+    in_existing_watchlist: false

@@ -12,6 +12,7 @@
 | [05-evaluation.md](./05-evaluation.md) | 信源与信号的评测：三层真值、分诊封存与规则化打分、后见标注、信号指标、信源记分卡与留一法、组合评测、回测冷启动、分阶段上线 |
 | [06-iteration.md](./06-iteration.md) | 迭代机制：信源、信号规则、判定标准三个循环；问题归因与分流、判例库、影子重放与发版、探索预算、口味漂移、护栏 |
 | [research/sources-review.md](./research/sources-review.md) · [research/sources.yaml](./research/sources.yaml) | 信息源调研草稿：100 个候选源的核实情况、口味画像、覆盖矩阵、缺口与开放问题（订阅地址大多未实测） |
+| [research/sources-additions-engineering.md](./research/sources-additions-engineering.md) · [research/sources-additions-engineering.yaml](./research/sources-additions-engineering.yaml) | 信源补充（待合入）：AI infra、Harness 工程、AI native 开发三块的 64 个候选源，52 个 X 账号，X 和播客的采集方案；多数只核实到搜索摘要，X 账号名都未在 x.com 上核实 |
 | [research/sota-synthesis.md](./research/sota-synthesis.md) | SOTA 调研综合：三份调研（情报与信源可信度、AI 研究追踪与深度研究、知识库与来源追溯）的共同结论、修改清单、可复用的数据源、待拍板决定 |
 | [research/sota-apps-commercial.md](./research/sota-apps-commercial.md) · [research/sota-apps-opensource.md](./research/sota-apps-opensource.md) | 横向调研：商业产品（每日简报、AI 阅读器、反馈训练器、监控、预测追踪）与开源 / Claude 生态（资讯聚合、知识库、Claude Code 管道、装成桌面 app）；只核实到搜索摘要 |
 | [Figma · 界面原型 v0.1](https://www.figma.com/design/kU0fMGyaGJFpkZ3f2ewcX2) | 8 个界面（今日、简报、论点看板、论点详情、溯源卡、谱系图、时间线、待办队列），可编辑图层，示例数据；谱系图的画布和图例是嵌入图片 |
