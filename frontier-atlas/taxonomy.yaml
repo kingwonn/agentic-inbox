@@ -1,0 +1,47 @@
+# 领域、阈值、词表。改这里要走 PR，并在 ops/changelog.md 记一笔
+version: taxonomy-v1
+
+domains:
+  harness:
+    name: Harness / Agent
+    deep_dive: true
+    scope: agent 运行时、工具调用、上下文管理、记忆、协议（MCP 等）、agent 评测、编码 agent、AI native 开发实践、可观测性
+  world-models:
+    name: 世界模型
+    deep_dive: true
+    scope: 视频与交互式世界模型、基于模型的强化学习、物理与因果建模、仿真
+  frontier-models:
+    name: 前沿模型
+    deep_dive: false
+    scope: 前沿实验室的模型发布、训练与推理方法、扩展规律、算力与成本、安全与对齐中影响格局的部分
+  embodied:
+    name: 具身智能
+    deep_dive: false
+    scope: 机器人基础模型、VLA、灵巧操作、人形机器人、数据采集与仿真到现实
+  cross:
+    name: 跨领域
+    deep_dive: false
+    scope: 政策、资本、人才流动、产业格局
+
+thresholds:
+  keep_as_signal: 2      # ≥ 2 档留作信号
+  make_event: 3          # ≥ 3 档生成事件
+  pick: 4                # ≥ 4 档进日报精选
+  max_picks: 10
+  deep_dive_sort_bonus: 0.5   # 只影响排序和精选名额，不改档位
+
+backfill_start_year:
+  frontier-models: 2017
+  harness: 2022
+  world-models: 2018
+  embodied: 2022
+
+event_kinds: [release, paper, announcement, funding, people, benchmark, incident]
+
+# 标签词表：先少后多，新标签走 PR
+tags:
+  harness: [tool-use, function-calling, mcp, context-engineering, memory, planning, multi-agent, coding-agent, computer-use, agent-eval, observability, sandbox, ai-native-dev]
+  world-models: [video-world-model, interactive-world-model, model-based-rl, simulation, physics]
+  frontier-models: [pretraining, post-training, reasoning, scaling, inference, long-context, multimodal, open-weights, safety]
+  embodied: [vla, manipulation, humanoid, locomotion, sim-to-real, robot-data]
+  cross: [policy, funding, talent, compute, business]

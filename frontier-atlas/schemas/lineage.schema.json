@@ -1,0 +1,30 @@
+{
+  "$id": "https://frontier-atlas/schemas/lineage.schema.json",
+  "title": "溯源卡 Lineage",
+  "allOf": [{ "$ref": "common.schema.json" }],
+  "required": ["subject", "era", "lineage_links", "evidence_quality", "domains"],
+  "properties": {
+    "id": { "pattern": "^lin/[a-z0-9-]+$" },
+    "type": { "const": "lineage" },
+    "domains": { "minItems": 1 },
+    "sources": { "minItems": 3 },
+    "subject": { "$ref": "common.schema.json#/$defs/objectId" },
+    "era": { "type": "array", "items": { "type": "integer", "minimum": 1900, "maximum": 2100 }, "minItems": 2, "maxItems": 2 },
+    "lineage_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rel", "target", "basis", "evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "rel": { "enum": ["derives_from", "inspired_by", "replaces", "forks_into", "merges_with", "enables", "competes_with"] },
+          "target": { "$ref": "common.schema.json#/$defs/objectId" },
+          "basis": { "enum": ["contemporary", "retrospective", "inferred"], "description": "当时就有依据 / 事后回顾 / 推断（08 文档第 7 节）" },
+          "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/ref" } },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "evidence_quality": { "enum": ["primary-heavy", "mixed", "retrospective-heavy"] }
+  }
+}

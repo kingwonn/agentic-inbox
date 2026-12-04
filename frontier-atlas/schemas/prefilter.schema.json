@@ -1,0 +1,12 @@
+{
+  "$id": "https://frontier-atlas/schemas/prefilter.schema.json",
+  "title": "预过滤日志的一行（05 文档 3.2 节）",
+  "type": "object",
+  "required": ["url", "title", "source", "first_seen", "matched_rule"],
+  "properties": {
+    "url": { "type": "string" }, "title": { "type": "string" }, "source": { "type": "string" },
+    "first_reported": { "type": ["string", "null"] },
+    "first_seen": { "type": "string", "format": "date-time" },
+    "matched_rule": { "type": "string" }
+  }
+}

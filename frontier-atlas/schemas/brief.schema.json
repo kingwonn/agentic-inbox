@@ -1,0 +1,13 @@
+{
+  "$id": "https://frontier-atlas/schemas/brief.schema.json",
+  "title": "简报 Brief",
+  "allOf": [{ "$ref": "common.schema.json" }],
+  "required": ["period", "date"],
+  "properties": {
+    "id": { "pattern": "^brief/(daily|weekly|monthly|quarterly)/\\d{4}-[0-9QW-]+$" },
+    "type": { "const": "brief" },
+    "period": { "enum": ["daily", "weekly", "monthly", "quarterly"] },
+    "date": { "$ref": "common.schema.json#/$defs/date" },
+    "picks": { "type": "array", "maxItems": 10, "items": { "type": "string", "pattern": "^sig-" } }
+  }
+}

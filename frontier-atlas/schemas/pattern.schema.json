@@ -1,0 +1,12 @@
+{
+  "$id": "https://frontier-atlas/schemas/pattern.schema.json",
+  "title": "规律 Pattern",
+  "allOf": [{ "$ref": "common.schema.json" }],
+  "required": ["instances"],
+  "properties": {
+    "id": { "pattern": "^pat-[a-z0-9-]+$" },
+    "type": { "const": "pattern" },
+    "instances": { "type": "array", "minItems": 2, "items": { "type": "string", "pattern": "^lin/" }, "description": "至少两张溯源卡印证" },
+    "counterexamples": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/ref" } }
+  }
+}

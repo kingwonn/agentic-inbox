@@ -1,0 +1,13 @@
+{
+  "$id": "https://frontier-atlas/schemas/question.schema.json",
+  "title": "开放问题 Question",
+  "allOf": [{ "$ref": "common.schema.json" }],
+  "required": ["domains"],
+  "properties": {
+    "id": { "pattern": "^q-\\d{3}-[a-z0-9-]+$" },
+    "type": { "const": "question" },
+    "domains": { "minItems": 1 },
+    "related": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/objectId" } },
+    "what_would_answer_it": { "type": "string" }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "$id": "https://frontier-atlas/schemas/topic.schema.json",
+  "title": "主题综述 Topic",
+  "allOf": [
+    {
+      "$ref": "common.schema.json"
+    }
+  ],
+  "required": [
+    "domains",
+    "fresh_until"
+  ],
+  "properties": {
+    "id": {
+      "pattern": "^topic/[a-z0-9-]+$"
+    },
+    "type": {
+      "const": "topic"
+    },
+    "domains": {
+      "minItems": 1
+    },
+    "sources": {
+      "minItems": 1
+    },
+    "scope": {
+      "type": "string"
+    },
+    "panorama": {
+      "type": "boolean",
+      "description": "是否为领域全景"
+    },
+    "fresh_until": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/date",
+          "description": "过了这天视为过期，需要重写"
+        }
+      ]
+    }
+  }
+}

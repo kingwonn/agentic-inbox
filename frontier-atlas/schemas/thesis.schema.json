@@ -1,0 +1,146 @@
+{
+  "$id": "https://frontier-atlas/schemas/thesis.schema.json",
+  "title": "论点 Thesis",
+  "allOf": [
+    {
+      "$ref": "common.schema.json"
+    }
+  ],
+  "required": [
+    "statement",
+    "horizon",
+    "confidence",
+    "confidence_history",
+    "evidence_for",
+    "evidence_against",
+    "would_change_my_mind",
+    "resolution",
+    "domains"
+  ],
+  "properties": {
+    "id": {
+      "pattern": "^th-\\d{3}-[a-z0-9-]+$"
+    },
+    "type": {
+      "const": "thesis"
+    },
+    "domains": {
+      "minItems": 1
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 8
+    },
+    "horizon": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "confidence_history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "value",
+          "reason"
+        ],
+        "properties": {
+          "date": {
+            "$ref": "common.schema.json#/$defs/date"
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "evidence_for": {
+      "$ref": "#/$defs/evidence"
+    },
+    "evidence_against": {
+      "$ref": "#/$defs/evidence"
+    },
+    "would_change_my_mind": {
+      "type": "string",
+      "minLength": 8
+    },
+    "resolution": {
+      "enum": [
+        "open",
+        "true",
+        "false",
+        "mixed",
+        "unclear"
+      ],
+      "description": "unclear 即「说不清」（07 文档 C-5）"
+    },
+    "resolved_on": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/objectId"
+      }
+    },
+    "indicators": {
+      "type": "array",
+      "description": "观察指标，周报据此重建 watchlist.yaml",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "watch"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^th-\\d{3}-i\\d+$"
+          },
+          "watch": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref",
+          "note"
+        ],
+        "properties": {
+          "ref": {
+            "$ref": "common.schema.json#/$defs/ref"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "weight": {
+            "enum": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      }
+    }
+  }
+}

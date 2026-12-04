@@ -1,0 +1,74 @@
+{
+  "$id": "https://frontier-atlas/schemas/entity.schema.json",
+  "title": "实体 Entity",
+  "allOf": [
+    {
+      "$ref": "common.schema.json"
+    }
+  ],
+  "required": [
+    "kind",
+    "domains"
+  ],
+  "properties": {
+    "id": {
+      "pattern": "^(org|model|paper|product|person|benchmark|concept|dataset)/[a-z0-9][a-z0-9-]*$"
+    },
+    "type": {
+      "const": "entity"
+    },
+    "kind": {
+      "enum": [
+        "org",
+        "model",
+        "paper",
+        "product",
+        "person",
+        "benchmark",
+        "concept",
+        "dataset"
+      ]
+    },
+    "domains": {
+      "minItems": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "homepage": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/url"
+        }
+      ]
+    },
+    "date": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/date"
+        }
+      ],
+      "description": "发布、成立或首次出现的日期"
+    },
+    "arxiv": {
+      "type": "string",
+      "pattern": "^\\d{4}\\.\\d{4,5}$"
+    },
+    "org": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^org/"
+      }
+    }
+  }
+}

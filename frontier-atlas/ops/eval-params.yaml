@@ -1,0 +1,23 @@
+# 评测参数初值（05 文档；06 文档第 9 节）。每项带复核日期，到期由周报或月报提醒
+version: eval-v1
+params:
+  V1_weekly_blind_labeling: {value: "15 分钟，20 条，加权分层抽样", review_on: 2027-01-04, review_by: 是否太累；盲标是否发现过漏报}
+  V2_backtest: {value: "缩小版，可选", review_on: M1 后段, review_by: 主线进度是否有余力}
+  V3_source_score_lag: {value: "接受滞后一个季度", review_on: null, review_by: null}
+  V4_targets:
+    value:
+      precision_lower_95: 0.60
+      miss_rate_upper_95: 0.10
+      recall_lower_95: 0.80
+      stability: 0.85
+    review_on: 2027-03-31
+    review_by: 第一个季度的实际分布
+  V5_claim_ledger: {value: "M2 抽取，M3 判定", review_on: M2 开始时, review_by: null}
+  V6_eval_cost: {value: "约 $70/月，上限 $100", review_on: M2 开始时, review_by: 实际账单}
+cost_breaker:
+  # 07 文档 C-7
+  monthly_cap_usd: null        # 待你回答 A-2
+  alert_at: 0.8
+  per_job_token_cap: 2000000
+  per_job_timeout_min: 60
+  stop_after_consecutive_anomalies: 2

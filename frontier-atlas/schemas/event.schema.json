@@ -1,0 +1,20 @@
+{
+  "$id": "https://frontier-atlas/schemas/event.schema.json",
+  "title": "事件 Event",
+  "allOf": [{ "$ref": "common.schema.json" }],
+  "required": ["date", "date_precision", "kind", "claim_type", "domains"],
+  "properties": {
+    "id": { "pattern": "^evt-\\d{8}-[a-z0-9-]+$" },
+    "type": { "const": "event" },
+    "domains": { "minItems": 1 },
+    "sources": { "minItems": 1 },
+    "date": { "$ref": "common.schema.json#/$defs/date" },
+    "date_precision": { "enum": ["day", "month", "year"] },
+    "kind": { "enum": ["release", "paper", "announcement", "funding", "people", "benchmark", "incident"] },
+    "actors": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/objectId" } },
+    "subjects": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/objectId" } },
+    "claim_type": { "enum": ["claim", "verified", "opinion", "rumor"] },
+    "first_reported": { "$ref": "common.schema.json#/$defs/date" },
+    "level": { "enum": [3, 4, 5], "description": "生成它的分诊档位；回填条目由人定" }
+  }
+}

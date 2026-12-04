@@ -1,0 +1,61 @@
+{
+  "$id": "https://frontier-atlas/schemas/plan.schema.json",
+  "title": "方案 Plan",
+  "allOf": [
+    {
+      "$ref": "common.schema.json"
+    }
+  ],
+  "required": [
+    "based_on",
+    "decision_type",
+    "options",
+    "recommendation",
+    "review_date"
+  ],
+  "properties": {
+    "id": {
+      "pattern": "^plan-\\d{3}-[a-z0-9-]+$"
+    },
+    "type": {
+      "const": "plan"
+    },
+    "based_on": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^th-\\d{3}-"
+      }
+    },
+    "decision_type": {
+      "enum": [
+        "build",
+        "adopt",
+        "watch",
+        "invest",
+        "avoid"
+      ]
+    },
+    "options": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendation": {
+      "type": "string"
+    },
+    "review_date": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/date"
+        }
+      ]
+    }
+  }
+}

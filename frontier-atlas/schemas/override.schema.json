@@ -1,0 +1,15 @@
+{
+  "$id": "https://frontier-atlas/schemas/override.schema.json",
+  "title": "改判，ops/overrides/YYYY-MM.jsonl 的一行；每条改判同时是一条判例（06 文档 5.2 节）",
+  "type": "object",
+  "required": ["signal", "at", "from_level", "to_level", "reason"],
+  "properties": {
+    "signal": { "type": "string", "pattern": "^sig-" },
+    "at": { "type": "string" },
+    "from_level": { "enum": [1, 2, 3, 4, 5] },
+    "to_level": { "enum": [1, 2, 3, 4, 5] },
+    "reason": { "enum": ["duplicate", "irrelevant", "hype", "shallow", "underrated", "watchlist", "taste-changed", "other"] },
+    "note": { "type": "string" },
+    "category": { "type": "string", "description": "判例类别，周作业归类后填写" }
+  }
+}

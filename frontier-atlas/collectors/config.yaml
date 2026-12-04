@@ -1,0 +1,23 @@
+# 采集配置。信源本身在 sources.yaml；这里只放 arXiv 查询和预过滤
+version: collect-v1
+
+arxiv:
+  # B3-4：用关键词查询（量小）；分类订阅只留 cs.RO
+  max_results_per_query: 50
+  queries:
+    harness:
+      - 'abs:"LLM agent" AND (abs:tool OR abs:harness OR abs:"context engineering")'
+      - 'abs:"coding agent" OR abs:"software engineering agent" OR abs:"SWE-bench"'
+      - 'abs:"Model Context Protocol" OR abs:"computer use agent" OR abs:"agent benchmark"'
+    world-models:
+      - 'abs:"world model" AND (abs:video OR abs:interactive OR abs:"model-based")'
+    embodied:
+      - 'abs:"vision-language-action" OR abs:"robot foundation model" OR abs:humanoid'
+    frontier-models:
+      - 'abs:"scaling law" OR abs:"reasoning model" OR abs:"test-time compute"'
+  categories: [cs.RO]
+
+prefilter:
+  # 只对量大的源做关键词预过滤；被滤掉的写 ops/prefilter/，不进分诊
+  apply_to: [arxiv-cs-ai, hackernews, arxiv-category]
+  keywords: [agent, agentic, tool, mcp, harness, context, coding, swe-bench, llm, model, reasoning, world model, robot, embodied, vla, humanoid, simulation, benchmark, eval, inference, gpu, training, openai, anthropic, deepmind, gemini, claude, gpt]

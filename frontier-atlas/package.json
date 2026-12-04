@@ -1,0 +1,21 @@
+{
+  "name": "frontier-atlas",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "new": "node tools/new.mjs",
+    "collect": "node collectors/run.mjs",
+    "sources:merge": "node tools/merge-sources.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "rss-parser": "^3.13.0",
+    "yaml": "^2.6.0"
+  }
+}

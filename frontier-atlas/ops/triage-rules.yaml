@@ -1,0 +1,42 @@
+# 分诊规则表（05 文档 4.1 节）。按触发的最高一条定档，不累加
+# 改规则：同类判例累计 ≥ 3 条才提修订；每月最多发一版；发版前做影子重放和回归测试（06 文档第 5 节）
+version: rules-v1
+released: 2026-12-04
+max_rules: 40
+
+rules:
+  - id: R5-order-of-magnitude
+    level: 5
+    when: 能力边界、成本或价格变化一个数量级，并且有独立评测
+  - id: R5-mind-changer
+    level: 5
+    when: 命中某个论点 would_change_my_mind 里写的条件
+  - id: R4-watchlist
+    level: 4
+    when: 命中 watchlist.yaml 里的观察指标
+  - id: R4-convergence
+    level: 4
+    when: 多家竞争对手采用同一协议或做法
+  - id: R4-major-move
+    level: 4
+    when: 主要玩家的重大战略动作（新一代模型、关键产品、组织调整、大额融资或并购）
+  - id: R3-method-with-code
+    level: 3
+    when: 有代码或模型可用的新方法
+  - id: R3-major-release
+    level: 3
+    when: 主要玩家的一般发布
+  - id: R3-thesis-evidence
+    level: 3
+    when: 和活跃论点相关的新证据（正反都算）
+  - id: R2-incremental
+    level: 2
+    when: 和关注领域相关，但只是增量、重复报道或单纯观点
+  - id: R1-noise
+    level: 1
+    when: 不相关、重复、纯营销
+
+credibility:
+  # 口味画像（hype_risk 等）只作先验，写进 credibility_prior_note，不直接改 info_credibility
+  levels: [confirmed, likely, doubtful, unlikely, unknown]
+  high_importance_low_credibility: 单独成栏「如果是真的就很重要，待核实」

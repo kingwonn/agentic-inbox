@@ -1,0 +1,19 @@
+{
+  "$id": "https://frontier-atlas/schemas/signal.schema.json",
+  "title": "信号 Signal",
+  "allOf": [{ "$ref": "common.schema.json" }],
+  "required": ["url", "canonical_url", "source", "source_tier", "published", "fetched", "state"],
+  "properties": {
+    "id": { "pattern": "^sig-\\d{8}-[0-9a-f]{8}$" },
+    "type": { "const": "signal" },
+    "url": { "$ref": "common.schema.json#/$defs/url" },
+    "canonical_url": { "$ref": "common.schema.json#/$defs/url" },
+    "source": { "type": "string", "pattern": "^(arxiv|github|hf|manual|rss:[a-z0-9-]+|email:.+)$" },
+    "source_tier": { "enum": [1, 2, 3] },
+    "published": { "anyOf": [{ "$ref": "common.schema.json#/$defs/date" }, { "$ref": "common.schema.json#/$defs/datetime" }] },
+    "fetched": { "$ref": "common.schema.json#/$defs/datetime" },
+    "raw_excerpt": { "type": "string", "maxLength": 2000 },
+    "state": { "enum": ["new", "triaged", "kept", "weak", "integrated", "dropped"] },
+    "triage": { "type": "object", "description": "分诊结果的副本；权威版本在 ops/sealed/" }
+  }
+}

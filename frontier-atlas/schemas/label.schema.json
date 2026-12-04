@@ -1,0 +1,16 @@
+{
+  "$id": "https://frontier-atlas/schemas/label.schema.json",
+  "title": "你的标注，ops/labels/YYYY-MM.jsonl 的一行（05 文档 3.5 节）",
+  "type": "object",
+  "required": ["signal", "at", "from", "label"],
+  "properties": {
+    "signal": { "type": "string", "pattern": "^sig-" },
+    "at": { "type": "string" },
+    "from": { "enum": ["daily", "weekly_sample", "anchor"] },
+    "label": { "enum": [1, 2, 3, 4] },
+    "reason": { "enum": [null, "duplicate", "irrelevant", "hype", "shallow"] },
+    "note": { "type": "string" }
+  },
+  "if": { "properties": { "label": { "const": 1 } } },
+  "then": { "required": ["reason"], "properties": { "reason": { "enum": ["duplicate", "irrelevant", "hype", "shallow"] } } }
+}

@@ -1,0 +1,57 @@
+{
+  "$id": "https://frontier-atlas/schemas/sealed.schema.json",
+  "title": "封存的分诊结果，ops/sealed/YYYY-MM-DD.jsonl 的一行（05 文档 3.1 节，加 07 文档 C-1 的 criteria）",
+  "type": "object",
+  "required": ["signal", "source", "url", "first_reported", "first_seen", "sealed_at", "origin", "context", "triage"],
+  "properties": {
+    "signal": { "type": "string", "pattern": "^sig-\\d{8}-[0-9a-f]{8}$" },
+    "source": { "type": "string" },
+    "url": { "type": "string", "pattern": "^https?://" },
+    "first_reported": { "type": "string" },
+    "first_reported_date_only": { "type": "boolean" },
+    "first_seen": { "type": "string", "format": "date-time" },
+    "sealed_at": { "type": "string", "format": "date-time" },
+    "origin": { "enum": ["live", "backfill"] },
+    "context": {
+      "type": "object",
+      "required": ["prompt_version", "rules_version", "context_commit", "served_model", "batch_id"],
+      "properties": {
+        "prompt_version": { "type": "string", "pattern": "^triage-v\\d+$" },
+        "rules_version": { "type": "string", "pattern": "^rules-v\\d+$" },
+        "watchlist_version": { "type": "string" },
+        "taste_version": { "type": "string" },
+        "context_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+        "served_model": { "type": "string" },
+        "effort": { "type": "string" },
+        "batch_id": { "type": "string" }
+      }
+    },
+    "triage": {
+      "type": "object",
+      "required": ["domains", "level", "triggered_rules", "criteria", "info_credibility", "evidence_level", "picked"],
+      "properties": {
+        "domains": { "type": "array", "items": { "enum": ["harness", "world-models", "frontier-models", "embodied", "cross"] } },
+        "signal_kind": { "type": "string" },
+        "cluster": { "type": "string" },
+        "relevance": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "novelty": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "watchlist_hits": { "type": "array", "items": { "type": "string" } },
+        "level": { "enum": [1, 2, 3, 4, 5] },
+        "triggered_rules": { "type": "array", "items": { "type": "string" } },
+        "criteria": {
+          "type": "array", "minItems": 1,
+          "description": "每条规则是否满足及理由；没进日报的也记（C-1）",
+          "items": { "type": "object", "required": ["rule", "met", "reason"], "properties": {
+            "rule": { "type": "string" }, "met": { "type": "boolean" }, "reason": { "type": "string", "minLength": 1 } } }
+        },
+        "importance_if_true": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "info_credibility": { "enum": ["confirmed", "likely", "doubtful", "unlikely", "unknown"] },
+        "credibility_prior_note": { "type": "string" },
+        "evidence_level": { "enum": ["rumor", "claim", "paper", "reproducible", "adopted"] },
+        "sort_bonus": { "type": "number" },
+        "why_it_matters": { "type": "string" },
+        "picked": { "type": "boolean" }
+      }
+    }
+  }
+}
