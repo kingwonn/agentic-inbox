@@ -9,6 +9,7 @@
 | [02-system-design.md](./02-system-design.md) | 系统设计：架构、数据模型与目录结构、管道、模型策略（Fable 使用清单）、集成、安全、成本 |
 | [03-feature-list.md](./03-feature-list.md) | 详细功能列表：按模块编号，含优先级、阶段、是否需要 Fable、验收标准 |
 | [04-cadence-and-distillation.md](./04-cadence-and-distillation.md) | 节律与提炼：调查维度、信息源分级与打分、口味画像、信号与噪声、分析透镜、日/周/月/季/年节律、反馈闭环 |
+| [05-evaluation.md](./05-evaluation.md) | 信源与信号的评测：三层真值、分诊封存与规则化打分、后见标注、信号指标、信源记分卡与留一法、组合评测、回测冷启动、分阶段上线 |
 | [research/sources-review.md](./research/sources-review.md) · [research/sources.yaml](./research/sources.yaml) | 信息源调研草稿：100 个候选源的核实情况、口味画像、覆盖矩阵、缺口与开放问题（订阅地址大多未实测） |
 | [research/sota-synthesis.md](./research/sota-synthesis.md) | SOTA 调研综合：三份调研（情报与信源可信度、AI 研究追踪与深度研究、知识库与来源追溯）的共同结论、修改清单、可复用的数据源、待拍板决定 |
 | [Figma · 界面原型 v0.1](https://www.figma.com/design/kU0fMGyaGJFpkZ3f2ewcX2) | 8 个界面（今日、简报、论点看板、论点详情、溯源卡、谱系图、时间线、待办队列），可编辑图层，示例数据；谱系图的画布和图例是嵌入图片 |
