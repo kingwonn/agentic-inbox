@@ -85,14 +85,14 @@ const SEL = 'select=id,title,cited_by_count,publication_date,doi,type,primary_lo
 // (2) discovery
 const disc = new Map();
 for (const q of DISCOVERY) {
-  const j = await openalex(`works?search=${encodeURIComponent(q)}&filter=from_publication_date:${RANGE[0]}&sort=cited_by_count:desc&per-page=40&${SEL}`, `disc_${key(q)}`);
+  const j = await openalex(`works?filter=title.search:${encodeURIComponent(`"${q}"`)},from_publication_date:${RANGE[0]}&sort=cited_by_count:desc&per-page=40&${SEL}`, `disct_${key(q)}`);
   for (const w of j?.results || []) {
     if (!w.arxiv || papers.has(w.arxiv) || !DISCOVERY_TITLE_RE.test(w.title || '')) continue;
     const prev = disc.get(w.arxiv);
     if (!prev || prev.cited_by_count < w.cited_by_count) disc.set(w.arxiv, { ...w, query: q });
   }
 }
-const discTop = [...disc.values()].sort((a, b) => b.cited_by_count - a.cited_by_count).slice(0, 60);
+const discTop = [...disc.values()].sort((a, b) => b.cited_by_count - a.cited_by_count).slice(0, 45);
 log.discovery = { candidates_with_arxiv_id: disc.size, kept_top: discTop.length };
 // (3) arXiv metadata for discovery hits
 for (let i = 0; i < discTop.length; i += 40) {

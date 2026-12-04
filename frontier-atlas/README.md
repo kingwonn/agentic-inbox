@@ -39,6 +39,7 @@ node collectors/run.mjs --since 2026-12-03 --dry-run
 - [x] 评测底座：`ops/` 目录、规则表 rules-v1、评测参数 eval-v1、变更记录
 - [x] 信源注册表：两份调研清单合成，enabled 34 · trial 89 · watch 39 · retired 2；X 账号 52 个待确认
 - [x] 采集器：arXiv 关键词查询（已实测）+ RSS（云环境里多数站点不在网络白名单，要到 GitHub Actions 里实测）
-- [ ] 回填试点：Harness / Agent 方向（进行中）
+- [x] 回填试点 L0：Harness / Agent 时间轴候选 150 行、论文 198 篇，待审（`backfill/harness/REVIEW.md`）
+- [ ] 回填试点：事件文件、1–2 张溯源卡
 - [ ] 种子内容：4 篇全景、10+ 论点、3 张溯源卡
 - [ ] 审阅台接真实数据

@@ -64,7 +64,7 @@ export const SEEDS = [
   ['2505.22954', 'Darwin G'],
   ['2506.13131', 'AlphaEvolve'],
   ['2408.06292', 'The AI Scientist'],
-  ['2502.18864', 'Towards an AI co-scientist'],
+  ['2502.18864', 'Co-Scientist'],
   // --- surveys
   ['2308.11432', 'A Survey on Large Language Model based Autonomous Agents'],
   ['2309.07864', 'The Rise and Potential of Large Language Model Based Agents'],
@@ -114,7 +114,7 @@ export const SEEDS = [
   ['2310.03302', 'MLAgentBench'],
   ['2410.05080', 'ScienceAgentBench'],
   ['2411.15114', 'RE-Bench'],
-  ['2503.14499', 'Measuring AI Ability to Complete Long Tasks'],
+  ['2503.14499', 'Measuring AI Ability to Complete Long'],
   ['2503.17354', 'HCAST'],
   ['2504.01848', 'PaperBench'],
   ['2408.08926', 'Cybench'],
@@ -170,19 +170,14 @@ export const SEEDS = [
   [null, 'Retrieval-Augmented Generation for Large Language Models: A Survey'],
 ].map(([id, expect, alt]) => ({ id, expect, alt }));
 
-// OpenAlex discovery queries (catch high-citation work missing from the seed list).
+// OpenAlex discovery: TITLE-phrase searches (full-text search sorted by citations only returns
+// model tech reports), 2022+, sorted by citations. Catches high-citation work missing from the seed list.
 export const DISCOVERY = [
-  'large language model autonomous agents',
-  'LLM agent tool use',
-  'function calling large language models',
-  'Model Context Protocol',
-  'computer use agent GUI',
-  'agentic retrieval-augmented generation',
-  'context engineering large language models',
-  'coding agent software engineering large language model',
-  'LLM agent benchmark evaluation',
-  'multi-agent large language model collaboration',
-  'web agent large language model',
-  'agent memory large language models',
+  'LLM agents', 'language agents', 'large language model agents', 'autonomous agents', 'agentic',
+  'tool learning', 'tool use', 'function calling', 'Model Context Protocol',
+  'computer use', 'GUI agent', 'web agent', 'web agents',
+  'coding agent', 'coding agents', 'software engineering agents',
+  'multi-agent', 'context engineering', 'agent benchmark', 'agent memory', 'prompt injection',
 ];
-export const DISCOVERY_TITLE_RE = /\b(agent|agents|agentic|tool|tools|function.call|model context protocol|mcp|computer use|gui|context engineering|swe-|web navigation)/i;
+// extra guard: title must also mention language models / LLM-era vocabulary, to drop pre-LLM multi-agent RL etc.
+export const DISCOVERY_TITLE_RE = /(llm|language model|gpt|agentic|model context protocol|mcp|computer use|gui agent|web agent|coding agent|prompt injection|context engineering|tool learning|function calling|language agent|ai agent|generalist agent)/i;
