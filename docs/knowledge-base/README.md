@@ -10,6 +10,7 @@
 | [03-feature-list.md](./03-feature-list.md) | 详细功能列表：按模块编号，含优先级、阶段、是否需要 Fable、验收标准 |
 | [04-cadence-and-distillation.md](./04-cadence-and-distillation.md) | 节律与提炼：调查维度、信息源分级与打分、口味画像、信号与噪声、分析透镜、日/周/月/季/年节律、反馈闭环 |
 | [research/sources-review.md](./research/sources-review.md) · [research/sources.yaml](./research/sources.yaml) | 信息源调研草稿：100 个候选源的核实情况、口味画像、覆盖矩阵、缺口与开放问题（订阅地址大多未实测） |
+| [research/sota-synthesis.md](./research/sota-synthesis.md) | SOTA 调研综合：三份调研（情报与信源可信度、AI 研究追踪与深度研究、知识库与来源追溯）的共同结论、修改清单、可复用的数据源、待拍板决定 |
 
 ## 状态
 
