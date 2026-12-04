@@ -8,6 +8,7 @@
 | [01-PRD.md](./01-PRD.md) | 产品需求：背景、目标与指标、用户与场景、范围、非目标、里程碑、风险 |
 | [02-system-design.md](./02-system-design.md) | 系统设计：架构、数据模型与目录结构、管道、模型策略（Fable 使用清单）、集成、安全、成本 |
 | [03-feature-list.md](./03-feature-list.md) | 详细功能列表：按模块编号，含优先级、阶段、是否需要 Fable、验收标准 |
+| [04-cadence-and-distillation.md](./04-cadence-and-distillation.md) | 节律与提炼：调查维度、信息源分级与打分、口味画像、信号与噪声、分析透镜、日/周/月/季/年节律、反馈闭环 |
 
 ## 状态
 
