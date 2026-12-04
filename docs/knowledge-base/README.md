@@ -11,6 +11,8 @@
 | [04-cadence-and-distillation.md](./04-cadence-and-distillation.md) | 节律与提炼：调查维度、信息源分级与打分、口味画像、信号与噪声、分析透镜、日/周/月/季/年节律、反馈闭环 |
 | [research/sources-review.md](./research/sources-review.md) · [research/sources.yaml](./research/sources.yaml) | 信息源调研草稿：100 个候选源的核实情况、口味画像、覆盖矩阵、缺口与开放问题（订阅地址大多未实测） |
 | [research/sota-synthesis.md](./research/sota-synthesis.md) | SOTA 调研综合：三份调研（情报与信源可信度、AI 研究追踪与深度研究、知识库与来源追溯）的共同结论、修改清单、可复用的数据源、待拍板决定 |
+| [Figma · 界面原型 v0.1](https://www.figma.com/design/kU0fMGyaGJFpkZ3f2ewcX2) | 8 个界面（今日、简报、论点看板、论点详情、溯源卡、谱系图、时间线、待办队列），可编辑图层，示例数据；谱系图的画布和图例是嵌入图片 |
+| [FigJam · 系统图](https://www.figma.com/board/dmKa1FV0f0HGzO8pZuSuTS) | 系统架构、日管道时序、溯源卡调研流程、数据模型、信号生命周期、知识对象生命周期；时序图和调研流程已包含 SOTA 调研提出、尚待拍板的改动 |
 
 ## 状态
 
