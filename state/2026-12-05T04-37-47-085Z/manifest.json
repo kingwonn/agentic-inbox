@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "exported_at": "2026-12-05T04:37:47.085Z",
+  "host": "vm",
+  "since": null,
+  "tables": {
+    "signals": {
+      "file": "signals.jsonl",
+      "rows": 10
+    },
+    "inbox_items": {
+      "file": "inbox_items.jsonl",
+      "rows": 7
+    },
+    "tasks": {
+      "file": "tasks.jsonl",
+      "rows": 4
+    },
+    "runs": {
+      "file": "runs.jsonl",
+      "rows": 4
+    },
+    "events": {
+      "file": "events.jsonl",
+      "rows": 452
+    },
+    "approvals": {
+      "file": "approvals.jsonl",
+      "rows": 4
+    },
+    "artifacts": {
+      "file": "artifacts.jsonl",
+      "rows": 6
+    },
+    "notifications": {
+      "file": "notifications.jsonl",
+      "rows": 5
+    },
+    "memories": {
+      "file": "memories.jsonl",
+      "rows": 6
+    },
+    "sensor_cursors": {
+      "file": "sensor_cursors.jsonl",
+      "rows": 5
+    },
+    "schedules": {
+      "file": "schedules.jsonl",
+      "rows": 8
+    },
+    "budgets": {
+      "file": "budgets.jsonl",
+      "rows": 4
+    },
+    "meta": {
+      "file": "meta.jsonl",
+      "rows": 3
+    }
+  }
+}
