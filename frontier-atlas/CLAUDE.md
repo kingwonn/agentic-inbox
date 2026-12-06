@@ -1,7 +1,7 @@
 # Frontier Atlas · AI 协作规则
 
 这是一个个人研究知识库：跟踪前沿模型、Harness / Agent、世界模型、具身智能的格局和来时路，并在上面形成判断。
-设计文档在 agentic-inbox 仓库的 `docs/knowledge-base/`（01–08）。本文件是给 AI 作业的硬规则。
+设计文档在 `docs/`（01–08、系统图、调研）。本文件是给 AI 作业的硬规则。
 
 ## 模型
 - 默认用 **Claude Fable 5.2**（`claude-fable-5-2`）。只有人明确同意才换模型

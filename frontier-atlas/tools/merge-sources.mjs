@@ -40,7 +40,7 @@ const header = `# Frontier Atlas · 信息源注册表
 # 由 tools/merge-sources.mjs 从调研清单合成（2026-12-04），之后直接改这个文件，改动走 PR 并记 ops/changelog.md
 # state：candidate（候选）→ trial（试用 4 周）→ enabled（启用）→ demoted（降级）→ retired（停用）；watch = 不采集，按需查看
 # 采集器只抓 state 为 enabled 或 trial、并且 feed_url 不为空的源。feed_verified 不是 direct 的地址，第一次采集时会实测
-# 字段含义见调研清单文件头（agentic-inbox: docs/knowledge-base/research/sources.yaml）
+# 字段含义见调研清单文件头（docs/research/sources.yaml）
 # 统计：enabled ${count('enabled')} · trial ${count('trial')} · watch ${count('watch')} · retired ${count('retired')} · X 账号候选 ${x.length}
 `;
 writeFileSync(join(ROOT, 'sources.yaml'), header + YAML.stringify({ version: 'sources-v1', sources, x_accounts: x }, { lineWidth: 0 }));
