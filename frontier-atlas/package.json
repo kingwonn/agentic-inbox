@@ -10,7 +10,8 @@
     "new": "node tools/new.mjs",
     "collect": "node collectors/run.mjs",
     "sources:merge": "node tools/merge-sources.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "coverage": "node tools/coverage.mjs"
   },
   "dependencies": {
     "ajv": "^8.17.1",

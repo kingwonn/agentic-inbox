@@ -12,6 +12,7 @@
 | [04-cadence-and-distillation.md](./04-cadence-and-distillation.md) | 节律与提炼：调查维度、信息源分级与打分、口味画像、信号与噪声、分析透镜、日/周/月/季/年节律、反馈闭环 |
 | [05-evaluation.md](./05-evaluation.md) | 信源与信号的评测：三层真值、分诊封存与规则化打分、后见标注、信号指标、信源记分卡与留一法、组合评测、回测冷启动、分阶段上线 |
 | [06-iteration.md](./06-iteration.md) | 迭代机制：信源、信号规则、判定标准三个循环；问题归因与分流、判例库、影子重放与发版、探索预算、口味漂移、护栏 |
+| [09-research-guidelines.md](./09-research-guidelines.md) | 调研指引：先看现在再往回追；模型记忆不是来源；按增速排序；时效体检。修订了 08 的回填顺序 |
 | [08-backfill.md](./08-backfill.md) | 基础库回填方案：四层结构（时间轴骨架、实体、溯源卡、判断），借用结构化数据，脚本优先、批量用 Sonnet、判断用 Fable，成本与审阅时间估算 |
 | [research/sources-review.md](./research/sources-review.md) · [research/sources.yaml](./research/sources.yaml) | 信息源调研草稿：100 个候选源的核实情况、口味画像、覆盖矩阵、缺口与开放问题（订阅地址大多未实测） |
 | [research/sources-additions-engineering.md](./research/sources-additions-engineering.md) · [research/sources-additions-engineering.yaml](./research/sources-additions-engineering.yaml) | 信源补充（待合入）：AI infra、Harness 工程、AI native 开发三块的 64 个候选源，52 个 X 账号，X 和播客的采集方案；多数只核实到搜索摘要，X 账号名都未在 x.com 上核实 |
