@@ -42,6 +42,6 @@ node collectors/run.mjs --since 2026-12-03 --dry-run
 - [x] 采集器：arXiv 关键词查询（已实测）+ RSS（云环境里多数站点不在网络白名单，要到 GitHub Actions 里实测）
 - [x] 回填试点 L0：Harness / Agent 时间轴候选 150 行、论文 198 篇，待审（`backfill/harness/REVIEW.md`）
 - [x] 回填试点：150 个事件文件（`origin: backfill`，带 `backfill_row` 对应审阅表编号）、16 个机构实体
-- [ ] 回填试点：第一张溯源卡 `lin/mcp`（进行中）
+- [x] 回填试点：第一张溯源卡 `lin/mcp`（从 ReAct 到 MCP，待你试读；调研日志 `backfill/harness/lineage-mcp-log.md`）
 - [ ] 种子内容：4 篇全景、10+ 论点、3 张溯源卡
 - [ ] 审阅台接真实数据

@@ -1,0 +1,39 @@
+{
+  "run_id": "2026-12-06-lineage-mcp",
+  "job": "lineage-research",
+  "target": "lin/mcp",
+  "date": "2026-12-06",
+  "model_requested": "claude-fable-5-2",
+  "model_served": "claude-fable-5-2",
+  "model_served_note": "取自会话环境的自述；没有 API 响应头可核对，未观察到兜底切换",
+  "effort": "未能读取（规则要求溯源用 high）",
+  "tokens": {
+    "input_estimate": 450000,
+    "output_estimate": 30000,
+    "note": "粗估，会话没有提供计量。输入为各轮上下文的累计（约 25 轮，大部分应命中缓存）；输出含工具调用参数"
+  },
+  "pages_fetched": {
+    "http_requests": 49,
+    "http_200": 47,
+    "failed": ["403 https://simonwillison.net/search/ (站点搜索)", "404 https://simonwillison.net/tags/react-pattern/"],
+    "git_clones": ["modelcontextprotocol/modelcontextprotocol", "langchain-ai/langchain", "openai/plugins-quickstart", "openai/chatgpt-retrieval-plugin"],
+    "web_searches": 2,
+    "note": "git 克隆均为 --filter=blob:none；网页搜索只用来找链接，结果里的页面都不在允许名单内，没有打开，也没有引用"
+  },
+  "runtime_minutes": 9,
+  "outputs": [
+    "lineage/mcp.md",
+    "entities/concept/mcp.md",
+    "entities/concept/function-calling.md",
+    "entities/concept/react-prompting.md",
+    "entities/concept/language-server-protocol.md",
+    "entities/product/chatgpt-plugins.md",
+    "entities/paper/react.md",
+    "entities/paper/toolformer.md",
+    "entities/paper/mrkl.md",
+    "backfill/harness/lineage-mcp-log.md"
+  ],
+  "validate": "node tools/validate.mjs: 175 个对象，0 个错误，1 个警告（未给 --base）",
+  "status": "draft，未提交，未推送",
+  "log": "backfill/harness/lineage-mcp-log.md"
+}
