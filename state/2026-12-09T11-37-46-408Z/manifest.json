@@ -1,48 +1,48 @@
 {
   "version": 1,
-  "exported_at": "2026-11-07T00:15:11.861Z",
+  "exported_at": "2026-12-09T11:37:46.408Z",
   "host": "vm",
   "since": null,
   "tables": {
     "signals": {
       "file": "signals.jsonl",
-      "rows": 7
+      "rows": 10
     },
     "inbox_items": {
       "file": "inbox_items.jsonl",
-      "rows": 5
+      "rows": 7
     },
     "tasks": {
       "file": "tasks.jsonl",
-      "rows": 3
+      "rows": 4
     },
     "runs": {
       "file": "runs.jsonl",
-      "rows": 3
+      "rows": 4
     },
     "events": {
       "file": "events.jsonl",
-      "rows": 131
+      "rows": 554
     },
     "approvals": {
       "file": "approvals.jsonl",
-      "rows": 3
+      "rows": 4
     },
     "artifacts": {
       "file": "artifacts.jsonl",
-      "rows": 3
+      "rows": 6
     },
     "notifications": {
       "file": "notifications.jsonl",
-      "rows": 4
+      "rows": 5
     },
     "memories": {
       "file": "memories.jsonl",
-      "rows": 4
+      "rows": 6
     },
     "sensor_cursors": {
       "file": "sensor_cursors.jsonl",
-      "rows": 4
+      "rows": 5
     },
     "schedules": {
       "file": "schedules.jsonl",
@@ -50,7 +50,7 @@
     },
     "budgets": {
       "file": "budgets.jsonl",
-      "rows": 2
+      "rows": 4
     },
     "meta": {
       "file": "meta.jsonl",
