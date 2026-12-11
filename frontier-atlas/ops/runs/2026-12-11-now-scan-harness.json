@@ -1,0 +1,25 @@
+{
+  "run_id": "2026-12-11-now-scan-harness",
+  "job": "now-scan",
+  "target": "harness 2026 时间轴",
+  "date": "2026-12-11",
+  "model_requested": null,
+  "model_served": null,
+  "model_served_note": "取数由脚本完成，不调模型；从条目里挑事件、写 CSV 由当前会话完成",
+  "tokens": { "note": "脚本取数不耗模型额度；挑选在会话里完成，没有单独计量" },
+  "pages_fetched": {
+    "http_requests": 570,
+    "http_200": 567,
+    "failed": ["3 × 404（2026-h1 区间的 Willison 空日期页）"]
+  },
+  "items": { "2026-09-12..12-11": 3162, "2026-03-12..09-11": 5118 },
+  "npm_releases_last_90d": { "@anthropic-ai/claude-code": 67, "@openai/codex": 36, "@google/gemini-cli": 16 },
+  "outputs": [
+    "backfill/scripts/now-scan.mjs",
+    "backfill/now-scan/",
+    "events/2026/（88 个事件：N1–N38 近 90 天，G1–G50 补空档，tag now-scan）"
+  ],
+  "coverage_after": "Harness 2026 年 1–12 月每月 6、6、11、11、10、12、6、7、10、12、15、4 个事件，0 个空档月；最新事件 2026-12-08",
+  "validate": "node tools/validate.mjs: 263 个对象，0 个错误",
+  "status": "draft"
+}

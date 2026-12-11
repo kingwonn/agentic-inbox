@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 把回填候选表转成事件文件（不用 LLM）。之后按审阅结果删改
-// 用法：node tools/backfill-events.mjs backfill/harness/candidates.csv harness [--first-seen 2026-12-06]
+// 用法：node tools/backfill-events.mjs backfill/harness/candidates.csv harness [--first-seen 2026-12-06] [--row-prefix N] [--tag now-scan]
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import YAML from 'yaml';
@@ -9,6 +9,8 @@ import { ROOT } from './lib.mjs';
 const [csvPath, domain, ...rest] = process.argv.slice(2);
 if (!csvPath || !domain) { console.error('用法：node tools/backfill-events.mjs <candidates.csv> <domain> [--first-seen YYYY-MM-DD]'); process.exit(2); }
 const firstSeen = rest.includes('--first-seen') ? rest[rest.indexOf('--first-seen') + 1] : new Date().toISOString().slice(0, 10);
+const rowPrefix = rest.includes('--row-prefix') ? rest[rest.indexOf('--row-prefix') + 1] : '';
+const extraTag = rest.includes('--tag') ? rest[rest.indexOf('--tag') + 1] : null;
 
 function parseCsv(text) {
   const rows = []; let row = [], f = '', q = false;
@@ -53,9 +55,9 @@ rows.forEach((r, i) => {
   if (org) orgsUsed.add(org);
   const verified = r.date_verified === 'true';
   const fm = {
-    id, type: 'event', title: r.title, domains: [domain], tags: verified ? [] : ['date-unverified'], status: 'draft',
+    id, type: 'event', title: r.title, domains: [domain], tags: [...(verified ? [] : ['date-unverified']), ...(extraTag ? [extraTag] : [])], status: 'draft',
     created: firstSeen, updated: firstSeen, authors: ['collector:backfill'], reviewed_by: null, sources: [r.url],
-    origin: 'backfill', first_seen: firstSeen, backfill_row: i + 1,
+    origin: 'backfill', first_seen: firstSeen, backfill_row: rowPrefix ? `${rowPrefix}${i + 1}` : i + 1,
     date: r.date, date_precision: r.date_precision || 'day', kind: r.kind,
     actors: org ? [`org/${org}`] : [], subjects: [],
     claim_type: r.evidence === 'primary' && verified && ['paper', 'benchmark'].includes(r.kind) ? 'verified' : 'claim',

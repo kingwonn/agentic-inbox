@@ -1,0 +1,164 @@
+{
+ "2610.35845": {
+  "pub": "2026-10-26",
+  "t": "Work Agents: Systems, Capabilities, and Optimization",
+  "a": [
+   "Zishan Xu",
+   "Enjun Du",
+   "Mingqi Gao"
+  ]
+ },
+ "2609.24972": {
+  "pub": "2026-09-21",
+  "t": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
+  "a": [
+   "Peng Xia",
+   "Rujun Han",
+   "Zifeng Wang"
+  ]
+ },
+ "2610.18784": {
+  "pub": "2026-10-13",
+  "t": "Pack Light, CarryOn: Building Object-Oriented Context for Long-Horizon Agents",
+  "a": [
+   "Yuchen Lu",
+   "Julian McAuley",
+   "Lei Zhang"
+  ]
+ },
+ "2611.38132": {
+  "pub": "2026-11-27",
+  "t": "Skill-Venus: Towards Agent-Oriented Skill Search",
+  "a": [
+   " Venus Team",
+   "Sunhao Dai",
+   "Changle Qu"
+  ]
+ },
+ "2611.41659": {
+  "pub": "2026-11-30",
+  "t": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
+  "a": [
+   "Chenhao Dang",
+   "Jiahe Song",
+   "Tonghan Wang"
+  ]
+ },
+ "2611.34232": {
+  "pub": "2026-11-25",
+  "t": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+  "a": [
+   "Hui Shen",
+   "Yunta Hsieh",
+   "Jianing Ma"
+  ]
+ },
+ "2612.02442": {
+  "pub": "2026-12-01",
+  "t": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+  "a": [
+   "Zezi Zeng",
+   "Yuke Zhao",
+   "Muzhao Tian"
+  ]
+ },
+ "2610.13166": {
+  "pub": "2026-10-09",
+  "t": "Scaling Agentic Data for Long-Horizon Terminal Intelligence",
+  "a": [
+   "Shun Zou",
+   "Ziyu Ma",
+   "Yi Zou"
+  ]
+ },
+ "2612.11844": {
+  "pub": "2026-12-06",
+  "t": "Coding2Anything: Code as an Interface for Generation",
+  "a": [
+   "Ke Wang",
+   "Jingtong Tan",
+   "Chengyu Shen"
+  ]
+ },
+ "2610.08077": {
+  "pub": "2026-10-06",
+  "t": "Self-Retrospection Distillation: Turning Post-hoc Experiences into Prior Foresight",
+  "a": [
+   "Haoxiang Zhang",
+   "Qinglin Chen",
+   "Hiroaki Hayashi"
+  ]
+ },
+ "2609.22068": {
+  "pub": "2026-09-18",
+  "t": "CodeMidas: Scaling Agentic Coding RL Environments from Code Itself",
+  "a": [
+   "Bowen Ye",
+   "Lei Li",
+   "Shicheng Li"
+  ]
+ },
+ "2610.28577": {
+  "pub": "2026-10-20",
+  "t": "Cache Engineering for Agents",
+  "a": [
+   "Tianyu Fu",
+   "Ruoxi Wang",
+   "Zihan Min"
+  ]
+ },
+ "2611.03178": {
+  "pub": "2026-11-02",
+  "t": "CoworkOS:Scaling Agent Coworkers for Real-world Automation",
+  "a": [
+   "Jiajie Jin",
+   "Guanting Dong",
+   "Chengjun Pan"
+  ]
+ },
+ "2610.30949": {
+  "pub": "2026-10-22",
+  "t": "IQuest-Q1: Advancing Foundation Capabilities for Agentic CLI Systems",
+  "a": [
+   "A. Jian Yang",
+   "An Huang",
+   "Bo Dan"
+  ]
+ },
+ "2609.15818": {
+  "pub": "2026-09-14",
+  "t": "Atria Dawn: The Dawn of Agentic Superintelligence",
+  "a": [
+   "Honglin Guo",
+   "Tao Gui",
+   "Kun Cai"
+  ]
+ },
+ "2609.39982": {
+  "pub": "2026-09-30",
+  "t": "Mid-Harness: Scaling Actions Between Model and Harness for Terminal Agents",
+  "a": [
+   "Minki Kang",
+   "Ryo Hachiuma",
+   "Shaokun Zhang"
+  ]
+ },
+ "2610.26825": {
+  "pub": "2026-10-19",
+  "t": "MemT-1.0: Towards Memory-Native Evolution",
+  "a": [
+   "Zhiyu Li",
+   "Zeyu Zhang",
+   "Linyun Liu"
+  ]
+ },
+ "2611.41434": {
+  "pub": "2026-11-30",
+  "t": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
+  "a": [
+   "Dongrui Liu",
+   "Qingyu Liu",
+   "Tianyi Zhou"
+  ]
+ }
+}

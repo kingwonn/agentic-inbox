@@ -1,0 +1,128 @@
+{
+ "2606.13681": {
+  "pub": "2026-06-11",
+  "t": "EvoArena: Tracking Memory Evolution for Robust LLM Agents in Dynamic Environments",
+  "a": [
+   "Jundong Xu",
+   "Qingchuan Li",
+   "Jiaying Wu"
+  ]
+ },
+ "2603.15726": {
+  "pub": "2026-03-16",
+  "t": "MiroThinker-1.7 &amp; H1: Towards Heavy-Duty Research Agents via Verification",
+  "a": [
+   " MiroMind Team",
+   "S. Bai",
+   "L. Bing"
+  ]
+ },
+ "2603.13594": {
+  "pub": "2026-03-13",
+  "t": "EnterpriseOps-Gym: Environments and Evaluations for Stateful Agentic Planning and Tool Use in Enterprise Settings",
+  "a": [
+   "Shiva Krishna Reddy Malay",
+   "Shravan Nayak",
+   "Jishnu Sethumadhavan Nair"
+  ]
+ },
+ "2605.23904": {
+  "pub": "2026-05-22",
+  "t": "SkillOpt: Executive Strategy for Self-Evolving Agent Skills",
+  "a": [
+   "Yifan Yang",
+   "Ziyang Gong",
+   "Weiquan Huang"
+  ]
+ },
+ "2605.03042": {
+  "pub": "2026-05-04",
+  "t": "ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration",
+  "a": [
+   "Ruofeng Yang",
+   "Yongcan Li",
+   "Shuai Li"
+  ]
+ },
+ "2604.08377": {
+  "pub": "2026-04-09",
+  "t": "SkillClaw: Let Skills Evolve Collectively with Agentic Evolver",
+  "a": [
+   "Ziyu Ma",
+   "Shidong Yang",
+   "Yuxiang Ji"
+  ]
+ },
+ "2604.25917": {
+  "pub": "2026-04-28",
+  "t": "Recursive Multi-Agent Systems",
+  "a": [
+   "Jiaru Zou",
+   "Rui Pan",
+   "Ruizhong Qiu"
+  ]
+ },
+ "2609.02749": {
+  "pub": "2026-09-02",
+  "t": "Repo-To-Skill: Distilling GitHub Repositories Into AI4AI Skills",
+  "a": [
+   "Jianlyu Chen",
+   "Yuyang Hu",
+   "Hongjin Qian"
+  ]
+ },
+ "2608.01964": {
+  "pub": "2026-08-03",
+  "t": "LongHorizon-Harness: Advancing Long-Horizon Agents for Real-World Tasks",
+  "a": [
+   "Ziyu Ma",
+   "Hailang Huang",
+   "Shun Zou"
+  ]
+ },
+ "2606.24597": {
+  "pub": "2026-06-23",
+  "t": "Qwen-AgentWorld: Language World Models for General Agents",
+  "a": [
+   "Yuxin Zuo",
+   "Zikai Xiao",
+   "Li Sheng"
+  ]
+ },
+ "2605.18747": {
+  "pub": "2026-05-18",
+  "t": "Code as Agent Harness",
+  "a": [
+   "Xuying Ning",
+   "Katherine Tieu",
+   "Dongqi Fu"
+  ]
+ },
+ "2603.10165": {
+  "pub": "2026-03-10",
+  "t": "OpenClaw-RL: Train Any Agent Simply by Talking",
+  "a": [
+   "Yinjie Wang",
+   "Xuyang Chen",
+   "Xiaolong Jin"
+  ]
+ },
+ "2607.26760": {
+  "pub": "2026-07-29",
+  "t": "Metis: Memory Foundation Model",
+  "a": [
+   "Zeyu Zhang",
+   "Ziliang Guo",
+   "Yihang Sun"
+  ]
+ },
+ "2606.05405": {
+  "pub": "2026-06-03",
+  "t": "Agents' Last Exam",
+  "a": [
+   "Yiyou Sun",
+   "Xinyang Han",
+   "Weichen Zhang"
+  ]
+ }
+}
