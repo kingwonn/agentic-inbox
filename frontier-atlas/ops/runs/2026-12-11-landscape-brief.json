@@ -1,0 +1,22 @@
+{
+  "run_id": "2026-12-11-landscape-brief",
+  "job": "landscape-brief",
+  "target": "topic/landscape-2026-12, th-001..th-008",
+  "date": "2026-12-11",
+  "model_requested": "claude-fable-5-2（三个方向的挑选子作业）",
+  "model_served": "claude-fable-5-2（子作业，未观察到兜底）；汇总与论点起草在主会话完成",
+  "tokens": { "subagents_total": 464325, "note": "子作业为前沿模型、世界模型、具身三份 CSV；主会话汇总未单独计量" },
+  "outputs": [
+    "backfill/now-scan/frontier-models.csv（53 行，F1–F53）",
+    "backfill/now-scan/world-models.csv（34 行，W1–W34）",
+    "backfill/now-scan/embodied.csv（36 行，E1–E36）",
+    "events/2026/（新增 119 个事件；4 个同时属于世界模型和具身）",
+    "topics/landscape-2026-12.md",
+    "theses/th-001 … th-008",
+    "tools/brief/（网页生成脚本）"
+  ],
+  "page": "AI 前沿格局 2026-12（claude.ai 私有页面）",
+  "validate": "node tools/validate.mjs: 391 个对象，0 个错误",
+  "uncertain": "论点和置信度是 AI 初判；24 条 Harness 事件和 5 条前沿模型事件是转引；融资、人事、量产类事件因网络限制缺失",
+  "status": "draft"
+}
