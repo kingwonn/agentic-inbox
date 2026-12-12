@@ -1,0 +1,29 @@
+# 盲区扫描的配置（tools/blindspots.mjs）。改这里不用改代码
+stopwords: >-
+  a an the of for and in on with to via from by is are we our as at its this that be can or not into than which their
+  these model models llm llms large language based using across towards toward through new such it show results paper
+  propose proposed method approach task tasks data training learning while existing performance both more only each how
+  what when they them it's does do also has have been but if then
+rising:
+  min_recent: 8   # 近 45 天至少出现几次
+  min_ratio: 2.5  # 出现率至少是基线的几倍
+# 趋势榜上值得单独数的现象
+flag_patterns:
+  去对齐或无审查的衍生模型: "abliterat|uncensor|obliterat|unbound|dealign"
+  网安类微调: "cyber|exploit|pentest|redteam"
+  循环或共享权重架构: "loop"
+# 现在能访问的来源（与云环境的网络允许名单一致；用来判断哪些被引用的来源够不到）
+reachable_hosts: [arxiv.org, huggingface.co, openai.com, deepmind.google, blog.google, ai.meta.com, anthropic.com, epoch.ai,
+  hai.stanford.edu, stateof.ai, simonwillison.net, dwarkesh.com, blog.vllm.ai, github.com, raw.githubusercontent.com,
+  semanticscholar.org, openalex.org, tools.simonwillison.net, simonw.github.io]
+# 横切维度：按事件标题和标签里的关键词归类，粗略但能看出哪些维度几乎是空的
+dimensions:
+  安全事故: "incident|breach|hack|exploit|exfiltrat|malware|injection|escape|jailbreak|vulnerab|runaway|rogue"
+  AI 加速 AI 研发: "self-improv|recursive|\\brsi\\b|autoresearch|ai r&d|automat(ed|ing) research|ai scientist"
+  资本与收入: "ipo|funding|raise|valuation|revenue|acqui|invest|price|pricing"
+  算力与能源: "compute|gpu|datacenter|data center|gigawatt|\\bgw\\b|chip|tpu|power|energy|capex"
+  政策与主权: "government|directive|export|regulat|executive order|policy|sovereign|pentagon|department of|law"
+  科学发现: "math|protein|drug|biolog|chemistr|scien|discover|clinical|materials"
+  采用与劳动: "adoption|labor|labour|jobs|workforce|enterprise|customers|usage|productivity"
+  实时语音与交互: "realtime|real-time|full-duplex|speech|voice|audio|duplex"
+  开放生态: "open-weight|open weight|open source|open-source|apache|weights|distill"

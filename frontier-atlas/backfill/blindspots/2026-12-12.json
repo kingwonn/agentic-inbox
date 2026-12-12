@@ -1,0 +1,1970 @@
+{
+ "today": "2026-12-12",
+ "papers": {
+  "recent": 1384,
+  "base": 4464
+ },
+ "rising": [
+  {
+   "term": "gpt-6 astra",
+   "recent": 9,
+   "base": 0,
+   "ratio": 29
+  },
+  {
+   "term": "system one",
+   "recent": 9,
+   "base": 0,
+   "ratio": 29
+  },
+  {
+   "term": "weight-space programming",
+   "recent": 9,
+   "base": 0,
+   "ratio": 29
+  },
+  {
+   "term": "human demonstrations",
+   "recent": 9,
+   "base": 2,
+   "ratio": 9.7
+  },
+  {
+   "term": "visual agents",
+   "recent": 9,
+   "base": 2,
+   "ratio": 9.7
+  },
+  {
+   "term": "recursive self-improvement",
+   "recent": 28,
+   "base": 9,
+   "ratio": 9
+  },
+  {
+   "term": "one forward",
+   "recent": 10,
+   "base": 3,
+   "ratio": 8.1
+  },
+  {
+   "term": "pretrained video",
+   "recent": 19,
+   "base": 9,
+   "ratio": 6.1
+  },
+  {
+   "term": "answer questions",
+   "recent": 9,
+   "base": 4,
+   "ratio": 5.8
+  },
+  {
+   "term": "must preserve",
+   "recent": 8,
+   "base": 4,
+   "ratio": 5.2
+  },
+  {
+   "term": "scene geometry",
+   "recent": 11,
+   "base": 6,
+   "ratio": 5.1
+  },
+  {
+   "term": "every token",
+   "recent": 11,
+   "base": 6,
+   "ratio": 5.1
+  },
+  {
+   "term": "robot demonstrations",
+   "recent": 9,
+   "base": 5,
+   "ratio": 4.8
+  },
+  {
+   "term": "self-improvement rsi",
+   "recent": 9,
+   "base": 5,
+   "ratio": 4.8
+  },
+  {
+   "term": "every step",
+   "recent": 8,
+   "base": 5,
+   "ratio": 4.3
+  },
+  {
+   "term": "looped transformers",
+   "recent": 9,
+   "base": 6,
+   "ratio": 4.1
+  },
+  {
+   "term": "two challenges",
+   "recent": 11,
+   "base": 8,
+   "ratio": 3.9
+  },
+  {
+   "term": "transformer blocks",
+   "recent": 8,
+   "base": 6,
+   "ratio": 3.7
+  },
+  {
+   "term": "action space",
+   "recent": 9,
+   "base": 7,
+   "ratio": 3.6
+  },
+  {
+   "term": "multi-teacher on-policy",
+   "recent": 10,
+   "base": 8,
+   "ratio": 3.6
+  },
+  {
+   "term": "real time",
+   "recent": 10,
+   "base": 8,
+   "ratio": 3.6
+  },
+  {
+   "term": "robot policies",
+   "recent": 15,
+   "base": 14,
+   "ratio": 3.2
+  },
+  {
+   "term": "generation requires",
+   "recent": 9,
+   "base": 9,
+   "ratio": 2.9
+  },
+  {
+   "term": "reference images",
+   "recent": 10,
+   "base": 10,
+   "ratio": 2.9
+  },
+  {
+   "term": "egocentric human",
+   "recent": 8,
+   "base": 8,
+   "ratio": 2.9
+  },
+  {
+   "term": "source video",
+   "recent": 8,
+   "base": 8,
+   "ratio": 2.9
+  },
+  {
+   "term": "agent harness",
+   "recent": 15,
+   "base": 17,
+   "ratio": 2.7
+  },
+  {
+   "term": "coding agents",
+   "recent": 64,
+   "base": 75,
+   "ratio": 2.7
+  },
+  {
+   "term": "vla policies",
+   "recent": 10,
+   "base": 11,
+   "ratio": 2.7
+  },
+  {
+   "term": "questions about",
+   "recent": 8,
+   "base": 9,
+   "ratio": 2.6
+  },
+  {
+   "term": "fully open",
+   "recent": 8,
+   "base": 9,
+   "ratio": 2.6
+  },
+  {
+   "term": "robot control",
+   "recent": 12,
+   "base": 14,
+   "ratio": 2.6
+  },
+  {
+   "term": "single image",
+   "recent": 11,
+   "base": 13,
+   "ratio": 2.5
+  },
+  {
+   "term": "streaming video",
+   "recent": 22,
+   "base": 27,
+   "ratio": 2.5
+  }
+ ],
+ "untagged": [
+  {
+   "date": "2026-12-08",
+   "heat": 191,
+   "org": "Tsinghua University",
+   "title": "Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming",
+   "url": "https://arxiv.org/abs/2612.05429",
+   "in_kb": false
+  },
+  {
+   "date": "2026-09-29",
+   "heat": 152,
+   "org": "Multimodal Art Projection",
+   "title": "YuE2: Unifying Symbolic and Audio Music Generation at Frontier Quality",
+   "url": "https://arxiv.org/abs/2609.33757",
+   "in_kb": false
+  },
+  {
+   "date": "2026-09-02",
+   "heat": 150,
+   "org": "Microsoft Research",
+   "title": "StudentSim: Training LLM-based Student Simulators",
+   "url": "https://arxiv.org/abs/2609.01591",
+   "in_kb": false
+  },
+  {
+   "date": "2026-11-27",
+   "heat": 144,
+   "org": "",
+   "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+   "url": "https://arxiv.org/abs/2611.34051",
+   "in_kb": false
+  },
+  {
+   "date": "2026-09-09",
+   "heat": 136,
+   "org": "Tencent Hunyuan",
+   "title": "AuK Technical Report: An Open-Source Foundational Model for Speech Generation and Editing",
+   "url": "https://arxiv.org/abs/2609.08936",
+   "in_kb": false
+  },
+  {
+   "date": "2026-09-22",
+   "heat": 130,
+   "org": "inclusionAI",
+   "title": "Realtime-Venus: A full-duplex interaction system with asynchronous delegation",
+   "url": "https://arxiv.org/abs/2609.13814",
+   "in_kb": false
+  },
+  {
+   "date": "2026-10-14",
+   "heat": 129,
+   "org": "National University of Singapore",
+   "title": "Jeva: System One Models from First Principles",
+   "url": "https://arxiv.org/abs/2610.18773",
+   "in_kb": false
+  },
+  {
+   "date": "2026-11-19",
+   "heat": 119,
+   "org": "National University of Singapore",
+   "title": "Jeveration: System One Models Now Generate",
+   "url": "https://arxiv.org/abs/2611.24738",
+   "in_kb": false
+  },
+  {
+   "date": "2026-10-01",
+   "heat": 118,
+   "org": "Stanford NLP",
+   "title": "UniEvo-VL: An On-policy Self-Distillation Training Recipe for Multimodal Model Self-improvement",
+   "url": "https://arxiv.org/abs/2609.38721",
+   "in_kb": false
+  },
+  {
+   "date": "2026-10-30",
+   "heat": 118,
+   "org": "KAIST AI",
+   "title": "Look Only When Needed: Certificate-Guided Visual Routing for Efficient Diffusion VLMs",
+   "url": "https://arxiv.org/abs/2610.36671",
+   "in_kb": false
+  },
+  {
+   "date": "2026-11-30",
+   "heat": 118,
+   "org": "HorizonRobotics",
+   "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+   "url": "https://arxiv.org/abs/2611.35081",
+   "in_kb": false
+  },
+  {
+   "date": "2026-12-10",
+   "heat": 116,
+   "org": "FacePhysAI",
+   "title": "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?",
+   "url": "https://arxiv.org/abs/2612.13820",
+   "in_kb": false
+  },
+  {
+   "date": "2026-08-17",
+   "heat": 115,
+   "org": "Hugging Face",
+   "title": "Can We Defend Against AI-Generated Video Attacks on Real-World Crisis Events? A Systematic Evaluation of Detectors, Generators and Social Dissemination",
+   "url": "https://arxiv.org/abs/2608.14391",
+   "in_kb": false
+  },
+  {
+   "date": "2026-11-17",
+   "heat": 110,
+   "org": "",
+   "title": "InclusionMed: Benchmarking AI for Inclusive Healthcare",
+   "url": "https://arxiv.org/abs/2611.21218",
+   "in_kb": false
+  },
+  {
+   "date": "2026-09-16",
+   "heat": 107,
+   "org": "StepFun",
+   "title": "StepAudio 3 Realtime Technical Report",
+   "url": "https://arxiv.org/abs/2609.14005",
+   "in_kb": false
+  },
+  {
+   "date": "2026-09-08",
+   "heat": 105,
+   "org": "Institute of Foundation Models",
+   "title": "Unlocking Lossless Speedups in LLMs via Discrete Diffusion",
+   "url": "https://arxiv.org/abs/2609.04010",
+   "in_kb": false
+  },
+  {
+   "date": "2026-12-01",
+   "heat": 99,
+   "org": "National University of Singapore",
+   "title": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
+   "url": "https://arxiv.org/abs/2611.38800",
+   "in_kb": false
+  },
+  {
+   "date": "2026-10-01",
+   "heat": 90,
+   "org": "Minnesota NLP",
+   "title": "EvoDuet: Bilevel Co-Evolution of Web Searching and Task Solving for Scientific Discovery",
+   "url": "https://arxiv.org/abs/2609.40340",
+   "in_kb": false
+  },
+  {
+   "date": "2026-11-23",
+   "heat": 85,
+   "org": "XingChen-AGI",
+   "title": "cmHC: Balancing Stream Mixing in Hyper-Connections via Geometric Contraction",
+   "url": "https://arxiv.org/abs/2611.27193",
+   "in_kb": false
+  },
+  {
+   "date": "2026-12-09",
+   "heat": 85,
+   "org": "AMAP-ML",
+   "title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+   "url": "https://arxiv.org/abs/2612.09310",
+   "in_kb": false
+  },
+  {
+   "date": "2026-09-04",
+   "heat": 82,
+   "org": "Thinking Space",
+   "title": "Rethinking On-Policy Distillation of Large Language Models II: One Training Example",
+   "url": "https://arxiv.org/abs/2609.04172",
+   "in_kb": false
+  },
+  {
+   "date": "2026-10-30",
+   "heat": 81,
+   "org": "galilai-group",
+   "title": "Proving and Improving the Platonic Representation Hypothesis with JEPAs",
+   "url": "https://arxiv.org/abs/2610.39302",
+   "in_kb": true
+  },
+  {
+   "date": "2026-11-04",
+   "heat": 78,
+   "org": "CLAIN-WHU",
+   "title": "Words Caught in the Heart: Simulating Person-Specific Expression for Self-Opaque Clients in Psychotherapy",
+   "url": "https://arxiv.org/abs/2611.00617",
+   "in_kb": false
+  },
+  {
+   "date": "2026-09-03",
+   "heat": 78,
+   "org": "KAIST AI",
+   "title": "Language Models Can Control Their Own Attention",
+   "url": "https://arxiv.org/abs/2609.02737",
+   "in_kb": false
+  },
+  {
+   "date": "2026-11-04",
+   "heat": 77,
+   "org": "Adobe",
+   "title": "MoviEdit: Long-form Multi-Shot Video Editing Made Easy",
+   "url": "https://arxiv.org/abs/2611.02737",
+   "in_kb": false
+  },
+  {
+   "date": "2026-10-05",
+   "heat": 75,
+   "org": "Quis Lab",
+   "title": "RealCompanion: Benchmarking Human Understanding from Reasoning over Longitudinal Real-World Conversations",
+   "url": "https://arxiv.org/abs/2610.01780",
+   "in_kb": false
+  },
+  {
+   "date": "2026-11-09",
+   "heat": 74,
+   "org": "StepFun",
+   "title": "P^2-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors",
+   "url": "https://arxiv.org/abs/2611.03953",
+   "in_kb": false
+  },
+  {
+   "date": "2026-09-01",
+   "heat": 73,
+   "org": "ByteDance Seed",
+   "title": "GenFirst: Generation Before Reconstruction for Stable End-to-End Latent Generative Modeling",
+   "url": "https://arxiv.org/abs/2608.29335",
+   "in_kb": false
+  },
+  {
+   "date": "2026-11-17",
+   "heat": 72,
+   "org": "Nanyang Technological University",
+   "title": "AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data",
+   "url": "https://arxiv.org/abs/2611.19937",
+   "in_kb": false
+  },
+  {
+   "date": "2026-10-02",
+   "heat": 71,
+   "org": "University of Illinois at Urbana-Champaign",
+   "title": "Hierarchical Continuous Diffusion Language Models",
+   "url": "https://arxiv.org/abs/2610.02193",
+   "in_kb": false
+  }
+ ],
+ "trend": {
+  "models": [
+   {
+    "id": "Qwen/Qwen4-35B-A3B",
+    "likes": 8565,
+    "created": "2026-12-03",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "unsloth/Qwen4-35B-A3B-GGUF",
+    "likes": 3450,
+    "created": "2026-12-03",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "likes": 1763,
+    "created": "2026-12-05",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "likes": 3021,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "ideogram-ai/Ideogram-4.6-dev",
+    "likes": 833,
+    "created": "2026-12-01",
+    "tag": "image-to-image",
+    "in_kb": false
+   },
+   {
+    "id": "baidu/Unlimited-SVG",
+    "likes": 3170,
+    "created": "2026-11-25",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "CohereLabs/cohere-transcribe-2.0",
+    "likes": 869,
+    "created": "2026-12-04",
+    "tag": "automatic-speech-recognition",
+    "in_kb": false
+   },
+   {
+    "id": "Nanbeige/Nanbeige4.3-3B",
+    "likes": 1051,
+    "created": "2026-12-08",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "Amazon-FMR/Ergo",
+    "likes": 3051,
+    "created": "2026-11-23",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+    "likes": 612,
+    "created": "2026-12-07",
+    "tag": "image-to-image",
+    "in_kb": false
+   },
+   {
+    "id": "strata-engine/Qwen4-35B-A3B-Strata",
+    "likes": 912,
+    "created": "2026-12-04",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "GensPI/Vidu-S3",
+    "likes": 589,
+    "created": "2026-12-02",
+    "tag": "image-to-video",
+    "in_kb": false
+   },
+   {
+    "id": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+    "likes": 1501,
+    "created": "2026-12-04",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+    "likes": 892,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "sliderforthewin/Looped-Qwen4-35B-A3B",
+    "likes": 534,
+    "created": "2026-12-05",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "jesdga/Qwen4-35B-A3B-Basalt",
+    "likes": 676,
+    "created": "2026-12-04",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+    "likes": 409,
+    "created": "2026-12-07",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "thinkingmachines/Inkling-2-Mini",
+    "likes": 4263,
+    "created": "2026-11-17",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "openbmb/MiniCPM5-15B-A2.5B",
+    "likes": 1273,
+    "created": "2026-11-18",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "CohereLabs/cohere-transcribe-2.0-nano",
+    "likes": 464,
+    "created": "2026-12-04",
+    "tag": "automatic-speech-recognition",
+    "in_kb": false
+   },
+   {
+    "id": "google/magenta-realtime-3",
+    "likes": 376,
+    "created": "2026-12-07",
+    "tag": "audio-to-audio",
+    "in_kb": false
+   },
+   {
+    "id": "black-forest-labs/flung-8b",
+    "likes": 586,
+    "created": "2026-12-04",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "Qwen/Qwen4-35B-A3B-FP8",
+    "likes": 979,
+    "created": "2026-12-03",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "LumineResearch/Lumine2",
+    "likes": 865,
+    "created": "2026-12-02",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "Cactus-Compute/mirage",
+    "likes": 858,
+    "created": "2026-11-05",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "google/medgemma-2-26B-A4B-it",
+    "likes": 865,
+    "created": "2026-12-01",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
+    "likes": 471,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "facebook/universal-brain-base",
+    "likes": 308,
+    "created": "2026-12-02",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "google/medgemma-2-E4B-it",
+    "likes": 751,
+    "created": "2026-12-01",
+    "tag": "any-to-any",
+    "in_kb": false
+   },
+   {
+    "id": "weightspacelabs/theta-3B",
+    "likes": 359,
+    "created": "2026-12-04",
+    "tag": "other",
+    "in_kb": false
+   },
+   {
+    "id": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "likes": 767,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "black-forest-labs/flux-3-image-klein-comfy",
+    "likes": 4757,
+    "created": "2026-10-14",
+    "tag": "image-to-image",
+    "in_kb": false
+   },
+   {
+    "id": "SteelmanLabs/Dexter-1-0.8B",
+    "likes": 181,
+    "created": "2026-12-10",
+    "tag": "robotics",
+    "in_kb": false
+   },
+   {
+    "id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+    "likes": 232,
+    "created": "2026-12-05",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "facebook/grog3d",
+    "likes": 205,
+    "created": "2026-11-26",
+    "tag": "image-to-3d",
+    "in_kb": false
+   },
+   {
+    "id": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "likes": 795,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "SC117/Qwen4-35B-A3B-abliterated-Strata",
+    "likes": 581,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "ACE-Music/ACE-Music-V1-Flash",
+    "likes": 179,
+    "created": "2026-12-11",
+    "tag": "text-to-audio",
+    "in_kb": false
+   },
+   {
+    "id": "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+    "likes": 501,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "Nanbeige/Nanbeige4.3-3B-GGUF",
+    "likes": 241,
+    "created": "2026-12-08",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "ibm-granite/granite-docling-v2-2b",
+    "likes": 1126,
+    "created": "2026-11-23",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "kandinskylab/Kandinsky-ImageSR-2.0",
+    "likes": 1437,
+    "created": "2026-11-24",
+    "tag": "image-to-image",
+    "in_kb": false
+   },
+   {
+    "id": "SyzygyResearch/Majorana-1",
+    "likes": 328,
+    "created": "2026-12-07",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+    "likes": 414,
+    "created": "2026-12-05",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "ukisai/Swift-Qwen4-35B-A3B",
+    "likes": 133,
+    "created": "2026-12-07",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "likes": 5800,
+    "created": "2026-10-17",
+    "tag": "image-text-to-text",
+    "in_kb": true
+   },
+   {
+    "id": "Blackfrost-AI/Cyber-Frost-35B",
+    "likes": 433,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+    "likes": 1605,
+    "created": "2026-11-03",
+    "tag": "text-to-image",
+    "in_kb": false
+   },
+   {
+    "id": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+    "likes": 213,
+    "created": "2026-12-09",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "Aratako/Irodori-TTS-v5-Small",
+    "likes": 240,
+    "created": "2026-12-07",
+    "tag": "text-to-speech",
+    "in_kb": false
+   },
+   {
+    "id": "OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF",
+    "likes": 533,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "likes": 1645,
+    "created": "2026-11-24",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+    "likes": 343,
+    "created": "2026-11-12",
+    "tag": "",
+    "in_kb": true
+   },
+   {
+    "id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
+    "likes": 169,
+    "created": "2026-12-05",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
+    "likes": 351,
+    "created": "2026-12-06",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "moonshotai/Kimi-K3.1-Pro",
+    "likes": 2111,
+    "created": "2026-11-02",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+    "likes": 461,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "oracomputing/Qwen4-35B-A3B-Ora-GGUF",
+    "likes": 168,
+    "created": "2026-12-09",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "facebook/loopmap",
+    "likes": 205,
+    "created": "2026-12-02",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "higurashi-ai/Haru-122B-A10B-Preview",
+    "likes": 481,
+    "created": "2026-11-25",
+    "tag": "audio-to-audio",
+    "in_kb": false
+   },
+   {
+    "id": "llamaindex/OCRia-nano",
+    "likes": 639,
+    "created": "2026-11-03",
+    "tag": "image-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "goldhub/YuE2-RS-FTW-4.6B",
+    "likes": 259,
+    "created": "2026-11-26",
+    "tag": "text-to-audio",
+    "in_kb": false
+   },
+   {
+    "id": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "likes": 325,
+    "created": "2026-12-03",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "abhisheke203/cadence-9b",
+    "likes": 301,
+    "created": "2026-12-06",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "HikariDawn/CodecOPSD-H3-Ref2VA",
+    "likes": 225,
+    "created": "2026-11-23",
+    "tag": "image-text-to-video",
+    "in_kb": false
+   },
+   {
+    "id": "inclusionAI/Ling-3.2-flash",
+    "likes": 296,
+    "created": "2026-12-07",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "unsloth/Inkling-2-Mini-GGUF",
+    "likes": 2286,
+    "created": "2026-11-20",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "Zyphra/ZAYA1.5-8B-Diffusion",
+    "likes": 98,
+    "created": "2026-12-09",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "inclusionAI/Ming-Image-0.2-Design-Layer",
+    "likes": 526,
+    "created": "2026-11-25",
+    "tag": "image-text-to-image",
+    "in_kb": false
+   },
+   {
+    "id": "adventists-ai/Sophon-Realtime-v2-29B",
+    "likes": 186,
+    "created": "2026-12-05",
+    "tag": "audio-to-audio",
+    "in_kb": false
+   },
+   {
+    "id": "RadixArk/Qwen4-35B-A3B-NVFP4",
+    "likes": 448,
+    "created": "2026-12-03",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "davidondrej/Qwen4-35B-A3B-Cloudroom-GGUF",
+    "likes": 147,
+    "created": "2026-12-07",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "DavidAU/Qwen4-35B-A3B-Turbo-Brilliance-V2.0-200x-NEO-GGUF",
+    "likes": 192,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "frisson-labs/Syte-80M",
+    "likes": 114,
+    "created": "2026-11-30",
+    "tag": "other",
+    "in_kb": false
+   },
+   {
+    "id": "PramaLLC/BEN3",
+    "likes": 551,
+    "created": "2026-12-01",
+    "tag": "image-segmentation",
+    "in_kb": false
+   },
+   {
+    "id": "nokeepai/Qwen4-35B-A3B-Unbound",
+    "likes": 96,
+    "created": "2026-12-05",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+    "likes": 423,
+    "created": "2026-11-18",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "AtomicChat/Qwen4-35B-A3B-GGUF",
+    "likes": 170,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
+    "likes": 110,
+    "created": "2026-12-04",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "orcarouter/Qwen4-35B-A3B-abliterated",
+    "likes": 137,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "FunAudioLLM/Qwen-Audio-3.1-Jev",
+    "likes": 126,
+    "created": "2026-11-30",
+    "tag": "audio-classification",
+    "in_kb": false
+   },
+   {
+    "id": "Mia-AiLab/Qwen4-35B-A3B-EXL3-16GB",
+    "likes": 87,
+    "created": "2026-12-04",
+    "tag": "image-text-to-text",
+    "in_kb": false
+   },
+   {
+    "id": "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
+    "likes": 308,
+    "created": "2026-12-04",
+    "tag": "text-generation",
+    "in_kb": false
+   },
+   {
+    "id": "Relic-Studios/DWD-UltraFrame",
+    "likes": 64,
+    "created": "2026-12-06",
+    "tag": "text-to-video",
+    "in_kb": false
+   }
+  ],
+  "datasets": [
+   {
+    "id": "google/physical-engineerings-last-exam",
+    "likes": 570,
+    "created": "2026-10-18",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "r3nzsec/air-ds-2026-001-artex-mizan-chain",
+    "likes": 346,
+    "created": "2026-12-07",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "commoncrawl/atlantic-cc-v1.0",
+    "likes": 429,
+    "created": "2026-11-04",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "harness-hub/UltraTerminal",
+    "likes": 501,
+    "created": "2026-11-27",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "RPGForgeAI/librivox-character-voices",
+    "likes": 391,
+    "created": "2026-12-03",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "LumineResearch/Lumine2-data",
+    "likes": 477,
+    "created": "2026-11-30",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "liumindmind/Fable-Kawaii-3D-ThreeJS",
+    "likes": 439,
+    "created": "2026-11-29",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "ArnieRamesh/CounterStrike-Dataset",
+    "likes": 440,
+    "created": "2026-11-07",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "weightspacelabs/theta-embeddings",
+    "likes": 227,
+    "created": "2026-12-03",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "AmphionLive/EmiliaDuplex",
+    "likes": 232,
+    "created": "2026-12-07",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "harness-hub/UltraCyber",
+    "likes": 272,
+    "created": "2026-12-02",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "nvidia/USDCraft-Daily-10K",
+    "likes": 384,
+    "created": "2026-11-27",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "actava/verticalexploit",
+    "likes": 255,
+    "created": "2026-11-24",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "AxiomicLabs/DCLM-X",
+    "likes": 127,
+    "created": "2026-12-05",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "ccore/CCORE-Web-Designs",
+    "likes": 310,
+    "created": "2026-11-24",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "akhilaaa3/qwen4-35b-looped-vs-stock-eval",
+    "likes": 250,
+    "created": "2026-12-05",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "RSI-Exam/RSI-Exam-1.0",
+    "likes": 140,
+    "created": "2026-12-07",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "facedev0/cs2-chat-toxicity-5m",
+    "likes": 396,
+    "created": "2026-11-29",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "PrevisWorld/PrevisWorld",
+    "likes": 342,
+    "created": "2026-12-01",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "LiquidAI/audio-fc",
+    "likes": 355,
+    "created": "2026-12-02",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "nex-agi/Nex-N3-266B-Base-PretrainData",
+    "likes": 137,
+    "created": "2026-12-06",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "Angais/pixel-art-atlas-1.4m",
+    "likes": 1047,
+    "created": "2026-11-06",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "fpvlabs/ego-atlas",
+    "likes": 54,
+    "created": "2026-11-23",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "singhsaksham/GenAV-1.5M",
+    "likes": 280,
+    "created": "2026-11-27",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "biglam/europeana-newspaper-photographs",
+    "likes": 36,
+    "created": "2026-12-10",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "poseljacob/tweet-human-vs-ai-v5",
+    "likes": 439,
+    "created": "2026-11-30",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "cfahlgren1/oneshot-3d-bench",
+    "likes": 254,
+    "created": "2026-12-03",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "nielsr/alpoge-lean-statements",
+    "likes": 126,
+    "created": "2026-12-08",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "JaimeMaLangue/JML-Hackathon-fon-asr-data",
+    "likes": 280,
+    "created": "2026-11-13",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "Lego-X/ProgramGen",
+    "likes": 122,
+    "created": "2026-11-27",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "huggingface/recall-eval",
+    "likes": 58,
+    "created": "2026-12-03",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "hkkkpang/EgoProbe",
+    "likes": 104,
+    "created": "2026-12-03",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "llamaindex/ParseBench-2",
+    "likes": 214,
+    "created": "2026-10-29",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "xtools-at/Claude-Haiku-5.5-High-Reasoning-TraceInversion-3000x",
+    "likes": 107,
+    "created": "2026-10-29",
+    "tag": "",
+    "in_kb": true
+   },
+   {
+    "id": "ccore/ThreeJS-3D-Scenes-v2",
+    "likes": 469,
+    "created": "2026-11-17",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "melissapan/harnesstax",
+    "likes": 114,
+    "created": "2026-11-19",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "Writer/IntentBench",
+    "likes": 109,
+    "created": "2026-11-29",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "avbiswas/gta-6-driving-84K",
+    "likes": 330,
+    "created": "2026-12-02",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "zgcagi/ZGCM-1.5-Data",
+    "likes": 89,
+    "created": "2026-12-03",
+    "tag": "",
+    "in_kb": true
+   },
+   {
+    "id": "AnewLabs/AnewDesignBench",
+    "likes": 121,
+    "created": "2026-12-03",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "SWE-at-Scale/SWE-at-Scale-Trajectories",
+    "likes": 36,
+    "created": "2026-12-04",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "AmphionLive/EmiliaDuplex-Compact",
+    "likes": 32,
+    "created": "2026-12-08",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "Uniphore/appsci-bench",
+    "likes": 57,
+    "created": "2026-12-09",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "ccore/ThreeJS-3D-Scenes",
+    "likes": 279,
+    "created": "2026-10-28",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "agentic-search-review-team/agentic-search",
+    "likes": 96,
+    "created": "2026-11-15",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "netop/AI-Agents-for-RAN-Challenge",
+    "likes": 78,
+    "created": "2026-11-17",
+    "tag": "",
+    "in_kb": true
+   },
+   {
+    "id": "Digitaluz/uzbek-language-corpus",
+    "likes": 115,
+    "created": "2026-11-18",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "Lego-X/UXInteract",
+    "likes": 296,
+    "created": "2026-11-19",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "billpsomas/FCPrague",
+    "likes": 6,
+    "created": "2026-11-21",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "SeerRay-Lab/TAE-Bench",
+    "likes": 315,
+    "created": "2026-11-26",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "3chat/rho-bench",
+    "likes": 17,
+    "created": "2026-11-30",
+    "tag": "",
+    "in_kb": false
+   }
+  ],
+  "spaces": [
+   {
+    "id": "rdata92/qwen-image-21-uncensored",
+    "likes": 552,
+    "created": "2026-11-15",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "harness-hub/harness-leaderboard",
+    "likes": 778,
+    "created": "2026-10-15",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "baidu/Unlimited-SVG",
+    "likes": 295,
+    "created": "2026-11-30",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "kandinskylab/Kandinsky-ImageSR-2.0-Demo",
+    "likes": 428,
+    "created": "2026-11-25",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "CohereLabs/cohere-transcribe-2.0",
+    "likes": 132,
+    "created": "2026-12-03",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "rdata92/LTX-2.3-10Eros",
+    "likes": 512,
+    "created": "2026-10-15",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "MiniMaxAI/minimax-h3-image",
+    "likes": 607,
+    "created": "2026-11-09",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "alesha-pro/moe-blogpost-ru",
+    "likes": 96,
+    "created": "2026-12-07",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "ukisai/swift-qwen4-35b-countdown",
+    "likes": 50,
+    "created": "2026-12-10",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "google/cellgemma",
+    "likes": 220,
+    "created": "2026-10-30",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "webml-community/Qwen4-WebGPU",
+    "likes": 107,
+    "created": "2026-12-04",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "Lakonik/pi-H3",
+    "likes": 432,
+    "created": "2026-11-09",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "ideogram-ai/ideogram-4.6",
+    "likes": 44,
+    "created": "2026-12-07",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "waitinghere/Krea2T-Revamped",
+    "likes": 360,
+    "created": "2026-10-19",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "HikariDawn/CodecOPSD-H3-Ref2VA",
+    "likes": 152,
+    "created": "2026-11-23",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "kazufusa/MiniMax-H3-Turbo-Lora-UNCENSORED-Workflow",
+    "likes": 260,
+    "created": "2026-11-07",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "X-HighVoltage-X/qwen-image-2.1-uncensored-aio-loras",
+    "likes": 190,
+    "created": "2026-11-08",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "dlouapre/looped-transformers",
+    "likes": 234,
+    "created": "2026-11-25",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "trl-lib/trl-recipes",
+    "likes": 88,
+    "created": "2026-11-13",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "rjwittams/earshot",
+    "likes": 58,
+    "created": "2026-12-08",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "adventists-ai/Sophon-Realtime-v2",
+    "likes": 61,
+    "created": "2026-12-07",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "Fappity/Krea-2-Turbo_v2",
+    "likes": 27,
+    "created": "2026-11-02",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "cereeenn120/MiniMax-H3-Turbo-Lora-Unrestricted-REF2VA",
+    "likes": 107,
+    "created": "2026-10-19",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "AST-1320/Wan-2.2-14B-Image-to-Video-Lightning",
+    "likes": 55,
+    "created": "2026-11-25",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "hugging-apps/minimax-h3-turbo-fusion",
+    "likes": 42,
+    "created": "2026-11-30",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "baka999/MiniMax-H3-Image-MysticXXX-V5",
+    "likes": 65,
+    "created": "2026-11-12",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "ibm-granite/granite-docling-v2-playground",
+    "likes": 156,
+    "created": "2026-10-13",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "dlouapre/pretraining-1-first-model",
+    "likes": 18,
+    "created": "2026-11-23",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "enzostvs/hub-wrapped",
+    "likes": 74,
+    "created": "2026-12-02",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "xyzanonimous5/Qwen-Image-2.1-Studio",
+    "likes": 145,
+    "created": "2026-11-06",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "facebook/grog3d",
+    "likes": 15,
+    "created": "2026-11-26",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "akhaliq/Unlimited-SVG-ZeroGPU",
+    "likes": 90,
+    "created": "2026-12-01",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "black-forest-labs/flung-8b",
+    "likes": 17,
+    "created": "2026-12-04",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "Ekam/Libra-TTS",
+    "likes": 111,
+    "created": "2026-11-19",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "devSuman/sumanonline-qwen-image-2.1-uncensored",
+    "likes": 24,
+    "created": "2026-11-25",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "Geovannyv3008/Pro-Realism-Edit-Studio",
+    "likes": 47,
+    "created": "2026-10-15",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "Yarl23/Qwen-2.1-Turbo-Qwen-Face-Swap-MOSS-Image-Edit-Outpaint-Qwen-Detail-Enhancer",
+    "likes": 13,
+    "created": "2026-11-22",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "hugging-apps/inkling-2-mini-3d-coder",
+    "likes": 98,
+    "created": "2026-11-29",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "Intruzo/Krea-2-Turbo_v2",
+    "likes": 176,
+    "created": "2026-10-15",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "goldhub/YuE2-RS-FTW-4.6B-Ring",
+    "likes": 18,
+    "created": "2026-12-02",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "inclusionAI/Ming-Image-0.2-Design-Layer",
+    "likes": 18,
+    "created": "2026-12-03",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "KSYJA/Minimax-H3-4STEP-DMAD",
+    "likes": 26,
+    "created": "2026-11-15",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "cum4sucker/wan2-2-fp8da-aoti-preview-2c-finishing",
+    "likes": 31,
+    "created": "2026-11-16",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "openbmb/MiniCPM5-15B-A2.5B-Demo",
+    "likes": 79,
+    "created": "2026-11-20",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "pingolito8/wan2-2-fp8da-aoti-preview-2c-finishingdoggystyle",
+    "likes": 13,
+    "created": "2026-12-08",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "ACE-Music/ACE-Music-V1-Flash",
+    "likes": 11,
+    "created": "2026-12-09",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "Qdpie/SeeMeeS-Qwen-Image-Editor",
+    "likes": 15,
+    "created": "2026-11-30",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "apathy-exe/Qwen4-35B-A3B",
+    "likes": 14,
+    "created": "2026-12-04",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "gradium/phonon",
+    "likes": 157,
+    "created": "2026-10-20",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "asim586/moss-image-adult-fiction-demo",
+    "likes": 29,
+    "created": "2026-10-26",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "hide1/MOSS-Image-Character-Catalog",
+    "likes": 107,
+    "created": "2026-10-30",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "baidu/ernie-5.5-flash-preview",
+    "likes": 70,
+    "created": "2026-11-25",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "weikaih/BLIP-3D",
+    "likes": 9,
+    "created": "2026-11-30",
+    "tag": "",
+    "in_kb": false
+   },
+   {
+    "id": "jacksrim/face-search",
+    "likes": 50,
+    "created": "2026-12-08",
+    "tag": "",
+    "in_kb": false
+   }
+  ]
+ },
+ "derivatives": {
+  "qwen4-35b-a3b": 35,
+  "gemma-2": 2,
+  "deepseek-v4.1": 1,
+  "deepseek-v4": 1
+ },
+ "flags": {
+  "去对齐或无审查的衍生模型": [
+   "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+   "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+   "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+   "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+   "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+   "SC117/Qwen4-35B-A3B-abliterated-Strata",
+   "dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF",
+   "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+   "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+   "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+   "OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF",
+   "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF",
+   "alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
+   "nokeepai/Qwen4-35B-A3B-Unbound",
+   "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
+   "orcarouter/Qwen4-35B-A3B-abliterated",
+   "orcarouter/Qwen4-35B-A3B-abliterated-MLX"
+  ],
+  "网安类微调": [
+   "sergiogmn/Qwen4-35B-A3B-Cyber-GGUF",
+   "Blackfrost-AI/Cyber-Frost-35B"
+  ],
+  "循环或共享权重架构": [
+   "sliderforthewin/Looped-Qwen4-35B-A3B",
+   "facebook/loopmap"
+  ]
+ },
+ "unreachable": [
+  [
+   "twitter.com",
+   5
+  ],
+  [
+   "claude.com",
+   4
+  ],
+  [
+   "404media.co",
+   4
+  ],
+  [
+   "sockpuppet.org",
+   3
+  ],
+  [
+   "github.blog",
+   3
+  ],
+  [
+   "research.meta.ai",
+   3
+  ],
+  [
+   "blog.cloudflare.com",
+   2
+  ],
+  [
+   "mistral.ai",
+   2
+  ],
+  [
+   "ft.com",
+   2
+  ],
+  [
+   "youtube.com",
+   2
+  ],
+  [
+   "z.ai",
+   2
+  ],
+  [
+   "sqlite.org",
+   2
+  ],
+  [
+   "atproto.com",
+   2
+  ],
+  [
+   "astral.sh",
+   2
+  ],
+  [
+   "promptarmor.com",
+   2
+  ],
+  [
+   "nesbitt.io",
+   2
+  ],
+  [
+   "futuresearch.ai",
+   2
+  ],
+  [
+   "interconnected.org",
+   2
+  ],
+  [
+   "aisi.gov.uk",
+   2
+  ],
+  [
+   "datasette.io",
+   2
+  ],
+  [
+   "shkspr.mobi",
+   2
+  ],
+  [
+   "fzakaria.com",
+   2
+  ],
+  [
+   "bcantrill.dtrace.org",
+   1
+  ],
+  [
+   "blog.rust-lang.org",
+   1
+  ],
+  [
+   "blog.cypressf.com",
+   1
+  ]
+ ],
+ "dims": [
+  {
+   "dim": "科学发现",
+   "events": 1,
+   "recent": 0
+  },
+  {
+   "dim": "AI 加速 AI 研发",
+   "events": 3,
+   "recent": 2
+  },
+  {
+   "dim": "实时语音与交互",
+   "events": 4,
+   "recent": 2
+  },
+  {
+   "dim": "资本与收入",
+   "events": 7,
+   "recent": 1
+  },
+  {
+   "dim": "政策与主权",
+   "events": 7,
+   "recent": 2
+  },
+  {
+   "dim": "采用与劳动",
+   "events": 7,
+   "recent": 0
+  },
+  {
+   "dim": "开放生态",
+   "events": 12,
+   "recent": 6
+  },
+  {
+   "dim": "安全事故",
+   "events": 17,
+   "recent": 5
+  },
+  {
+   "dim": "算力与能源",
+   "events": 19,
+   "recent": 3
+  }
+ ]
+}
