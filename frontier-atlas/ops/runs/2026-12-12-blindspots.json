@@ -1,0 +1,21 @@
+{
+  "run_id": "2026-12-12-blindspots",
+  "job": "blindspot-scan",
+  "target": "未知的未知：分类之外的事件、概念、来源",
+  "date": "2026-12-12",
+  "model_requested": "claude-fable-5-2（核实子作业）",
+  "model_served": "claude-fable-5-2（子作业，未观察到兜底）；探测器为脚本，不调模型",
+  "tokens": { "subagent": 142309 },
+  "outputs": [
+    "tools/blindspots.mjs、tools/blindspots.yaml、docs/10-unknown-unknowns.md",
+    "backfill/blindspots/2026-12-12.md / .json",
+    "backfill/now-scan/blindspots.csv（33 行，B1–B33）→ events（tag blindspot）",
+    "questions/q-001 至 q-005",
+    "theses：th-001 至 th-006 加证据并修订置信度，新增 th-009",
+    "topics/landscape-2026-12.md 加「盲区补充」一节"
+  ],
+  "network": "试图把新闻、社区、公司官网、第三方评测加进网络允许名单，环境服务拒绝（已有 20 个主机）；未改动",
+  "validate": "node tools/validate.mjs: 430 个对象，0 个错误",
+  "uncertain": "12 条盲区事件只有转述（State of AI、Simon Willison）；Anthropic 指数的 2 月基数、METR 调查的细节未打开原文核对",
+  "status": "draft"
+}

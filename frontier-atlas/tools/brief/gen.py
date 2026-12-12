@@ -9,13 +9,14 @@ for f in glob.glob('events/2026/*.md'):
     if m: rm[m.group(1)]=i
 for w,e in [('W7','E6'),('W18','E18'),('W20','E22'),('W24','E23')]: rm[w]=rm[e]  # 同一事件，两个方向
 rows={}
-for f,p in [('backfill/now-scan/harness_recent.csv','N'),('backfill/now-scan/2026-h1/harness_gapfill.csv','G'),('backfill/now-scan/frontier-models.csv','F'),('backfill/now-scan/world-models.csv','W'),('backfill/now-scan/embodied.csv','E')]:
+for f,p in [('backfill/now-scan/harness_recent.csv','N'),('backfill/now-scan/2026-h1/harness_gapfill.csv','G'),('backfill/now-scan/frontier-models.csv','F'),('backfill/now-scan/world-models.csv','W'),('backfill/now-scan/embodied.csv','E'),('backfill/now-scan/blindspots.csv','B')]:
     for i,r in enumerate(csv.DictReader(open(f)),1): rows[f'{p}{i}']=r
 def ref(k): return rm[k]
 J=json.dumps
-def link(text): return re.sub(r'\{([NGFWE]\d+)\}',lambda m:f'[[{ref(m.group(1))}]]',text)
+def link(text): return re.sub(r'\{([NGFWEB]\d+)\}',lambda m:f'[[{ref(m.group(1))}]]',text)
 D='2026-12-11'
 for tid,t in T.items():
+    D0=t.get('created',D); last=max([D0]+[h[0] for h in t.get('hist',[])])
     ev=lambda L:''.join(f'\n  - {{ref: {ref(k)}, note: {J(n,ensure_ascii=False)}}}' for k,n in L)
     srcs=sorted({rows[k]['url'] for k,_ in t['pro']+t['con']})
     title=open(f'theses/{tid}.md').read().split('\ntitle: ',1)[1].split('\n',1)[0]
@@ -26,8 +27,8 @@ title: {title}
 domains: [{', '.join(t['domains'])}]
 tags: [landscape-2026-12]
 status: draft
-created: {D}
-updated: {D}
+created: {D0}
+updated: {last}
 authors: ["ai:session"]
 reviewed_by: null
 sources:{''.join(chr(10)+'  - '+u for u in srcs)}
@@ -35,7 +36,7 @@ statement: {J(t['statement'],ensure_ascii=False)}
 horizon: {t['horizon']}
 confidence: {t['conf']}
 confidence_history:
-  - {{date: {D}, value: {t['conf']}, reason: 初始判断，依据 2026-12-11 近期扫描}}
+  - {{date: {D0}, value: {t.get('conf0',t['conf'])}, reason: 初始判断，依据 {D0} 近期扫描}}{''.join(f'{chr(10)}  - {{date: {d}, value: {v}, reason: {J(r,ensure_ascii=False)}}}' for d,v,r in t.get('hist',[]))}
 evidence_for:{ev(t['pro'])}
 evidence_against:{ev(t['con'])}
 would_change_my_mind: {J(t['change'],ensure_ascii=False)}
@@ -70,11 +71,11 @@ indicators:{''.join(f'{chr(10)}  - {{id: {tid[:6]}-i{i}, watch: {J(w,ensure_asci
 
 ## 修订记录
 
-- {D}：初稿（AI 起草，待人审），依据 [[topic/landscape-2026-12]]
-"""
+- {D0}：初稿（AI 起草，待人审），置信度 {t.get('conf0',t['conf'])}，依据 [[topic/landscape-2026-12]]
+{''.join(f'- {d}：置信度改为 {v}。{r}{chr(10)}' for d,v,r in t.get('hist',[]))}"""
     open(f'theses/{tid}.md','w').write(fm+body)
 # topic
-tsrc=sorted({rows[k]['url'] for k in set(re.findall(r'\{([NGFWE]\d+)\}',open(S+'topic_body.md').read()))})
+tsrc=sorted({rows[k]['url'] for k in set(re.findall(r'\{([NGFWEB]\d+)\}',open(S+'topic_body.md').read()))})
 fm=f"""---
 id: topic/landscape-2026-12
 type: topic
@@ -83,7 +84,7 @@ domains: [frontier-models, harness, world-models, embodied, cross]
 tags: [landscape, now-scan]
 status: draft
 created: {D}
-updated: {D}
+updated: 2026-12-12
 authors: ["ai:session"]
 reviewed_by: null
 sources:{''.join(chr(10)+'  - '+u for u in tsrc)}

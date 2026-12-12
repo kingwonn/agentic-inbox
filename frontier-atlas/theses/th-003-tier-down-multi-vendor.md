@@ -6,7 +6,7 @@ domains: [frontier-models]
 tags: [landscape-2026-12]
 status: draft
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 authors: ["ai:session"]
 reviewed_by: null
 sources:
@@ -21,11 +21,13 @@ sources:
   - https://www.anthropic.com/news/claude-fable-5-mythos-5
   - https://www.anthropic.com/news/fable-mythos-access
   - https://www.anthropic.com/news/redeploying-fable-5
+  - https://www.anthropic.com/news/statement-department-of-war
 statement: "对多数产品，默认模型应从旗舰下移到次旗舰（每百万 token $2/$10 档），最难的步骤再路由到旗舰；同时至少接两家供应商做回退。"
 horizon: 2027-06-30
 confidence: 0.7
 confidence_history:
   - {date: 2026-12-11, value: 0.7, reason: 初始判断，依据 2026-12-11 近期扫描}
+  - {date: 2026-12-12, value: 0.7, reason: "盲区补充：政策风险不只出口管制，还有用途争议，多供应商的理由更充分；置信度不变"}
 evidence_for:
   - {ref: evt-20260929-introducing-gpt-6-1-sol, note: "GPT-6.1 Sol 以 Astra 五分之一价格接近 Astra"}
   - {ref: evt-20260922-introducing-gpt-6-sol-and-luna, note: "Sol/Luna 降价 50%"}
@@ -35,6 +37,7 @@ evidence_for:
   - {ref: evt-20260612-statement-on-the-us-government-directive, note: "Fable 5 因政府指令暂停对外国人提供"}
   - {ref: evt-20260630-redeploying-claude-fable-5, note: "约三周后恢复"}
   - {ref: evt-20260609-claude-fable-5-and-claude-mythos, note: "部分网安和生化请求会被改路由到其他模型"}
+  - {ref: evt-20260226-statement-from-dario-amodei-on-our, note: "Anthropic 与国防部在用途限制上公开争议"}
 evidence_against:
   - {ref: evt-20260903-gpt-6-astra-a-new-generation, note: "Astra 级旗舰在最难任务上仍有优势（厂商自报）"}
   - {ref: evt-20261118-research-acceleration-the-jagged-frontier, note: "重度 agent 用户仍在大量用旗舰"}
@@ -68,6 +71,7 @@ indicators:
 - Fable 5 因政府指令暂停对外国人提供[[evt-20260612-statement-on-the-us-government-directive]]
 - 约三周后恢复[[evt-20260630-redeploying-claude-fable-5]]
 - 部分网安和生化请求会被改路由到其他模型[[evt-20260609-claude-fable-5-and-claude-mythos]]
+- Anthropic 与国防部在用途限制上公开争议[[evt-20260226-statement-from-dario-amodei-on-our]]
 
 ## 反面证据
 
@@ -81,4 +85,5 @@ indicators:
 
 ## 修订记录
 
-- 2026-12-11：初稿（AI 起草，待人审），依据 [[topic/landscape-2026-12]]
+- 2026-12-11：初稿（AI 起草，待人审），置信度 0.7，依据 [[topic/landscape-2026-12]]
+- 2026-12-12：置信度改为 0.7。盲区补充：政策风险不只出口管制，还有用途争议，多供应商的理由更充分；置信度不变

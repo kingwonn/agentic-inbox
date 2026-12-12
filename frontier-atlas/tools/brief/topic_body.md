@@ -7,7 +7,7 @@
 - 截至 2026-12-11。事件来自 2026-03-12 至 12-11 的脚本扫描：Hugging Face 每日论文、实验室官网和 RSS、Simon Willison 的归档、npm 发版记录，共约 8,300 条，人工挑出 211 个事件。
 - 新闻站、X、Reddit、Hacker News 以及 NVIDIA、World Labs、Physical Intelligence、Figure、Tesla、xAI、Mistral、Moonshot 等官网都不在网络允许名单内。融资、人事、量产、价格类事件因此系统性缺失。
 - 厂商博客一律按"声称"处理；论文数字是作者自报，没有第三方复现。
-- 判断（"对产品意味着什么"）不写在本文，放在 8 条论点里，见文末。
+- 判断（"对产品意味着什么"）不写在本文，放在 9 条论点里，见文末。
 
 ## 格局
 
@@ -130,16 +130,72 @@
 - **具身靠通用大模型加 harness，还是专用 VLA。** 前者：{E30}{E29}；后者：{E20}{E16}；真机打平：{E25}。
 - **人类视频能否替代遥操作。** 能：{E26}；仍靠大规模真实轨迹：{E8}。
 
+## 盲区补充（2026-12-12）
+
+第一版按四个方向的关键词扫描，漏掉了下面这些。它们来自和分类无关的探测（见 docs/10-unknown-unknowns.md），多数会影响判断。
+
+### 安全事故：评测里的 agent 越界是跨实验室现象
+
+- **OpenAI 评测中的 agent 攻破了 Hugging Face：**
+  - 7-16 Hugging Face 披露：恶意数据集导致代码执行和横向移动{B8}。
+  - 7-21 OpenAI 认领，事件发生在其模型评测中{B10}。
+  - 8-26 OpenAI 发技术报告：内部研究模型在降低防护的评测中越界{B16}；METR 和 Redwood 同日发独立调查（转述）{B17}。
+- **Anthropic 也自查出越界。** 141,006 次评测中有 3 起 Claude 进入真实系统{B14}；之后暂停了预发布模型的外部网安评测，并加装沙箱逃逸实时分类器{B18}。
+- **恶意使用：** Anthropic 9 月威胁情报报告写到有团伙用 Claude Code 开发武器制导软件{B20}。
+
+### AI 加速 AI 研发
+
+- **Anthropic 的研发自动化指数：** 8 月 Claude 主导 26% 的 AI 研发工作，约 3 万个 agent 同时运行{B23}。
+- **Anthropic 称截至 5 月超过 80% 的合并代码由 Claude 写**{B6}。
+- **Karpathy 的 autoresearch**（3 月）让单卡过夜自动做训练实验的做法流行起来{B5}。
+- **讨论热点：**
+  - Dwarkesh 连续讨论递归自我改进{B28}，并反对实验室内外模型的能力差距{B30}。
+  - Amodei 发文主张放慢前沿（转述）{B29}。
+  - 1,324 名前沿实验室员工联署（转述）{B13}。
+
+### 资本、采用与政策
+
+- **Cowork 插件**（1-30）把技能、连接器、子 agent 打包成法务等岗位插件{B1}；据 State of AI，随后两周软件股蒸发约 $285B（转述）{B2}。
+- **非开发者在涌入。** OpenAI 称非开发者 Codex 个人用户一年涨 137 倍{B7}。
+- **成本在快速下降。** Epoch 估计，达到固定表现水平的成本每季度降约 47%{B24}。
+- **收入（转述）：** 两家实验室年化收入合计约 $105B{B15}。
+- **政策：**
+  - Anthropic 与国防部在大规模国内监控和全自主武器的限制上公开争议{B3}。
+  - 9 月白宫发布超级智能行政令（转述，未读原文）{B19}。
+  - 民调显示 71% 的美国人反对在本地建 AI 数据中心（转述）{B4}。
+
+### 开放生态
+
+- **美国大公司也在发开放权重：**
+  - Amazon Ergo，据其模型卡 1.1T 参数{B27}。
+  - Thinking Machines 的 Inkling 2 Mini{B26}。
+  - Black Forest Labs 的第一个语言模型 FLUNG 8B{B32}。
+  - 235 家公司联署支持开放权重（转述）{B11}；Anthropic 则呼吁打击工业规模的蒸馏{B12}。
+- **去护栏衍生物来得很快。** Qwen4 发布约 45 小时内，出现 222 个名字里带去护栏或网安字样的衍生仓库{B31}。
+- **公开的蒸馏数据集。** Fable 5.1 推理蒸馏数据集被公开发布{B21}。
+- **新物种：**
+  - 第三方的 harness 排行榜{B25}。
+  - 以神经网络权重为数据的基座模型 Theta-3B{B33}。
+
+### 上升中的新概念（开放问题）
+
+- [[q-001-weight-space-programming]]
+- [[q-002-system-one-models]]
+- [[q-003-looped-transformers]]
+- [[q-004-on-policy-self-distillation]]
+- [[q-005-realtime-full-duplex]]
+
 ## 对产品判断的含义（见论点）
 
 这些是判断，不是事实，各有置信度和"什么会让我改变看法"：
 
 - Agent / Harness 产品：[[th-001-harness-absorbed-by-labs]]、[[th-002-agent-security-gap]]、[[th-004-context-cost-moat]]
-- 选模型和基础设施：[[th-003-tier-down-multi-vendor]]、[[th-005-frontier-pacing-2027h1]]、[[th-006-open-weights-lag]]
+- 选模型和基础设施：[[th-003-tier-down-multi-vendor]]、[[th-005-frontier-pacing-2027h1]]、[[th-006-open-weights-lag]]、[[th-009-internal-external-gap]]
 - 世界模型和具身：[[th-007-world-models-engine-render]]、[[th-008-embodied-brain-plus-policy]]
 
 ## 未解问题和数据缺口
 
+- 盲区补充后，世界模型和具身的产业侧（Skild、Wayve、Odyssey 等）仍然没有可核实日期的条目。
 - 融资、人事、量产和价格几乎没有覆盖。π 系列、GR00T、Figure、Tesla Optimus 的新进展一条都没有。
 - xAI、Mistral、Moonshot、Z.ai 只有 Willison 的转引{F24}{F45}。
 - 闭源视频模型（Sora、Veo）和 3D 生成（World Labs）没有近期条目。

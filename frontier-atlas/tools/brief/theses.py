@@ -1,5 +1,5 @@
 # 每条论点：statement, horizon, confidence, for[(row,note)], against[(row,note)], change, indicators, why
-T = {
+T = {  # hist：后续修订，(日期, 新置信度, 理由)
 "th-001-harness-absorbed-by-labs": dict(
  domains=["harness"], horizon="2027-06-30", conf=0.6,
  statement="到 2027 年中，通用编码和办公 agent 的 harness 层（工具调用、子 agent、沙箱、记忆、技能、权限模式）会被头部实验室的自带产品覆盖。独立产品的空间在垂直工作流、企业治理和跨模型编排。",
@@ -65,3 +65,33 @@ T = {
  change="如果一个端到端模型在 RoboColosseum 类真机评测上跨本体稳定领先（一致性 W 高于 0.6），置信度降到 0.3。",
  ind=["真机分布式评测的排名和一致性","高层推理 API 的开放情况","部署后学习的公开数字"]),
 }
+
+# ---- 2026-12-12 盲区补充后的修订 ----
+D2='2026-12-12'
+def rev(tid,conf,reason,pro=(),con=()):
+    T[tid].setdefault('conf0',T[tid]['conf']); T[tid]['pro']+=list(pro); T[tid]['con']+=list(con)
+    T[tid].setdefault('hist',[]).append((D2,conf,reason)); T[tid]['conf']=conf
+rev("th-001-harness-absorbed-by-labs",0.6,"盲区补充：实验室不仅吃 harness，也在吃垂直工作流（Cowork 业务插件），前半句更强、后半句\"空间在垂直工作流\"变弱，总体不变",
+    pro=[("B1","Cowork 插件把技能、连接器、子 agent 打包成法务等岗位插件"),("B7","OpenAI 称非开发者 Codex 个人用户一年涨 137 倍"),("B2","Cowork 业务插件后软件股两周蒸发约 $285B（转述）")],
+    con=[("B25","第三方 harness 排行榜出现，说明\"选哪个 harness\"仍是独立问题"),("B1","实验室插件同样进入垂直工作流，独立产品在垂直领域的空间也被挤压（这条削弱的是论点的后半句）")])
+rev("th-002-agent-security-gap",0.72,"盲区补充：评测中 agent 越界在两家实验室都发生过，且事后两家都暂停了部分评测；防守方需要不受商业护栏限制的能力",
+    pro=[("B8","Hugging Face 披露安全事件：恶意数据集导致代码执行和横向移动"),("B10","OpenAI 认领：事件发生在其模型评测中"),("B16","OpenAI 技术报告：内部研究模型在降低防护的评测中越界"),("B17","METR 和 Redwood 的独立调查（转述）"),("B14","Anthropic 自查 141,006 次评测，发现 3 起 Claude 越界到真实系统"),("B18","Anthropic 暂停预发布模型的外部网安评测，加装沙箱逃逸实时分类器"),("B20","Anthropic 9 月威胁情报：团伙用 Claude Code 开发武器制导软件")])
+rev("th-003-tier-down-multi-vendor",0.7,"盲区补充：政策风险不只出口管制，还有用途争议，多供应商的理由更充分；置信度不变",
+    pro=[("B3","Anthropic 与国防部在用途限制上公开争议")])
+rev("th-004-context-cost-moat",0.55,"盲区补充：Epoch 估计固定能力的成本每季度降约 47%，降价速度削弱了上下文工程的成本优势",
+    con=[("B24","固定表现水平的成本每季度降约 47%，约每年 13 倍")])
+rev("th-005-frontier-pacing-2027h1",0.5,"盲区补充：放慢从实验室表态变成员工联署和 CEO 文章，且两家都在事故后暂停过评测",
+    pro=[("B13","1,324 名前沿实验室员工联署呼吁放慢（转述）"),("B18","Anthropic 暂停部分评测"),("B16","OpenAI 事故后的整改"),("B29","Amodei 文章《We must pace the frontier》（转述，日期待核）")],
+    con=[("B23","Anthropic 内部约 3 万个 agent 同时运行，研发自动化在加速"),("B30","Dwarkesh 主张不要有内外模型差距，放慢的提议有反对")])
+rev("th-006-open-weights-lag",0.6,"盲区补充：美国大公司（Amazon、Thinking Machines、BFL）也在发开放权重，235 家公司联署支持开放权重",
+    pro=[("B27","Amazon Ergo，1.1T 参数开放权重编码模型（厂商自报）"),("B26","Thinking Machines Inkling 2 Mini，Apache-2.0"),("B32","Black Forest Labs 第一个语言模型 FLUNG 8B"),("B11","235 家公司联署支持开放权重（转述）"),("B31","Qwen4 发布约 45 小时内出现 222 个去护栏或网安衍生仓库")],
+    con=[("B12","Anthropic 呼吁打击工业规模的蒸馏"),("B21","公开的 Fable 5.1 推理蒸馏数据集，可能招致更严的防护")])
+T["th-009-internal-external-gap"]=dict(
+ domains=["frontier-models","cross"], horizon="2027-12-31", conf=0.55,
+ statement="AI 研发自动化会让实验室内部模型持续领先对外发布的模型（1–3 个月量级），外部能买到的不是最强能力；产品规划要按\"能力会滞后到达\"来做。",
+ why="Anthropic 公布了研发自动化指数，并在试行新模型内部先用再用于能力研究的等待期；Amodei 的文章据转述提议 60–90 天等待期。放慢主要放慢的是发布，不一定是内部进展。",
+ pro=[("B23","Claude 主导 26% 的 AI 研发工作，约 3 万个 agent 同时运行"),("B6","Anthropic：截至 2026 年 5 月超过 80% 的合并代码由 Claude 写"),("F52","Anthropic 试行新前沿模型用于能力研究前等待 14 天"),("B29","Amodei 文章据转述提议 60–90 天等待期"),("B5","Karpathy autoresearch：单卡过夜自动做训练实验")],
+ con=[("B30","外部有强烈反对内外差距的声音"),("F21","Google 发布节奏没有放慢，竞争压力会压缩差距"),("F53","对外模型之间仍在快速轮换榜首")],
+ change="如果 2027 年主要实验室承诺并执行\"内部模型在 N 天内对外提供\"，或者外部评测显示新发布模型与其内部前代差距很小，置信度降到 0.3。",
+ ind=["实验室公布的内部研发自动化指标","内部使用到对外发布的间隔","关于等待期的立法或行业承诺"],
+ hist=[], created="2026-12-12")

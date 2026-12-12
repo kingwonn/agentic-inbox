@@ -1,3 +1,5 @@
 node_modules/
 backfill/**/raw/
 .DS_Store
+tools/brief/page/
+tools/brief/rows.json
